@@ -16,7 +16,7 @@ $canon = $slug;
 .pt-87{padding-top:62px;}
 .mt-32{margin-top:32px;}
 .crop{background-size: cover !important;height:240px;}
-.exclusive-container {background: none !important;padding: 0;margin: 0;}
+.exclusive-container {background: none !important;padding: 0;}
 .exclusive-container a {text-transform: capitalize !important;background:#fff !important;}
 .radius-0{border-radius:0px !important;}
 .p-24{padding:24px;}
@@ -58,6 +58,7 @@ $canon = $slug;
 	.mh-96 {min-height: 135px;}
 }
 	</style>
+<div class="container-xxl pl-0 pr-0 bg-white">
 	<div class="container-xxl pl-0 pr-0">
 		<div class="pl-0 pr-0 white-bg blog-cat  mt-32">
 			<div class="container p-0">
@@ -153,13 +154,13 @@ $canon = $slug;
 									<div class="crop crop radius-0" style="background-image:url('.$img.')"></div>
 								</a>
 							</div>
-							<div class="col-12 blog-border" style="border-top:0;border-left:1px solid #CACACA">
-								<div class="exclusive-container">
+							<div class="col-12">
+								<div class="exclusive-container pl-0 ml-0">
 									<a href="'.$cat_link.'" class="btn white-btn font-captal">'.$desktop_btn_txt.'</a>
 								</div>
-								<a class="link blog-title1 m-0" href="'.$link.'">
+								<a class="link fs-16 lh-18 m-0" href="'.$link.'">
 									<div class="row">
-										<div class="col-11 pl-0 pr-0 blog-heading1 pt-6 fw-600 mh-96">'.$title.'</div>
+										<div class="col-11 pl-0 pr-0 pt-6">'.$title.'</div>
 										<div class="col-1 p-0">
 											<img src="'. URL::asset('public/assets/arrow-top.png') .'" class="pull-right p-10"  alt="Arrow-top" />
 										</div>
@@ -187,7 +188,7 @@ $canon = $slug;
             @include('_particles.pagination', ['paginator' => $blogs])
          </div>
     </div>
-
+</div>
 	<div class="container p-0 m-40 ml-0 mr-0">
 		<div class="blog-subscribe">
 		<div class="row">

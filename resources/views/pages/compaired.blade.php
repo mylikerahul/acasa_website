@@ -7,10 +7,11 @@
 @section("content")
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
-	.c_heading{font-family: 'Playfair Display';font-style: normal;font-weight: 700;font-size: 36px;line-height: 44px;letter-spacing: -0.02em;color: #000000;}
+	.c_heading{font-family: 'Playfair Display';font-style: normal;font-weight: 700;font-size: 35px;line-height: 44px;letter-spacing: -0.02em;color: #000000;}
 	.pt-28{padding-top:28px !important;}
 	.pb-28{padding-bottom:28px !important;}
 	.pt-36{padding-top:36px;}
+	.mh-85{height: 85px; max-height: unset;}
 	.pb-27{padding-bottom:27px;}
 	.pt-87 {padding-top: 92px;}
 	.select2-container{z-index: 99999;}
@@ -18,7 +19,10 @@
 	.bold{font-style: normal;font-weight: 500;color: #000000;}
 	.fs-24{font-size: 24px;line-height: 32px;}
 	.item-p{padding: 24px 19px !important;}
+	#search input[type='radio']{top: 4px;}
+	
 	.pb-16{padding-bottom:16px;}
+	.close{top: 12px !important;}
 	.fs-20{font-style: normal;font-weight: 400;font-size:19px !important;line-height: 30px;color: #333333;}
 	.del_compaire_item{position: absolute;right: 1px;top: 4px;}
 	.mh-138{min-height:138px;overflow: overlay;}
@@ -30,7 +34,7 @@
 	.compair .even, .compair .odd {padding: 25px 20px;max-height: 80px;}
 	.compair .odd {background: #F7F7F775;border-top: 1px solid #E2E2E2;border-bottom: 1px solid #E2E2E2;}
 	.verticle-center{margin: 0;position: absolute;top: 50%;-ms-transform: translateY(-50%);transform: translateY(-50%);width: 100%;}
-	.citem_img{background-position: top;background-size: auto;filter: drop-shadow(0px 1px 3px rgba(16, 24, 40, 0.1)) drop-shadow(0px 1px 2px rgba(16, 24, 40, 0.06));border-radius: 6px;min-height: 220px;max-height: 220px;}
+	.citem_img{background-position: top;background-size: auto;filter: drop-shadow(0px 1px 3px rgba(16, 24, 40, 0.1)) drop-shadow(0px 1px 2px rgba(16, 24, 40, 0.06));border-radius: 6px;min-height: 183px;max-height: 183px;}
 	.hide,#show_compair {
 	  display: none;
 	}
@@ -43,14 +47,15 @@
 	}
 @media only screen and (max-width: 767px){
 	.col-sm-4{width: 50%;}
-	.citem_img{min-height: 162px;}
+	.citem_img{min-height: 162px; max-height: 162px;}
+	.close{right: 16px !important;}
 }
 </style>
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <div class="container-xx bg-white pb-27"> 
  <div class="container p-0 compair">
   <div class="row pt-36">
-	<div class="col-8">
+	<div class="col-12 pl-0 pr-0 mpb-20">
 		<h1 class="mp-5 c_heading pb-27">Compare Properties</h1>
 	</div>
 	<!--
@@ -224,14 +229,14 @@
 										<path d="M10.0004 11.1916C11.4363 11.1916 12.6004 10.0276 12.6004 8.59164C12.6004 7.1557 11.4363 5.99164 10.0004 5.99164C8.56445 5.99164 7.40039 7.1557 7.40039 8.59164C7.40039 10.0276 8.56445 11.1916 10.0004 11.1916Z" stroke="#757575" stroke-width="1.5"/>
 										<path d="M3.01675 7.07502C4.65842 -0.141644 15.3501 -0.133311 16.9834 7.08336C17.9417 11.3167 15.3084 14.9 13.0001 17.1167C11.3251 18.7334 8.67508 18.7334 6.99175 17.1167C4.69175 14.9 2.05842 11.3084 3.01675 7.07502Z" stroke="#757575" stroke-width="1.5"/>
 										</svg> {{$location}}</div>
-                                      <div class="fs-24 bold pb-16 mmh-106">{{$name}}</div>
+                                      <div class="fs-24 bold pb-16 mh-85 mmh-106">{{$name}}</div>
                                       <a href="{{$link}}">
 										<div class="crop citem_img" style="background-position: center;background-image:url('{{$img_path}}')"></div>
                                       </a>
                                   </div>
 									<div class="even">
 										<div class="fs-20">
-											<svg width="38" height="16" viewBox="0 0 38 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+											<svg style="margin-top: -4px;" width="38" height="16" viewBox="0 0 38 16" fill="none" xmlns="http://www.w3.org/2000/svg">
 												<path d="M8.90775 12.8029L9.80168 16L12.9147 16L7.99279 0.6875H5.311L0.294471 16H3.40745L4.3119 12.8029H8.90775ZM5.03756 10.2894L6.64663 4.65234L8.21364 10.2894H5.03756ZM23.7365 9.29026V6.95553H17.4474L17.4474 3.09585H24.7671V0.6875L14.4817 0.6875L14.4817 16H24.7987V13.6127H17.4474V9.29026H23.7365ZM27.186 16H31.2981C31.9782 16 32.6162 15.9159 33.2121 15.7476C33.8151 15.5793 34.3655 15.3374 34.8633 15.0219C35.291 14.7555 35.6836 14.426 36.0412 14.0334C36.3987 13.6337 36.7107 13.199 36.9772 12.7293C37.2576 12.2034 37.475 11.625 37.6292 10.994C37.7835 10.363 37.8606 9.69341 37.8606 8.98528V7.72326C37.8606 6.98708 37.7764 6.29297 37.6082 5.64093C37.4469 4.98888 37.2155 4.39293 36.9141 3.85306C36.6546 3.41136 36.3497 3.00471 35.9991 2.63311C35.6555 2.25451 35.2629 1.9355 34.8212 1.67608C34.3164 1.36058 33.7555 1.11869 33.1385 0.950421C32.5215 0.77514 31.859 0.6875 31.1508 0.6875L27.186 0.6875L27.186 16ZM30.1623 3.08534H31.1508C31.5084 3.08534 31.8379 3.1274 32.1394 3.21154C32.4479 3.28866 32.7284 3.40084 32.9808 3.54808C33.3103 3.74439 33.5978 3.99679 33.8431 4.30529C34.0956 4.61378 34.2989 4.96434 34.4531 5.35697C34.5793 5.6865 34.674 6.05108 34.7371 6.45072C34.8072 6.84335 34.8422 7.26052 34.8422 7.70222V8.98528C34.8422 9.45503 34.8072 9.89323 34.7371 10.2999C34.674 10.6995 34.5793 11.0641 34.4531 11.3936C34.2989 11.7722 34.1131 12.1053 33.8957 12.3927C33.6854 12.6732 33.447 12.9045 33.1806 13.0868C32.9212 13.2621 32.6337 13.3953 32.3182 13.4865C32.0027 13.5776 31.6627 13.6232 31.2981 13.6232H30.1623L30.1623 3.08534Z" fill="#545454"/>
 											</svg> {{$price}}
 										</div>
@@ -386,7 +391,7 @@
 									foreach($fac_arr as $fac){
 										if($i <=4){
 									?>
-									<span>
+									<span style="width: 100%; display: block;">
 										<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
 											<path d="M17.9545 6.07837L19.5994 9.36836C19.8211 9.82336 20.4161 10.255 20.9178 10.3484L23.8928 10.8384C25.7945 11.1534 26.2378 12.53 24.8728 13.9067L22.5511 16.2284C22.1661 16.6134 21.9445 17.3717 22.0728 17.92L22.7378 20.79C23.2628 23.0534 22.0495 23.94 20.0545 22.75L17.2661 21.0934C16.7644 20.79 15.9245 20.79 15.4228 21.0934L12.6344 22.75C10.6394 23.9284 9.42612 23.0534 9.95112 20.79L10.6161 17.92C10.7445 17.3834 10.5228 16.625 10.1378 16.2284L7.81613 13.9067C6.45113 12.5417 6.89446 11.165 8.79613 10.8384L11.7711 10.3484C12.2728 10.2667 12.8678 9.82336 13.0895 9.36836L14.7345 6.07837C15.6095 4.29337 17.0561 4.29337 17.9545 6.07837Z" stroke="#545454" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 											<path d="M9.33398 5.83337H2.33398" stroke="#545454" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -420,7 +425,7 @@
                         @endforeach
                     </div> 
                     <!-- Modal -->
-                    <div class="modal fade" id="request_info_inquire" role="dialog">
+                    <div class="modal fade mpr-0 mpl-0" id="request_info_inquire" role="dialog">
                         <div class="modal-dialog">
                             <div class="modal-content">
                                 <div class="modal-header">
@@ -428,7 +433,7 @@
                                   <h4 class="modal-title">Request For More Information </h4>
                                 </div>
                                 {!! Form::open(array('url'=>'agentscontact','method'=>'POST', 'id'=>'agent_contact_form')) !!}
-                                <div class="modal-body">
+                                <div class="modal-body mpl-0 mpr-0 pt-2">
                                     <?php /*
                                     <div class="details-list border-0">
                                         <ul class="list p-0 style-0">
@@ -443,7 +448,7 @@
                             		*/ ?>
                                     <input type="hidden" name="item_type" value="property">
                         	        <input type="hidden" name="type" value="enquire">
-                            		<div class="form-control border-0">
+                            		<div class="form-control border-0 mpr-0 mpl-0">
                             		<input type="text" class="form-control" placeholder="Name *" name="name" onkeypress="return (event.charCode > 64 && event.charCode < 91) || (event.charCode > 96 && event.charCode < 123) || (event.charCode == 32)" required> 
                             		@if ($errors->has('name'))
                             			<span style="color:#fb0303">
@@ -451,7 +456,7 @@
                             			</span> 
                             		@endif
                             		</div>
-                            		<div class="form-control border-0">
+                            		<div class="form-control border-0 mpr-0 mpl-0">
                             		<input type="email" class="form-control" placeholder="Email *" name="email" required> 
                             		@if ($errors->has('email'))
                             			<span style="color:#fb0303">
@@ -459,12 +464,12 @@
                             			</span> 
                             		@endif
                             		</div>
-                            		<div class="form-control border-0">
-                            		<input type="text" class="form-control" id="phone_compare" name="phone" placeholder="Phone *" maxlength="10" style="margin-bottom: 10px !important;" required>
+                            		<div class="form-control border-0 mpr-0 mpl-0">
+                            		<input type="text" class="form-control" id="phone_compare" name="phone" placeholder="Phone *" maxlength="10" style="margin-bottom: 0px !important;" required>
 									<span id="valid-msg" class="hide"></span>
 									<span id="error-msg" class="hide"></span>
                             		</div>
-                            		<div class="form-control border-0">
+                            		<div class="form-control border-0 mpr-0 mpl-0">
                             		<textarea class="form-control" id="message" name="message" placeholder="Your Message *" style="height: auto;padding: 8px 13px;margin-bottom: 0px;min-height: 100px;" required></textarea>
                             		@if ($errors->has('message'))
                             			<span style="color:#fb0303">
@@ -514,14 +519,14 @@
 								 <?php $form_pro = (!empty($_REQUEST['for_prop']))? $_REQUEST['for_prop'] :''; ?>
 								<div class="s_heading">Types of Properties</div>
 								<div class="row">
-									<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center pl-0"><label class="selected_item box link" for="ready_to_move"><input type="checkbox" class="for_prop" id="ready_to_move" name="for_prop[]" value="Ready to move" data-item="Ready to Move"  /><label for="ready_to_move">Ready to move in</label></label></div>
-									<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center p-0"><label class="selected_item box link" for="under_construction"><input type="checkbox" class="for_prop" id="under_construction" name="for_prop[]" value="under construction" data-item="Under Construction" /><label for="under_construction">Under construction</label></label></div>
-									<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center pl-0"><label class="selected_item box link" for="apartment"><input type="checkbox" class="for_prop" id="apartment" name="for_prop[]" value="apartment" data-item="Apartment" /><label for="apartment">Apartment</label></label></div>
-									<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center p-0"><label class="selected_item box link" for="Villa"><input type="checkbox" class="for_prop" id="Villa" name="for_prop[]" value="villa" data-item="Villa" /><label for="Villa">Villa</label></label></div>
-									<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center pl-0"><label class="selected_item box link" for="townhouse"><input type="checkbox" class="for_prop" id="townhouse" name="for_prop[]" value="townhouse" data-item="Town house" /><label for="townhouse">Town house</label></label></div>
-									<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center p-0"><label class="selected_item box link" for="sale"><input type="checkbox" class="for_prop" id="sale" name="for_prop[]" value="Resale" data-item="Sale" /><label for="sale">Sale</label></label></div>
-									<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center pl-0"><label class="selected_item box link" for="new_development"><input type="checkbox" class="for_prop" id="new_development" name="for_prop[]" value="Off plan" data-item="New Development" /><label for="new_development">New Development</label></label></div>
-									<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center p-0"><label class="selected_item box link" for="rent"><input type="checkbox" class="for_prop" id="rent" name="for_prop[]" value="Rental" data-item="Rent" /><label for="rent">Rent</label></label></div>
+									<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center pl-0"><label class="selected_item box link" for="ready_to_move"><input type="checkbox" class="for_prop form-check-input" id="ready_to_move" name="for_prop[]" value="Ready to move" data-item="Ready to Move"  /><label for="ready_to_move">Ready to move in</label></label></div>
+									<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center p-0"><label class="selected_item box link" for="under_construction"><input type="checkbox" class="for_prop form-check-input" id="under_construction" name="for_prop[]" value="under construction" data-item="Under Construction" /><label for="under_construction">Under construction</label></label></div>
+									<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center pl-0"><label class="selected_item box link" for="apartment"><input type="checkbox" class="for_prop form-check-input" id="apartment" name="for_prop[]" value="apartment" data-item="Apartment" /><label for="apartment">Apartment</label></label></div>
+									<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center p-0"><label class="selected_item box link" for="Villa"><input type="checkbox" class="for_prop form-check-input" id="Villa" name="for_prop[]" value="villa" data-item="Villa" /><label for="Villa">Villa</label></label></div>
+									<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center pl-0"><label class="selected_item box link" for="townhouse"><input type="checkbox" class="for_prop form-check-input" id="townhouse" name="for_prop[]" value="townhouse" data-item="Town house" /><label for="townhouse">Town house</label></label></div>
+									<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center p-0"><label class="selected_item box link" for="sale"><input type="checkbox" class="for_prop form-check-input" id="sale" name="for_prop[]" value="Resale" data-item="Sale" /><label for="sale">Sale</label></label></div>
+									<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center pl-0"><label class="selected_item box link" for="new_development"><input type="checkbox" class="for_prop form-check-input" id="new_development" name="for_prop[]" value="Off plan" data-item="New Development" /><label for="new_development">New Development</label></label></div>
+									<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center p-0"><label class="selected_item box link" for="rent"><input type="checkbox" class="for_prop form-check-input" id="rent" name="for_prop[]" value="Rental" data-item="Rent" /><label for="rent">Rent</label></label></div>
 								</div>
 								<div class="clearfix"></div>
 								<div class="col-12 text-center p-0 row">
@@ -551,7 +556,7 @@
 									<li class="list-inline-item border-0 m-0 rp">
 										<label class="selected_item box link">
 										<input type="checkbox" <?php echo (in_array('studio', $form_pro))? 'checked' : '' ?> class="bedroom_data" id="studio" name="rooms[]" value="studio"  data-item="Studio" />
-											<label for="studio">Studio</label>
+											<label for="studio" class="p-0">Studio</label>
 										</label>
 									</li>
 									<?php 

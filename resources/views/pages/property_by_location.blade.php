@@ -129,15 +129,6 @@ html,body {height: 100%;margin: 0;padding: 0;}
 .blog-border {
     padding: 16px 26px 24px 26px;
 }
-.exclusive-container {
-    background: none !important;
-    padding: 0;
-    margin: 0;
-}
-.exclusive-container a {
-    text-transform: capitalize !important;
-    background: #fff !important;
-}
 .blog-title1 {
     min-height: 95px;
 }
@@ -148,6 +139,10 @@ html,body {height: 100%;margin: 0;padding: 0;}
 	.h-444{max-height:197px;min-height:197px;}
 	.pt-56{padding-top:40px;}
 	.pb-56{padding-bottom:40px;}
+}
+#h1-header, .heading{min-height: auto;}
+.blog_loop .owl-nav {
+    display: none !important;
 }
 </style>
 <div class="head">
@@ -164,10 +159,10 @@ html,body {height: 100%;margin: 0;padding: 0;}
 		<img class="img-responsive" style="border-radius: 6px 6px 0px 0px !important;" src="{{$img_path}}" alt="{{$city->name}}" />
 	</div>
 	<div class="container pl-0 pr-0 pb-56">
-		<h1 class="text-center pt-36 br_title mt-42">{{$city->name}}</h1>
+		<h1 class="text-center pt-36 br_title mt-42 fs-48">{{$city->name}}</h1>
 		<p class="fs-20 mt-2 text-center b_title">{{$property_count}} Properties • {{$project_count}} Project • {{$subcomm_count}} Sub commodities</p>
 		<div class="row">
-			<div class="main b_title_1" id="PropertyDescription">
+			<div class="main b_title_1 mpr-0 mpl-0" id="PropertyDescription">
 				<div class="fulll-width">
 					<?php 
 					$desc = $city->description;
@@ -213,7 +208,7 @@ html,body {height: 100%;margin: 0;padding: 0;}
 		<div class="container pl-0 pr-0 pt-56">
 			<div class="row">
 			<div class="col-lg-7 col-md-12 col-sm-12">
-				<p class="b_title_2">Projects in {{$city->name}}</p>
+				<p class="b_title_2 fs-48">Projects in {{$city->name}}</p>
 				<p class="b_title_1">Discover the best projects in the area you live and work in Dubai.</p>
 			</div>
 			</div>
@@ -239,13 +234,13 @@ html,body {height: 100%;margin: 0;padding: 0;}
 		<div class="container pl-0 pr-0 pt-56">
 			<div class="row">
 			<div class="col-lg-7 col-md-12 col-sm-12">
-				<p class="b_title_2">Property in {{$city->name}}</p>
+				<p class="b_title_2 fs-48">Property in {{$city->name}}</p>
 				<p class="b_title_1">Discover the best Property in the area you live and work in Dubai.</p>
 			</div>
 			</div>
 			<div class="clearfix"></div>
 			<div class="row pl-0 pr-0">
-				<?php $i=1; ?>
+				<?php $pi=1; ?>
 					<?php
 					$pc = 0;
 					if(!$_properties->isEmpty()){
@@ -253,10 +248,19 @@ html,body {height: 100%;margin: 0;padding: 0;}
 						$comp_item = session_property();
 					?>
 					@foreach($_properties as $item)
-					 <div class="col-xl-4 col-md-4 col-xxl-4 col-sm-12 col-xs-12 pl-0 pb-36 mpr-0">
-					<?php echo property_item($item); ?>	
-					</div>
-					<?php $i++; ?>
+					 <?php
+						if ($pi == 1) {
+							$pclass = 'pl-0 pr-12 m-pl-0 m-pr-0';
+						} elseif ($pi % 3 == 0) { 
+							$pclass = 'pl-12 pr-0 m-pl-0 m-pr-0';
+						} elseif ($pi == count($featured_projects)) {
+							$pclass = 'pl-12 pr-12 m-pl-0 m-pr-0';
+						} else {
+							$pclass = 'pl-12 pr-12 m-pl-0 m-pr-0';
+						}
+					?>
+					<?php echo product_item($item, 4, $pclass); ?>
+					<?php $pi++; ?>
 					@endforeach
 					<?php } ?>
 			</div>
@@ -268,7 +272,7 @@ html,body {height: 100%;margin: 0;padding: 0;}
 	<div class="container p-0">	
 		@if(!$sub_community->isEmpty())
 		<div class="col-lg-7 col-md-12 col-sm-12 pt-5">
-			<p class="b_title_2">Sub Communities in {{$city->name}}</p>
+			<p class="b_title_2 fs-48">Sub Communities in {{$city->name}}</p>
 			<p class="b_title_1 m-0">The standard of living in Dubai is very high and is a highly coveted lifestyle.</p>
 		</div>
 		<div class="section5-sp pl-0 pr-0 head bg-white pt-64">
@@ -279,7 +283,7 @@ html,body {height: 100%;margin: 0;padding: 0;}
 					if($i % 3 == 0){
 						$cl = 'pb-0 pl-0 pt-0 pr-0';
 					}else{
-						$cl = 'pb-0 pl-0 pt-0 pr-28';
+						$cl = 'pb-0 pl-0 pt-0 pr-28 mpr-0';
 					}
 					if($i % 2 == 0){
 						$tab_col = 'tab-col-2';
@@ -401,7 +405,7 @@ html,body {height: 100%;margin: 0;padding: 0;}
 			<div class="row pt-56 pb-56">
 				<div class="col-12 col-lg-7 col-md-7 col-sm-7 pl-0 pr-64">
 					<div class="pl-0 text-left">
-						<div class="b_title_2">Nearest Schools in {{$city->name}}</div>
+						<div class="b_title_2 fs-48">Nearest Schools in {{$city->name}}</div>
 						<ul class="list pt-24">
 							<?php echo $schools; ?>
 						</ul>
@@ -419,7 +423,7 @@ html,body {height: 100%;margin: 0;padding: 0;}
 				</div>
 				<div class="col-12 col-lg-7 col-md-7 col-sm-7 pl-64 pr-0">
 					<div class="pl-0 text-left">
-						<div class="b_title_2">Nearest hotel in {{$city->name}}</div>
+						<div class="b_title_2 fs-48">Nearest hotel in {{$city->name}}</div>
 						<ul class="list pt-24">
 							<?php echo $hotal; ?>
 						</ul>
@@ -478,24 +482,29 @@ html,body {height: 100%;margin: 0;padding: 0;}
 		@endif
 		
 		<!-- Start Featured Property -->
-		<div class="container-xx pl-0 pr-0 home">
+			<div class="container-xx pl-0 pr-0 home bg-white">
 		<div class="container p-0 m-w-100 mp-0 mm-0">
-			<div class="section2 property mpb-0 mpt-40 mpl-16 mpr-16">
+			<div class="section2 property mpb-0 mpt-15">
 				<?php 
 				$i=1;
-				$f_sales = \App\Models\Properties::where(['featured_property'=>1])->orderBy('id', 'ASC')->inRandomOrder()->get()->take(3); 
+				$f_sales = \App\Models\Properties::where('featured_property', '!=', '')
+							->groupBy('project_id')
+							->latest('id')
+							->take(3)
+							->get();
 				$comp_item = session_property();
 				?>
-				<h2 class="heading">Featured Properties</h2>
-				<div class="col-12 col-sm-12 col-lg-6 col-md-6 col-xl-6 col-xxl-6"><p>Luxiador is all set to help you find a dream home in Dubai. Get your favourite Luxury Apartments, Villas, Penthouses, Plot.</p></div>
+				<p class="fs-48 pf ls-02 text-start fw-400 c-black lh-72 fs-48">Featured Properties</p>
 				<div class="row pt-64 mpt-40 m-hide">
 					@foreach($f_sales as $item)
 					<?php
-					$cl = 'pl-24 pr-24';
+					$cl = 'pl-12 pr-12';
 					if($i == 1){ 
-						$cl = 'pl-0 pr-24';
+						$cl = 'pl-0 pr-12';
+					}elseif($i % 3 == 0){ 
+						$cl = 'pl-12 pr-0';
 					}else if($i == count($f_sales)){
-						$cl = 'pl-24 pr-0';
+						$cl = 'pl-12 pr-12';
 					} ?>
 					<div class="col-12 col-sm-4 col-md-4 col-xl-4 col-xxl-4 mpl-0 mpr-0 mpb-32 {{$cl}}">
 						<?php echo property_item($item); ?>
@@ -503,7 +512,7 @@ html,body {height: 100%;margin: 0;padding: 0;}
 					<?php $i++; ?>
 					@endforeach
 				</div>
-				<div class="row mpt-40 mpb-40 m-show-only feature_property">
+				<div class="row mpt-40 mpb-40 m-show-only feature_property home_slider">
 					<div class="loop owl-carousel owl-theme pl-0 pr-0">
 							@foreach($f_sales as $item)
 							<div class="col item">
@@ -515,82 +524,58 @@ html,body {height: 100%;margin: 0;padding: 0;}
 				</div>
 			</div>
 			<div class="clearfix"></div>
-			<center class="pb-56 mpt-0"><a href="{{url('/properties-for-sale-in-dubai') }}" class="btn btn-outline">View all Properties</a></center>
+			<center class="pb-40"><a href="{{url('/properties-for-sale-in-dubai') }}" class="btn btn-outline">View all Properties</a></center>
 		</div>	
 	</div>
-	
 		<!-- End Featured Property -->
 		<!-- start Blog -->
-		<div class="row pt-70 mpt-0" id="load_more_blogs">
-                    <center><h5 class="pb-36 fs-36">Latest Blogs</h5></center>
+		<div class="row pt-70 mpt-0 pb-40 mpb-40" id="load_more_blogs">
+                    <center><h5 class="pb-36 fs-48">Latest Blogs</h5></center>
                     @if(count($blogs)>0)
-                    <?php $i = 1; $i1 = 1;
-                    $mc = count($blogs);
-                    ?>
-        	        @foreach($blogs as $blog)
-        	            <?php 
-        	            $title = $blog->title;
+				<?php $i = 1; $i1 = 1; $mc = count($blogs); ?>
+				<div class="blog_loop owl-carousel owl-theme pl-0 pr-0">
+					@foreach($blogs as $blog)
+						<?php 
+						$title = $blog->title;
 						$tlen = strlen($title);
-						
 						if($tlen > 90){
 							$title = substr($title, 0, 90).'...';
-						}else{
-							$title = $title;
 						}
-        	            $link = URL::to('/').'/blogs/'.$blog->slug;
-        	            $img = (!empty($blog->imageurl))? URL::asset('public/upload/blogs/').'/'.$blog->imageurl.'.webp' : URL::asset('public/upload/gallery/default_property.gif'); 
-        	            $d=strtotime($blog->publish_date);
-        				$publish_date = date("d M y", $d);
-        				$year = date("y", $d);
-						$publish_date = (!empty($publish_date))? $publish_date : '';
-        				$desktop_btn_txt = $blog->category;
-        				$writer = (!empty($blog->writer))? $blog->writer :1;
+						$link = URL::to('/').'/blogs/'.$blog->slug;
+						$img = (!empty($blog->imageurl)) ? URL::asset('public/upload/blogs/').'/'.$blog->imageurl.'.webp' : URL::asset('public/upload/gallery/default_property.gif'); 
+						$d = strtotime($blog->publish_date);
+						$publish_date = date("d M y", $d);
+						$year = date("y", $d);
+						$publish_date = (!empty($publish_date)) ? $publish_date : '';
+						$desktop_btn_txt = $blog->category;
+						$writer = (!empty($blog->writer)) ? $blog->writer : 1;
 						$user = getUserInfo($writer);
-						$writer = (!empty($user->full_name))? $user->full_name : '';
-						$img_path ='';
-						if(!empty($user->image_icon)){
-							$img_path = URL::asset('public/upload/members/'.$user->image_icon).'-s.webp'; 
-						}else{
-							$img_path = URL::asset('public/upload/no-image.png');
-						}
-        				?>
-						<div class="col-12 col-xl-4 col-md-6 col-xxl-4 col-sm-4 col-xs-4 pl-0 bpr-30 mp-0 tp-1">
+						$writer = (!empty($user->full_name)) ? $user->full_name : '';
+						$img_path = (!empty($user->image_icon)) ? URL::asset('public/upload/members/'.$user->image_icon).'-s.webp' : URL::asset('public/upload/no-image.png');
+						?>
+						<div class="col item">
 							<div class="row mpb-15 mpt-15">
 								<div class="col-12 p-0" style="border: 1px solid #cacaca;border-bottom: 0;">
 									<a class="link" href="{{$link}}">
 										<div class="crop" style="border-radius:0 !important;background-image:url({{$img}})"></div>
 									</a>
 								</div>
-								<div class="col-12 blog-border" style="border-top:0;border-left:1px solid #CACACA">
-									<div class="exclusive-container">
+								<div class="col-12">
+									<div class="exclusive-container pl-0 ml-0">
 										<a href="{{$link}}" class="btn white-btn font-captal">{{$desktop_btn_txt}}</a>
 									</div>
-									<a class="link blog-title1 m-0" href="{{$link}}">
+									<a class="link fs-16 lh-18 m-0" href="{{$link}}">
 										<div class="row">
-											<div class="col-11 pl-0 pr-0 blog-heading1 pt-6 fw-600 mh-96">{{$title}}</div>
-											<div class="col-1 p-0">
-												<img src="{{url('/public/assets/arrow-top.png')}}" class="pull-right p-10">
-											</div>
+											<div class="col-11 pl-0 pr-0 pt-6">{{$title}}</div>
+											<div class="col-1 p-0 text-end"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
 										</div>
 									</a>
-									<!--
-									<div class="row " style="padding-top:24px;">
-										<div class="col p-0" style="flex: 0 0 0%">
-											<img style="border-radius: 100%;width:40px; height:40px;" src="{{$img_path}}">
-										</div>
-										<div class="col-10 pr-0 tpw-60">	
-											<span class="p-0">
-												<div class="auther">{{$writer}}</div>
-												<div class="publish_date">{{$publish_date}}</div>
-											</span>
-										</div>
-									</div>
-									-->
 								</div>
 							</div>
 						</div>
-        	        @endforeach
-        	    @endif
+					@endforeach
+				</div>
+			@endif
                 </div>
                 <input type="hidden" id="count_blogs" value="" />
                 <center class="pt-36 pb-70">
@@ -610,7 +595,7 @@ html,body {height: 100%;margin: 0;padding: 0;}
 				<div class="row pt-56 pb-56">
 					@if($block->layout_position == 1)
 						<div class="col-12 col-lg-6 col-md-6 col-sm-6 pl-0 pr-64">
-							<h3 class="fs-36 lh-44 text-black fw-700 f-play text-start">{{$title}}</h3>
+							<h3 class="fs-48 lh-44 text-black fw-700 f-play text-start">{{$title}}</h3>
 							<div class="c-14 fs-18"><?php echo $desc; ?></div>
 						</div>
 						<div class="col-12 col-lg-6 col-md-6 col-sm-6 pr-0 mp-0">
@@ -657,6 +642,40 @@ $(document).ready(function () {
 		$('#read_more').show();
 		$(this).hide();
 	});
+	$('.carousel-control-prev, .carousel-control-next, .loop1 .owl-nav').hide();
+	//BLOG
+		let blog_owl = $('.blog_loop').owlCarousel({
+			center: false,
+			nav: false, // Set to false because we're using custom nav buttons
+			items: 3,
+			loop: true,
+			autoplay: true,
+			margin: 16,
+			responsive: {
+				0: {
+					items: 1.2,
+					nav: false,
+					mouseDrag: true,
+					touchDrag: true
+				},
+				600: {
+					items: 3,
+					nav: false,
+					mouseDrag: true,
+					touchDrag: true
+				}
+			},
+			URLhashListener: true,
+			autoplayHoverPause: true,
+		});
+
+		// Custom navigation buttons
+		$('.owl-next-custom').click(function() {
+			$('.blog_loop').trigger('next.owl.carousel');
+		});
+		$('.owl-prev-custom').click(function() {
+			$('.blog_loop').trigger('prev.owl.carousel');
+		});
 });
 </script>
 @endpush

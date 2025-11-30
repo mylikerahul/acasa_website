@@ -148,7 +148,7 @@ class IndexController extends Controller{
 		    $country_id = '250';
 		}
         // // //$featured_projects = Projects::where(['status'=>'1','featured_project'=>'1', 'country'=>$country_id])->orderby('id', 'desc')->take(4)->get();
-        $featured_projects = Projects::where(['status'=>'1', 'country'=>$country_id])->orderBy('id', 'desc')->take(3)->get();
+        $featured_projects = Projects::where(['status'=>'1', 'country'=>$country_id])->orderBy('id', 'desc')->take(4)->get();
         $popular_dev = Projects::whereIn('developer_id', Properties::select('developer_id')
         ->groupBy('developer_id')->having('developer_id', '>', 1))->distinct('developer_id')->select('developer_id')->where(['status'=>'1', 'featured_project'=> '1'])->orderby('developer_id', 'desc')->take(3)->get();
         $pd1 = array();
@@ -156,14 +156,19 @@ class IndexController extends Controller{
             $pd1[] = $pd->developer_id;
         }
         if($country_id == 250){
-            $developers = \App\Models\Internationaldevelopers::whereIn('id', $pd1)->get();
+			//whereIn('id', $pd1)->
+            $developers = \App\Models\Internationaldevelopers::where('status', 1)->limit(12)->get();
         }else{
-            $developers = \App\Models\Developers::whereIn('id', $pd1)->get();
+            $developers = \App\Models\Developers::whereIn('id', $pd1)->where('status', 1)->get();
         }
         //if(Auth::check()) {
 			// return view('pages.new_home',compact('featured_projects', 'developers'));
 			// $featured_projects=[];
-			return view('pages.new_home',compact('featured_projects', 'developers'));
+			$users = User::where('usertype', 'Agents')
+              ->where('status', '1')
+              ->orderByRaw("FIELD(id, 109, 91) DESC")
+              ->get();
+			return view('pages.new_home',compact('featured_projects', 'developers', 'users'));
 		/*
 		}else{
 			return view('pages.maintenance');
@@ -176,7 +181,7 @@ class IndexController extends Controller{
     public function new_projects(){
         $country_id = '250';
         $can_slug = 'new-projects-in-dubai';
-	    $query = Projects::where(['status'=>'1','country'=>$country_id])->limit(6);
+	    $query = Projects::where(['status'=>'1','country'=>$country_id])->limit(30);
 		
 		$sort = (!empty($_REQUEST['sort']))? $_REQUEST['sort'] : '';
 		if($sort !=''){
@@ -195,7 +200,7 @@ class IndexController extends Controller{
 		//    $query->where('listing_type', 'Off plan');
 		//}
 		$count = $query->count();
-		$projects = $query->get();
+		$projects = $query->paginate(12);
         return view('pages.new_projects',compact('projects', 'count', 'can_slug'));
     }
 	public function archive_projects(){
@@ -207,7 +212,7 @@ class IndexController extends Controller{
 	        $query->orderBy('featured_project', 'desc');   
 	    }
 		$count = $query->count();
-		$projects = $query->limit(12)->get();
+		$projects = $query->paginate(12);
         return view('pages.archives_projects',compact('projects', 'count', 'can_slug'));
     }
 	public function archive_properties(){
@@ -219,7 +224,7 @@ class IndexController extends Controller{
 	        $query->orderBy('featured_property', 'desc');   
 	    }
 		$count = $query->count();
-		$properties = $query->limit(12)->get();
+		$properties = $query->paginate(12);
         return view('pages.archives_properties',compact('properties', 'count', 'can_slug'));
     }
     public function index(){  
@@ -356,23 +361,23 @@ class IndexController extends Controller{
     public function subscribe(Request $request){
     	$data =  \Input::except(array('_token')) ;
 	    $inputs = $request->all();
-	    $rule=array('email' => 'required|email|max:75');
+	    $rule=array('Email' => 'required|email|max:75');
 	   	$validator = \Validator::make($data,$rule);
         if ($validator->fails()){
 			\Session::flash('error_flash_message', 'The email field is required.');
 			return redirect('/#top-footer');
         } 
     	$subscriber = new Subscriber;
-    	$subscriber->email = $inputs['email'];
+    	$subscriber->email = $inputs['Email'];
 	
     	$subscriber->ip = $_SERVER['REMOTE_ADDR'];
 	    if($subscriber->save()){
 			$data_email = array(
-                'email' => $inputs['email'],
+                'email' => $inputs['Email'],
 				
                 );
 			\Mail::send('emails.newslatter', $data_email, function($message) use ($inputs){
-                $message->to($inputs['email'], getcong('site_name'))
+                $message->to($inputs['Email'], getcong('site_name'))
                 ->from(getcong('site_email'), getcong('site_name'))
                 ->subject(getcong('site_name').' Newslatter');
 			});
@@ -381,6 +386,7 @@ class IndexController extends Controller{
 		}
     }
 	public function aboutus_page(){ 
+		/*
     	$q = Properties::leftJoin('project_listing', function($join) {
         $join->on('properties.agent_id', '=', 'project_listing.agent_id');
         })->orderBy('project_listing.agent_id','desc')->distinct()->select('project_listing.agent_id')->take(2)->get();
@@ -389,6 +395,11 @@ class IndexController extends Controller{
             $agents[]= $ag->agent_id;
         }
         $users= user::whereIn('id', $agents)->get();
+		*/
+		$users = User::where('usertype', 'Agents')
+              ->where('status', '1')
+              ->orderByRaw("FIELD(id, 109, 91) DESC")
+              ->get();
         return view('pages.new_about', compact('users'));
     }
     public function career_page(){
@@ -497,9 +508,9 @@ class IndexController extends Controller{
 								</a>
 							</div>
 							<div class="col-7">
-								<!-- <a href="javascript:void(0)" class="link icon_del_compaire" data-id="'.$item->id.'" data-type="compair_prod" data-toggle="tooltip" data-placement="left" title="Remove Compaired Project"><i class="fa fa-times com-close" aria-hidden="true"></i></a>-->
-								<a class="link fs-18 lh-28 fw-600" href="'.$link.'">'.$ProjectName .'</a>
-								<p class="m-0 fs-16 lh-24 fw-400 pb-24">'.$address.'</p>'.bedroom($item->bedroom, 1).'
+								<a href="javascript:void(0)" class="link icon_del_compaire" data-id="'.$item->id.'" style="position: absolute; right: 25px;" data-type="compair_prod" data-toggle="tooltip" data-placement="left" title="Remove Compaired Project"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13.5 4.5L4.5 13.5M4.5 4.5L13.5 13.5" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+								<a class="link fs-18 lh-28 fw-600" href="'.$link.'" style="color: #141414;">'.$ProjectName .'</a>
+								<p class="m-0 fs-16 lh-24 fw-400 pb-24" style="color: #757575;">'.$address.'</p>'.bedroom($item->bedroom, 1).'
 							</div>
 						</div>
 					</div>
@@ -624,11 +635,11 @@ class IndexController extends Controller{
 									<div class="crop mh-active" style="min-width: 120px;max-width: 120px;width: 120px;max-height:100px;min-height:100px;height: 100px;border-radius:8px !important;background-image:url(\''.$img_path .'\')"></div>						
 								</a>
 							</div>
-							<div class="col-7">
-							<!-- <a href="javascript:void(0)" class="link icon_del_compaire" data-id="'.$item->id.'" data-type="compair_prod_property" data-toggle="tooltip" data-placement="left" title="Remove Compaired Property"><i class="fa fa-times com-close" aria-hidden="true"></i></a>-->
-							<a class="link fs-18 lh-28 fw-600" href="'.$link.'">'.$name.'</a>
-							<p class="m-0 fs-16 lh-24 fw-400 pb-24">'.$address .'</p>
-							<p class="m-0 fs-16 lh-24 fw-600">'.$price.'</p>
+							<div class="col-7" style="position: relative;">
+							<a href="javascript:void(0)" class="link icon_del_compaire" data-id="'.$item->id.'" style="position: absolute; right: 0px;" data-type="compair_prod_property" data-toggle="tooltip" data-placement="left" title="Remove Compaired Property"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13.5 4.5L4.5 13.5M4.5 4.5L13.5 13.5" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></i></a>
+							<a class="link fs-18 lh-28 fw-600" href="'.$link.'" style="color: #141414;">'.$name.'</a>
+							<p class="m-0 fs-16 lh-24 fw-400 pb-24" style="color: #757575;">'.$address .'</p>
+							<p class="m-0 fs-16 lh-24 fw-600" style="color: #757575;">'.$price.'</p>
 							</div>
 						</div>
                     </div>
@@ -1651,5 +1662,8 @@ class IndexController extends Controller{
    }
    public function seller_guid(){
 	   return view('pages.sellerguid');
+   }
+   public function landing_page(){
+	   return view('pages.landing-page');
    }
 }

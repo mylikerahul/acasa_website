@@ -6,7 +6,7 @@ use Auth;
 use App\Models\User;
 use App\Models\Settings;
 use App\Models\User_permission;
-use App\Permission_individual;
+use App\Models\Permission_individual;
 use App\Http\Requests;
 use Illuminate\Http\Request;
 use Session;

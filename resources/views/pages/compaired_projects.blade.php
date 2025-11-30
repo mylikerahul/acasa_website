@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
 <style>
-	.c_heading{font-family: 'Playfair Display';font-style: normal;font-weight: 700;font-size: 36px;line-height: 44px;letter-spacing: -0.02em;color: #000000;}
+	.c_heading{font-family: 'Playfair Display';font-style: normal;font-weight: 700;font-size: 35px;line-height: 44px;letter-spacing: -0.02em;color: #000000;}
 	.pt-28{padding-top:28px !important;}
 	.pb-28{padding-bottom:28px !important;}
 	.pt-36{padding-top:36px;}
@@ -43,14 +43,14 @@
 		.mh-341 {min-height:365px;}
 	}
 	@media only screen and (max-width: 768px){
-.citem_img{min-height: 162.5px !important;background-size: cover;}
+.citem_img{min-height: 162px !important; max-height: 162px !important;background-size: cover;}
 }
 
 	</style>
 <div class="container-xx bg-white pb-27"> 
  <div class="container p-0 compair">
   <div class="row pt-36">
-	<div class="col-8">
+	<div class="col-8 pl-0 pr-0">
 		<h1 class="mp-5 c_heading pb-27">Compare the Projects</h1>
 	</div>
 	<!--
@@ -136,7 +136,7 @@
                                     $c_date =  date("y", strtotime($property->created_at));
                                     $project_type = $project_type.''.$c_date;
                                 }
-								if($cp <= 2){ 
+								if($cp <= 1){ 
                                     $mclass= 'col-12';
                                 }else{
                                     $mclass='col-6';
@@ -209,7 +209,7 @@
                                   </div>
 									<div class="even">
 										<div class="fs-20">
-											<svg width="38" height="16" viewBox="0 0 38 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+											<svg style="margin-top: -4px;" width="38" height="16" viewBox="0 0 38 16" fill="none" xmlns="http://www.w3.org/2000/svg">
 												<path d="M8.90775 12.8029L9.80168 16L12.9147 16L7.99279 0.6875H5.311L0.294471 16H3.40745L4.3119 12.8029H8.90775ZM5.03756 10.2894L6.64663 4.65234L8.21364 10.2894H5.03756ZM23.7365 9.29026V6.95553H17.4474L17.4474 3.09585H24.7671V0.6875L14.4817 0.6875L14.4817 16H24.7987V13.6127H17.4474V9.29026H23.7365ZM27.186 16H31.2981C31.9782 16 32.6162 15.9159 33.2121 15.7476C33.8151 15.5793 34.3655 15.3374 34.8633 15.0219C35.291 14.7555 35.6836 14.426 36.0412 14.0334C36.3987 13.6337 36.7107 13.199 36.9772 12.7293C37.2576 12.2034 37.475 11.625 37.6292 10.994C37.7835 10.363 37.8606 9.69341 37.8606 8.98528V7.72326C37.8606 6.98708 37.7764 6.29297 37.6082 5.64093C37.4469 4.98888 37.2155 4.39293 36.9141 3.85306C36.6546 3.41136 36.3497 3.00471 35.9991 2.63311C35.6555 2.25451 35.2629 1.9355 34.8212 1.67608C34.3164 1.36058 33.7555 1.11869 33.1385 0.950421C32.5215 0.77514 31.859 0.6875 31.1508 0.6875L27.186 0.6875L27.186 16ZM30.1623 3.08534H31.1508C31.5084 3.08534 31.8379 3.1274 32.1394 3.21154C32.4479 3.28866 32.7284 3.40084 32.9808 3.54808C33.3103 3.74439 33.5978 3.99679 33.8431 4.30529C34.0956 4.61378 34.2989 4.96434 34.4531 5.35697C34.5793 5.6865 34.674 6.05108 34.7371 6.45072C34.8072 6.84335 34.8422 7.26052 34.8422 7.70222V8.98528C34.8422 9.45503 34.8072 9.89323 34.7371 10.2999C34.674 10.6995 34.5793 11.0641 34.4531 11.3936C34.2989 11.7722 34.1131 12.1053 33.8957 12.3927C33.6854 12.6732 33.447 12.9045 33.1806 13.0868C32.9212 13.2621 32.6337 13.3953 32.3182 13.4865C32.0027 13.5776 31.6627 13.6232 31.2981 13.6232H30.1623L30.1623 3.08534Z" fill="#545454"/>
 											</svg> {{$price}}
 										</div>
@@ -364,7 +364,7 @@
 									foreach($fac_arr as $fac){
 										if($i <=4){
 									?>
-									<span>
+									<span style="width: 100%; display: block;">
 										<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
 											<path d="M17.9545 6.07837L19.5994 9.36836C19.8211 9.82336 20.4161 10.255 20.9178 10.3484L23.8928 10.8384C25.7945 11.1534 26.2378 12.53 24.8728 13.9067L22.5511 16.2284C22.1661 16.6134 21.9445 17.3717 22.0728 17.92L22.7378 20.79C23.2628 23.0534 22.0495 23.94 20.0545 22.75L17.2661 21.0934C16.7644 20.79 15.9245 20.79 15.4228 21.0934L12.6344 22.75C10.6394 23.9284 9.42612 23.0534 9.95112 20.79L10.6161 17.92C10.7445 17.3834 10.5228 16.625 10.1378 16.2284L7.81613 13.9067C6.45113 12.5417 6.89446 11.165 8.79613 10.8384L11.7711 10.3484C12.2728 10.2667 12.8678 9.82336 13.0895 9.36836L14.7345 6.07837C15.6095 4.29337 17.0561 4.29337 17.9545 6.07837Z" stroke="#545454" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
 											<path d="M9.33398 5.83337H2.33398" stroke="#545454" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -549,35 +549,40 @@
 @push('scripts')
 <script>
     $(document).ready(function () {
-      var owl = $('.compair_slide');
-      owl.owlCarousel({
-        center: false,
-        nav: false,
-        items: 3,
-        loop: false,
-        margin: 0,
-        responsive: {
-          0: {
-            items: 2,
-            nav: false,
-			mouseDrag:true,
-			touchDrag:true
-          },
-          600: {
-            items: 3,
-            nav: false,
-			mouseDrag:true,
-			touchDrag:true
-          }
-        },
-        URLhashListener: false,
-        autoplayHoverPause: true,
-        startPosition: 'URLHash'
-      });
-      /////////////////////
-    $(".js-example-responsive").select2({
-  theme: "classic"
+	var itemCount = $('.compair_slide .item').length;
+
+var owl = $('.compair_slide');
+owl.owlCarousel({
+  center: false,
+  items: 3,
+  loop: false,
+  margin: 0,
+  mouseDrag: itemCount > 1,
+  touchDrag: itemCount > 1,
+  nav: itemCount > 3, // default nav for desktop
+  responsive: {
+    0: {
+      items: 2,
+      nav: false, // no arrows on mobile
+      mouseDrag: itemCount > 1,
+      touchDrag: itemCount > 1
+    },
+    600: {
+      items: 3,
+      nav: itemCount > 3,
+      mouseDrag: itemCount > 3,
+      touchDrag: itemCount > 3
+    }
+  },
+  URLhashListener: false,
+  autoplayHoverPause: true,
+  startPosition: 'URLHash'
 });
+
+	////
+    $(".js-example-responsive").select2({
+		theme: "classic"
+	});
 
 $('.request_info_inquire').on('click', function(){
 	var pid = $(this).attr('data-property-id');

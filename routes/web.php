@@ -9,6 +9,8 @@
 | contains the "web" middleware group. Now create something great!
 |
 */
+Route::get('/compare', [CompareController::class, 'index'])->middleware('nocache');
+Route::get('/compare-projects', [CompareController::class, 'compareProjects'])->middleware('nocache');
 /*Route::get('/customer/print-pdf', [ 'as' => 'customer.printpdf', 'uses' => 'CustomerController@printPDF']);*/
 Route::get('/test-pdf', function () {
     ini_set('max_execution_time', 300);
@@ -487,6 +489,7 @@ Route::group(['namespace' => 'Admin', 'prefix' => 'admin'], function () {
     Route::get('career', 'IndexController@career_page'); 
 	Route::get('about-us', 'IndexController@aboutus_page'); 
 	Route::post('about-us', 'IndexController@about_us_sendemail');
+	Route::get('landing-page', 'IndexController@landing_page'); 
 
 	Route::get('contact-us', 'IndexController@contact_us_page');
 	Route::post('contact-us', 'IndexController@contact_us_sendemail');

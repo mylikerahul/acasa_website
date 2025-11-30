@@ -12,7 +12,34 @@ use Illuminate\Support\Str;
 .f-fra{font-family: 'Fraunces', serif !important;}
 .f-dm{font-family: 'DM Sans', sans-serif !important;}
 #text_slider{position: absolute;}
+.fs-56{font-size:35px !important;}
 .tslide{display:none;}
+.agent-card {
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.agent-card:hover {
+    transform: scale(1.03);
+}
+
+.agent-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.5); /* semi-transparent dark overlay */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    font-size: 0.85rem;
+}
+
+.agent-card:hover .agent-overlay {
+    opacity: 1;
+}
 .dev-item:hover a.hover-show{display:block !important;}
 .select2-container{width:100% !important;}
 .bg-black {background: #141414 !important;padding: 11px 20px !important;font-weight: 600 !important;}
@@ -27,15 +54,20 @@ use Illuminate\Support\Str;
 .featured-info {border-top: 1px solid #EEEEEE;padding: 8px;color: #545454;}
 .fw-400{font-weight: 400 !important;}
 .pr-55{padding-right: 55px;}
+.w-92{width: 92% !important;}
+.lh-48{line-height: 48px !important;}
 .pr-32{padding-right: 32px;}
+.mb-20{margin-bottom: 20px !important;}
 .lh-72{line-height: 72px !important;}
 #search .dropdown-menu{z-index: 5;}
 .select2-container--open .select2-dropdown--below{z-index: 5;}
 .lh-1_2{line-height: 1.2 !important;}
+.mb-30{margin-bottom: 30px;}
+.zoom-guide-img:hover{transform: scale(1.07);}
 .pr-10p{padding-right: 10%;}
 .crop {background-size: cover !important;height: 240px;}
 .fs-24{font-size: 24px !important;}
-.blog-border {padding: 16px 26px 24px 26px;}
+.blog-border {padding: 16px 26px 24px 26px;min-height: 260px;}
 .pt-20{padding-top: 20px !important;}
 .pb-64{padding-bottom: 64px !important;}
 .pt-64{padding-top: 64px !important;}
@@ -64,7 +96,6 @@ use Illuminate\Support\Str;
 	.bg-black{background: #141414 !important;padding: 9px 20px !important;font-weight: 600 !important;color: #F7F7F7 !important;}
 	.shedule_btn{padding: 13px 20px !important;}
 	.m-height-152{min-height:152px;}
-	.feature_property{min-height: 566px;}
 	.mpt-36{padding-top: 36px !important;}
 	.mpb-36{padding-bottom: 36px !important;}
 	.mpb-48{padding-bottom: 48px !important;}
@@ -82,11 +113,27 @@ use Illuminate\Support\Str;
 	.m-pr-10{padding-right: 10px !important;}
 	.m-pt-20{padding-top: 20px;}
 }
-.home_slider .card-header{display:none;}
+.home_slider .card-header{display:block;}
 .compare-container {background: #F7F7F7;}
 .c75{color:#757575 !important;}
 .c14{color:#141414 !important;}
 .lh-600{line-height:60px !important;}
+.feature_property .owl-dots{display: none !important;}
+.owl-prev-custom, .owl-prev-custom:hover, .owl-next-custom, .owl-next-custom:hover{background: #ffffffd4;box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.3);border-radius: 30px;width: 30px;height: 30px;}
+.blog_loop .owl-nav {
+    display: none !important;
+}
+.loop .owl-prev{top: 34%;left: -10px;}
+.loop .owl-next{top: 34%;right: -23px;}
+.custom-next, .custom-prev{top: 40% !important;padding: 6px 3px !important;}
+.custom-next{
+    right: -18px !important;
+}
+.custom-prev{
+    left: 2px !important;
+    z-index: 2 !important;
+}
+.c_img{max-width: 350px;height: auto;border-radius: 12px;}
 </style>
 	<div class="container-xx p-0 bg-white">
 		<div class="container pl-0 pr-0 mm-0 m-w-100">
@@ -137,14 +184,14 @@ use Illuminate\Support\Str;
 										 <?php $form_pro = (!empty($_REQUEST['for_prop']))? $_REQUEST['for_prop'] :''; ?>
 										<div class="s_heading">Types of Properties</div>
 										<div class="row">
-											<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center pl-0"><label class="selected_item box link" for="ready_to_move"><input type="checkbox" class="for_prop" id="ready_to_move" name="for_prop[]" value="Ready to move" data-item="Ready to Move"  /><label for="ready_to_move">Ready to move in</label></label></div>
-											<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center p-0"><label class="selected_item box link" for="under_construction"><input type="checkbox" class="for_prop" id="under_construction" name="for_prop[]" value="under construction" data-item="Under Construction" /><label for="under_construction">Under construction</label></label></div>
-											<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center pl-0"><label class="selected_item box link" for="apartment"><input type="checkbox" class="for_prop" id="apartment" name="for_prop[]" value="apartment" data-item="Apartment" /><label for="apartment">Apartment</label></label></div>
-											<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center p-0"><label class="selected_item box link" for="Villa"><input type="checkbox" class="for_prop" id="Villa" name="for_prop[]" value="villa" data-item="Villa" /><label for="Villa">Villa</label></label></div>
-											<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center pl-0"><label class="selected_item box link" for="townhouse"><input type="checkbox" class="for_prop" id="townhouse" name="for_prop[]" value="townhouse" data-item="Town house" /><label for="townhouse">Town house</label></label></div>
-											<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center p-0"><label class="selected_item box link" for="sale"><input type="checkbox" class="for_prop" id="sale" name="for_prop[]" value="Resale" data-item="Sale" /><label for="sale">Sale</label></label></div>
-											<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center pl-0"><label class="selected_item box link" for="new_development"><input type="checkbox" class="for_prop" id="new_development" name="for_prop[]" value="Off plan" data-item="New Development" /><label for="new_development">New Development</label></label></div>
-											<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center p-0"><label class="selected_item box link" for="rent"><input type="checkbox" class="for_prop" id="rent" name="for_prop[]" value="Rental" data-item="Rent" /><label for="rent">Rent</label></label></div>
+											<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center pl-0"><label class="selected_item box link" for="ready_to_move"><input type="checkbox" class="for_prop form-check-input" id="ready_to_move" name="for_prop[]" value="Ready to move" data-item="Ready to Move"  /><label for="ready_to_move">Ready to move in</label></label></div>
+											<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center p-0"><label class="selected_item box link" for="under_construction"><input type="checkbox" class="for_prop form-check-input" id="under_construction" name="for_prop[]" value="under construction" data-item="Under Construction" /><label for="under_construction">Under construction</label></label></div>
+											<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center pl-0"><label class="selected_item box link" for="apartment"><input type="checkbox" class="for_prop form-check-input" id="apartment" name="for_prop[]" value="apartment" data-item="Apartment" /><label for="apartment">Apartment</label></label></div>
+											<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center p-0"><label class="selected_item box link" for="Villa"><input type="checkbox" class="for_prop form-check-input" id="Villa" name="for_prop[]" value="villa" data-item="Villa" /><label for="Villa">Villa</label></label></div>
+											<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center pl-0"><label class="selected_item box link" for="townhouse"><input type="checkbox" class="for_prop form-check-input" id="townhouse" name="for_prop[]" value="townhouse" data-item="Town house" /><label for="townhouse">Town house</label></label></div>
+											<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center p-0"><label class="selected_item box link" for="sale"><input type="checkbox" class="for_prop form-check-input" id="sale" name="for_prop[]" value="Resale" data-item="Sale" /><label for="sale">Sale</label></label></div>
+											<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center pl-0"><label class="selected_item box link" for="new_development"><input type="checkbox" class="for_prop form-check-input" id="new_development" name="for_prop[]" value="Off plan" data-item="New Development" /><label for="new_development">New Development</label></label></div>
+											<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center p-0"><label class="selected_item box link" for="rent"><input type="checkbox" class="for_prop form-check-input" id="rent" name="for_prop[]" value="Rental" data-item="Rent" /><label for="rent">Rent</label></label></div>
 										</div>
 										<div class="clearfix"></div>
 										<div class="col-12 text-center p-0 row">
@@ -275,9 +322,37 @@ use Illuminate\Support\Str;
 			</div>
 		</div>
 	</div>
-	<div class="container-xx pl-0 pr-0 home">
+	<div class="container-xx pl-0 pr-0 home">	
+		<div class="section3 mpb-0 mpt-0">
+			<div class="p-56 mpt-15 pb-0 pt-0">
+				<div class="row">
+					<div class="col-12 col-sm-8 col-lg-8 col-md-8 col-xl-8 col-xxl-8 p-0">
+						<p class="text-start fs-48 pf ls-02 fw-400 mb-20 lh-48 mt-20">Featured Projects</p>
+					</div>
+				</div>
+			</div>
+			<div class="p-56 mpt-15 pb-0 pt-0 feature_property home_slider">
+				<div class="loop owl-carousel owl-theme pl-0 pr-0">
+						<?php $pi = 1; ?>
+						@foreach($featured_projects as $featured)
+						<div class="col item">
+							<?php
+						
+						$pclass = 'p-0';
+						echo product_item($featured, 12, $pclass); ?>
+						</div>
+						<?php $pi++; ?>
+						@endforeach
+				</div>
+			</div>
+			
+		</div>
+		<div class="clearfix"></div>
+			<center class="pt-10 pb-20"><a href="{{url('/new-projects-in-dubai') }}" class="btn btn-outline">All Projects</a></center>
+	</div>
+	<div class="container-xx pl-0 pr-0 home bg-white">
 		<div class="container p-0 m-w-100 mp-0 mm-0">
-			<div class="section2 property mpb-0 mpt-40">
+			<div class="section2 property mpb-0 pt-20">
 				<?php 
 				$i=1;
 				//$f_sales = \App\Models\Properties::where(['featured_property'=>1])->orderBy('id', 'desc')->groupBy('project_id')->orderBy('updated_at', 'desc')->inRandomOrder()->get()->take(3); 
@@ -289,16 +364,17 @@ use Illuminate\Support\Str;
     ->get();
 				$comp_item = session_property();
 				?>
-				<p class="fs-48 pf ls-02 text-start fw-400 c-black lh-72">Featured Properties</p>
-				<div class="col-12 col-sm-12 col-lg-6 col-md-6 col-xl-6 col-xxl-6"><p>A Casa is all set to help you find a dream home in Dubai. Get your favourite Luxury Apartments, Villas, Penthouses, Plot.</p></div>
-				<div class="row pt-64 mpt-40 m-hide">
+				<p class="fs-48 pf ls-02 text-start fw-400 c-black lh-48 mb-20 mt-20">Featured Properties</p>
+				<div class="row m-hide">
 					@foreach($f_sales as $item)
 					<?php
-					$cl = 'pl-24 pr-24';
+					$cl = 'pl-12 pr-12';
 					if($i == 1){ 
-						$cl = 'pl-0 pr-24';
+						$cl = 'pl-0 pr-12';
+					}elseif($i % 3 == 0){ 
+						$cl = 'pl-12 pr-0';
 					}else if($i == count($f_sales)){
-						$cl = 'pl-24 pr-0';
+						$cl = 'pl-12 pr-12';
 					} ?>
 					<div class="col-12 col-sm-4 col-md-4 col-xl-4 col-xxl-4 mpl-0 mpr-0 mpb-32 {{$cl}}">
 						<?php echo property_item($item); ?>
@@ -306,7 +382,7 @@ use Illuminate\Support\Str;
 					<?php $i++; ?>
 					@endforeach
 				</div>
-				<div class="row mpt-40 mpb-40 m-show-only feature_property home_slider">
+				<div class="row mpt-0 mpb-40 m-show-only feature_property home_slider">
 					<div class="loop owl-carousel owl-theme pl-0 pr-0">
 							@foreach($f_sales as $item)
 							<div class="col item">
@@ -318,269 +394,107 @@ use Illuminate\Support\Str;
 				</div>
 			</div>
 			<div class="clearfix"></div>
-			<center class="pb-56"><a href="{{url('/properties-for-sale-in-dubai') }}" class="btn btn-outline">View all Properties</a></center>
+			<center class="pb-20"><a href="{{url('/properties-for-sale-in-dubai') }}" class="btn btn-outline">All Properties</a></center>
 		</div>	
 	</div>
-	<div class="container-xx pl-0 pr-0 home bg-white">	
-		<div class="section3 mpb-40 mpt-0">
-			<div class="p-56 pb-0">
-				<div class="row">
-					<div class="col-12 col-sm-8 col-lg-8 col-md-8 col-xl-8 col-xxl-8 p-0">
-						<p class="text-start fs-48 pf ls-02 fw-400">Featured Projects</p>
-						<p class="pb-20 m-0 lh-30 fs-20 mpb-16">We list only the most extraordinary projects that are personally handpicked by our Real Estate brokers. Browse through this section to discover a comprehensive portfolio of luxury properties in Dubai. We feature only the most trusted developers and are proud of our association with them.</p>
-					</div>
-					<div class="col-12 col-sm-4 col-lg-4 col-md-4 col-xl-4 col-xxl-4 text-end mtext-left mp-0 mpb-48">
-						<a href="{{url('/')}}/new-projects-in-dubai" class="btn btn-outline m-pull-left">View all Projects</a>
-					</div>
-				</div>
-			</div>
-			<div class="row pl-16 pr-16 m-pl-0 m-hide">
-				 @foreach($featured_projects as $featured)
-				 <?php echo product_item($featured); ?>
-				 @endforeach
-			</div>
-			
-			<div class="row pl-16 pr-16 m-pl-0 m-show-only feature_property home_slider">
-				<div class="loop owl-carousel owl-theme pl-0 pr-0">
-						@foreach($featured_projects as $featured)
-						<div class="col item">
-							<?php echo product_item($featured); ?>
-						</div>
-						<?php $i++; ?>
-						@endforeach
-				</div>
-			</div>
-			
-		</div>
-		<div class="clearfix"></div>
-			<center class="pb-16"><a href="{{url('/new-projects-in-dubai') }}" class="btn btn-outline">View all Projects</a></center>
-	</div>
-	<div class="container-xx pl-0 pr-0 bg-white home mpb-40">
-		<div class="section5 mpt-0 mpb-0">
-			<div class="container p-0 mp-0 mm-0 m-w-100">
-				<div class="row">
-					<div class="col-12 col-sm-8 col-lg-8 col-md-8 col-xl-8 col-xxl-8 p-0">
-						<div class="text-orange fs-16 dpb-4 mpb-12">Our Developers</div>
-						<p class="text-start pf fs-48 fw-400 pb-16 c-black">Popular Developers In Dubai</p>
-						<p class="pb-32 lh-30 fs-20 mpb-16">Taking Pride In Constructing a Futuristic Urban Oasis </p>
-					</div>
-					<div class="col-12 col-sm-4 col-lg-4 col-md-4 col-xl-4 col-xxl-4 text-end mtext-left mp-0">
-						<a href="{{url('/')}}/developers" class="btn btn-outline m-pull-left">View All Developers</a>
-					</div>
-				</div>
-				<div class="row pt-32 mpt-40 home_slider">
-				<div class="loop1 owl-carousel owl-theme pl-0 pr-0">
-				<?php $i=1; ?>
-				@foreach($developers as $developer)
-					<div class="dev-item col item">
-						<div class="row">
-							<div class="col-12 col-sm-12 col-md-3 col-xl-3 col-xxl-3 mp-0">
-								<a target="_blank" class="no-link" href="{{url('/developers/'.$developer->seo_slug)}}">
-									<img style="border: 1px solid #CACACA;" src="{{ URL::asset('public/upload/developers/'.$developer->image.'.webp') }}" 
-									class="img-responsive img-circle m-dev-img" alt="{{$developer->name}}">
-								</a>
-							</div>
-							<div class="col-12 col-sm-12 col-md-9 col-xl-9 col-xxl-9 mp-0 developer_info">
-								<h5>
-								<b>
-								<?php
-									if(!empty($developer->name)){ 
-										$dn = strlen($developer->name);
-										$dot = '';
-										if($dn > 20){ $dot = '..';}
-										echo substr($developer->name, 0, 20).''.$dot;
-									} 
-								?>
-								</b>
-								<svg class="pull-right hover-hide" width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-								<path d="M11.2582 22.4818L20.7126 13.0274L20.7126 19.8891L22.5456 19.8891L22.5456 9.89802L12.5546 9.89802L12.5546 11.7311L19.4162 11.7311L9.96185 21.1854L11.2582 22.4818Z" fill="black"/>
-								</svg>
-								<svg class="pull-right hover-show hidden mt-7" width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
-								<path d="M2.71573 18.052L15.6081 5.15971V14.5165L18.1077 14.5165L18.1077 0.892325L4.4835 0.892324L4.4835 3.39195L13.8403 3.39195L0.947967 16.2843L2.71573 18.052Z" fill="black"/>
-								</svg>
-								</h5>
-								<p class="text-orange">{{num_property_bydeveloperid($developer->id)}} Properties & {{num_project_bydeveloperid($developer->id)}} Project</p>
-								<?php 
-								$desc = (!empty($developer->informations))? strip_tags($developer->informations) : ''; 
-								$active_read_more= 0;
-								$des_len = 0;
-								//hover-hide
-								?>
-								<div class="show_info">
-									<p>
-										<?php if(!empty($desc)){ $des_len = strlen($desc); echo substr($desc, 0, 73); } if($des_len > 73){ $active_read_more= 1; echo '..';} ?>
-										@if($active_read_more == 1)
-											<a class="read_more">Read more</a>
-										@endif
-									</p>
-								</div>
-								<div class="hide_info" style="display:none;">
-									<p>
-										<?php echo $desc; ?>
-										<a class="read_less">Read less</a>
-									</p>
-								</div>
-								<a href="{{url('/developers/'.$developer->seo_slug)}}" class="btn btn-outline btn-view-property mt-20 hover-show m-show" style="display: none;">View Properties</a>
-							</div>
-						</div>
-					</div>
-					<?php $i++; ?>
-				@endforeach
-				</div>
-				</div>
-			</div>
-		</div>
-	</div>
-	<div class="section6-2 compare-container hidden">
-		<div class="p-64 mpt-40 mpb-40 mpl-16 mpr-16">
-			<div class="row">
-				<div class="col-12 compare-right p-0">
-					<div class="c-container" style="width:70%;margin:0 auto;">
-						<div class="col-12 col-sm-12 col-lg-12 col-md-12 col-lg-12 col-xl-12 col-xxl-12 p-0 text-center">
-							<div class="text-orange fs-16 lh-24 fw-600 dpb-4 mpb-12">Features</div>
-							<p class="text-black pf fs-48 fw-400 lh-600 pb-16" style="width:80%;margin:0 auto;">Compare your favourites Properties and Projects</p>
-							<p class="mfs-18 mpb-48 mb-0 c75 lh-30 fw-400 fs-20 pb-16">Compare properties to learn about the distinguished attributes of any two projects of your choice, based on 'six' important parameters. There is no other portal in Dubai that allows home seekers to compare properties online. </p>
-						</div>
-						<div class="col-12 col-sm-5 col-lg-12 col-md-12 col-lg-12 col-xl-12 col-xxl-12 text-center mp-0 pt-16">
-							<a href="{{ url('/compare#properties')}}" class="link"><img class="lazyload"  alt="Cp 1" data-src="{{ URL::asset('public/assets/go-to-compare-btn.svg') }}" /></a>
-						</div>
-					</div>	
-					<div class="row mpt-40 pt-40">
-						<div class="col row">
-							<div class="col-sm-12 pr-0 pb-16">
-							<img class="lazyload"  alt="Cp 1" data-src="{{ URL::asset('public/assets/cp1.svg') }}" />
-							</div>
-							<b class="bp-6 c14 fs-20 lh-30 fw-500"> Compare Properties</b>
-							<p class="c75 lh-24 fw-400 fs-16 pb-20">Over 100 properties to compare based on parameters such as; price, total area, no. of bedrooms, location, and much more.</p>
-							<a href="{{ url('/compare#properties')}}" class="fs-16 lh-24 fw-500 text-orange link">Compare Properties <img class="lazyload" alt="Arrow Right Colored" data-src="{{ URL::asset('public/assets/arrow-right-colored.webp') }}" /></a>
-						</div>
-						<div class="col">
-							<div class="col-sm-12 pl-0 pr-0 pb-16">
-							<img class="lazyload"  alt="Cp 2" data-src="{{ URL::asset('public/assets/cp-2.svg') }}" />
-							</div>
-							<b class="bp-6 c14 fs-20 lh-30 fw-500"> Compare Projects</b>
-								<p class="c75 lh-24 fw-400 fs-16 pb-20">Discover potential projects by shortlisting and comparing their features.</p>
-								<a href="{{ url('/compare-projects')}}" class="fs-16 lh-24 fw-500 text-orange link">Compare projects <img class="lazyload" alt="Arrow Right Colored" data-src="{{ URL::asset('public/assets/arrow-right-colored.webp') }}" /></a>
-						</div>
-						<div class="col">
-							<div class="col-sm-12 pl-0 pr-0 pb-16">
-							<img class="lazyload" alt="Cp 3"  data-src="{{ URL::asset('public/assets/cp-3.svg') }}" />
-							</div>
-							<b class="bp-6 c14 fs-20 lh-30 fw-500"> Compare 6 Properties at once</b>
-							<p class="c75 lh-24 fw-400 fs-16 pb-20">A side-by-side comparison conveniently compares and highlights the similarities and differences between the properties you choose.</p>
-							<a href="{{ url('/compare#properties')}}" class="fs-16 lh-24 fw-500 text-orange link">Go to Compare <img class="lazyload" alt="Arrow Right Colored" data-src="{{ URL::asset('public/assets/arrow-right-colored.webp') }}" /></a>
-						</div>
-					</div>
-				</div>
-			</div>
+	
+	<div class="container-xx pl-0 pr-0 home mpb-40">
+		<div class="section5 mpt-0 mpb-0 pt-0">
+		@include("_particles.developers_logo")	
 		</div>
 	</div>
 	<div class="section bg-white tour-container">
-		<?php /*
-		<div class="p-56 mpt-40 mpb-40">
-			<div class="row">
-				<div class="col-12 col-sm-12 col-md-5 col-lg-6 col-xl-6 col-xxl-6 p-0">
-					<div class="text-orange fs-16 dpb-4 mpb-12">Features</div>
-					<p class="text-start pf fs-48 fw-400 pb-16 m-0 c-black lh-1_2">Schedule a virtual tour of your favourite property.</p>
-					<p class="mpb-16 fs-20 fw-400 lh-30 pb-16 m-0 pr-55 m-pr-0">Take a walkthrough of your potential home by exploring the interiors and exteriors of the property. With just a few taps you can experience what it would be like living there by taking a virtual tour from the bedroom room to the living room and beyond. </p>
-					<a href="{{ url('/compare#properties')}}" class="btn bg-black fs-16 text-white shedule_btn">Schedule Now</a>
-				</div>
-			</div>	
-			<div class="row pt-64 mpt-40 m-hide">
-				<div class="col-12 col-sm-4 col-lg-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 mpl-0 mpr-0 mpb-40">
-					<div class="tour-item">
-						<div class="tour-pic">
-							<img class="img-responsive"  alt="T1" src="{{ URL::asset('public/assets/t1.webp') }}" />
+		<!-- -->
+		<div class="container">
+			<div class="row py-5 gy-4">
+				<!-- Buyer Guide -->
+				<div class="col-12 col-lg-6">
+					<a href="{{url('/buyer-guide')}}" class="text-decoration-none text-reset d-flex align-items-center flex-wrap flex-lg-nowrap gap-4">
+						<img src="{{ URL::asset('public/assets/img/buyerguide.webp') }}"
+							 alt="Buyer Guide"
+							 class="img-fluid rounded-4 shadow-sm zoom-guide-img c_img" />
+						<div>
+							<h2 class="fs-3 fw-semibold text-dark mb-2">Buyer Guide</h2>
+							<p class="mb-0 fs-6 text-muted">
+								<span class="text-primary fw-medium text-dark">View more</span>
+								<svg class="ms-2 text-dark" width="20" height="20" viewBox="0 0 32 32" fill="none"
+									 xmlns="http://www.w3.org/2000/svg">
+									<path d="M11.2582 22.4818L20.7126 13.0274L20.7126 19.8891L22.5456 19.8891L22.5456 9.89802L12.5546 9.89802L12.5546 11.7311L19.4162 11.7311L9.96185 21.1854L11.2582 22.4818Z"
+										  fill="#0d6efd"></path>
+								</svg>
+							</p>
 						</div>
-						<p class="pt-32 text-start fs-24 fw-600 lh-32 c-black">Select your favourite property </p>
-						<p>We want to help you narrow down on your property search. Simply choose your most preferred neighborhood and mention the basic specifications to get started with. </p>
-					</div>
+					</a>
 				</div>
-				<div class="col-12 col-sm-4 col-lg-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 mpl-0 mpr-0 mpb-40">
-					<div class="tour-item">
-						<div class="tour-pic">
-							<img class="img-responsive" alt="T2" src="{{ URL::asset('public/assets/t2.webp') }}" />
-						</div>
-						<p class="pt-32 text-start fs-24 fw-600 lh-32 c-black">Enter your perosnal information </p>
-						<p>Just drop in your contact details and elaborate on what you are looking out for so that our portal can enlist only suitable projects that match your criteria. </p>
-					</div>
-				</div>
-				<div class="col-12 col-sm-4 col-lg-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 mpl-0 mpr-0">
-					<div class="tour-item">
-						<div class="tour-pic">
-							<img class="img-responsive" alt="T3" src="{{ URL::asset('public/assets/t3.webp') }}" />
-						</div>
-						<p class="pt-32  text-start fs-24 fw-600 lh-32 c-black">You’re all set!</p>
-						<p>Sit back and have a glance at the filtered properties based on your requirements. Compare price points, total area, and no. of beds, and much more, to make an informed decision. </p>
-					</div>
-				</div>
-			</div>
 
-		</div>
-		*/ ?>
-		
-		<div class="pt-20 row p-56">
-			<div class="col-12 col-lg-6 col-md-6 col-sm-12 pr-12 relative m-pl-0 m-pr-0">
-				<a href="{{url('/buyer-guide')}}">
-					<img class="w-100" alt="Buyer Guide" src="{{ URL::asset('public/assets/img/buyerguide.webp') }}">
-					<div class="absolute-item-2">
-						<p class="fs-36 ls-02 lh-44 fw-400 text-white pf text-start mb-2">Buyer Guide</p>
-					</div>
-				</a>
+				<!-- Seller Guide -->
+				<div class="col-12 col-lg-6">
+					<a href="{{url('/seller-guide')}}" class="text-decoration-none text-reset d-flex align-items-center flex-wrap flex-lg-nowrap gap-4">
+						<img src="{{ URL::asset('public/assets/img/sellerguide.webp') }}"
+							 alt="Seller Guide"
+							 class="img-fluid rounded-4 shadow-sm zoom-guide-img c_img" />
+						<div>
+							<h2 class="fs-3 fw-semibold text-dark mb-2">Seller Guide</h2>
+							<p class="mb-0 fs-6 text-muted">
+								<span class="text-primary fw-medium text-dark">View more</span>
+								<svg class="ms-2 text-dark" width="20" height="20" viewBox="0 0 32 32" fill="none"
+									 xmlns="http://www.w3.org/2000/svg">
+									<path d="M11.2582 22.4818L20.7126 13.0274L20.7126 19.8891L22.5456 19.8891L22.5456 9.89802L12.5546 9.89802L12.5546 11.7311L19.4162 11.7311L9.96185 21.1854L11.2582 22.4818Z"
+										  fill="#0d6efd"></path>
+								</svg>
+							</p>
+						</div>
+					</a>
+				</div>
 			</div>
-			<div class="col-12 col-lg-6 col-md-6 col-sm-12 pl-12 relative m-pl-0 m-pr-0 m-pt-20">
-				<a href="{{url('/seller-guide')}}">
-					<img class="w-100" alt="Seller Guide" src="{{ URL::asset('public/assets/img/sellerguide.webp') }}">
-					<div class="absolute-item-2">
-						<p class="fs-36 ls-02 lh-44 fw-400 text-white pf text-start mb-2">Seller Guide</p>
-					</div>
-				</a>
-			</div>
 		</div>
+		<!-- -->
 		<div class="row p-56 pt-0 pb-0 pr-0 m-pl-0" style="background: #F7F7F7;">
 			<div class="col-12 col-lg-6 col-md-6 col-sm-12 pt-64 pb-64">
-				<p class="f-fra fs-48 mfs-36 lh-1_2 c-14 ls-02 text-start mb-2" style="font-weight: 300 !important;">Want advice from our experts?</p>
-				<p class="fs-18 lh-28 fw-400 f-dm c-light pr-10p m-pr-0">Operating from Dubai, one of the world’s most dynamic cities for real estate, we have the expertise and contacts to source those properties.</p>
+				<p class="pf fs-48 mfs-36 lh-1_2 c-14 ls-02 text-start mb-2" style="font-weight: 300 !important;">Acasa is now the official marketing channel partner of Manzil Life.</p>
+				<p class="fs-18 lh-28 fw-400 c-light pr-10p m-pr-0">Together, we are building more than just business—we're cultivating a vibrant, connected community of homeowners, travelers, and investors.</p>
 			</div>
 			<div class="col-12 col-lg-6 col-md-6 col-sm-12 pr-0 m-pl-0">
 				<img class="w-100"  alt="Want advice from our experts?" src="{{ URL::asset('public/assets/img/Frame 1211.webp') }}">
 			</div>
 		</div>
-		<div class="row pt-112 mpt-56 p-56 mpb-0 home_slider our_blog" id="load_more_blogs">
-                    <center><p class="pb-36 pf fs-48 fw-400 m-text-left mb-0">Blogs</p></center>
-					<?php $blogs = \App\Models\Blog::where('status', 1)->orderBy('id', 'desc')->limit(4)->get(); ?>
-                    @if(count($blogs)>0)
-                    <?php $i = 1; $i1 = 1;
-                    $mc = count($blogs);
-                    ?>
-						<div class="loop owl-carousel owl-theme pl-0 pr-0">
-        	        @foreach($blogs as $blog)
-        	            <?php 
-        	            $title = $blog->title;
+	</div>	
+	<div class="section5 mpt-0 mpb-0 pt-0 bg-white">
+		@include("_particles.agents_slider")	
+	</div>
+	<div class="section bg-white tour-container">
+		<div class="row pt-0 p-56 mpb-0 our_blog" id="load_more_blogs">
+			<div class="d-flex justify-content-between align-items-center p-0">
+				<p class="pf fs-48 fw-400 m-text-left lh-48 mb-20 mt-20">Blogs</p>
+				<div class="custom-owl-nav">
+					<button class="owl-prev-custom btn btn-link p-0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15 18L9 12L15 6" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+					<button class="owl-next-custom btn btn-link p-0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9 18L15 12L9 6" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+				</div>
+			</div>
+
+			<?php $blogs = \App\Models\Blog::where('status', 1)->orderBy('id', 'desc')->limit(4)->get(); ?>
+			@if(count($blogs)>0)
+				<?php $i = 1; $i1 = 1; $mc = count($blogs); ?>
+				<div class="blog_loop owl-carousel owl-theme pl-0 pr-0">
+					@foreach($blogs as $blog)
+						<?php 
+						$title = $blog->title;
 						$tlen = strlen($title);
-						
 						if($tlen > 90){
 							$title = substr($title, 0, 90).'...';
-						}else{
-							$title = $title;
 						}
-        	            $link = URL::to('/').'/blogs/'.$blog->slug;
-        	            $img = (!empty($blog->imageurl))? URL::asset('public/upload/blogs/').'/'.$blog->imageurl.'.webp' : URL::asset('public/upload/gallery/default_property.gif'); 
-        	            $d=strtotime($blog->publish_date);
-        				$publish_date = date("d M y", $d);
-        				$year = date("y", $d);
-						$publish_date = (!empty($publish_date))? $publish_date : '';
-        				$desktop_btn_txt = $blog->category;
-        				$writer = (!empty($blog->writer))? $blog->writer :1;
+						$link = URL::to('/').'/blogs/'.$blog->slug;
+						$img = (!empty($blog->imageurl)) ? URL::asset('public/upload/blogs/').'/'.$blog->imageurl.'.webp' : URL::asset('public/upload/gallery/default_property.gif'); 
+						$d = strtotime($blog->publish_date);
+						$publish_date = date("d M y", $d);
+						$year = date("y", $d);
+						$publish_date = (!empty($publish_date)) ? $publish_date : '';
+						$desktop_btn_txt = $blog->category;
+						$writer = (!empty($blog->writer)) ? $blog->writer : 1;
 						$user = getUserInfo($writer);
-						$writer = (!empty($user->full_name))? $user->full_name : '';
-						$img_path ='';
-						if(!empty($user->image_icon)){
-							$img_path = URL::asset('public/upload/members/'.$user->image_icon).'-s.webp'; 
-						}else{
-							$img_path = URL::asset('public/upload/no-image.png');
-						}
-        				?>
+						$writer = (!empty($user->full_name)) ? $user->full_name : '';
+						$img_path = (!empty($user->image_icon)) ? URL::asset('public/upload/members/'.$user->image_icon).'-s.webp' : URL::asset('public/upload/no-image.png');
+						?>
 						<div class="col item">
 							<div class="row mpb-15 mpt-15">
 								<div class="col-12 p-0" style="border: 1px solid #cacaca;border-bottom: 0;">
@@ -588,42 +502,63 @@ use Illuminate\Support\Str;
 										<div class="crop" style="border-radius:0 !important;background-image:url({{$img}})"></div>
 									</a>
 								</div>
-								<div class="col-12 blog-border" style="border-top:0;border-left:1px solid #CACACA">
-									<div class="exclusive-container">
+								<div class="col-12">
+									<div class="exclusive-container pl-0 ml-0">
 										<a href="{{$link}}" class="btn white-btn font-captal">{{$desktop_btn_txt}}</a>
 									</div>
-									<a class="link blog-title1 m-0" href="{{$link}}">
+									<a class="link fs-16 lh-18 m-0" href="{{$link}}">
 										<div class="row">
-											<div class="col-11 pl-0 pr-0 blog-heading1 pt-6 fw-600 mh-96">{{$title}}</div>
-											<div class="col-1 p-0">
-												<img src="{{url('/public/assets/arrow-top.webp')}}" alt="Arrow Top" class="pull-right p-10">
-											</div>
+											<div class="col-11 pl-0 pr-0 pt-6">{{$title}}</div>
+											<div class="col-1 p-0 text-end"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
 										</div>
 									</a>
 								</div>
 							</div>
 						</div>
 					@endforeach
-					</div>
-        	    @endif
-                </div>
-                <input type="hidden" id="count_blogs" value="" />
-                <center class="pt-36 pb-70 mpt-30 m-text-left mpl-14">
-                    <a href="{{url('/blogs')}}" class="btn btn-outline"  style="width: 186px; border: 2px solid black;">View more blogs <i class="fa fa-spinner fa-spin loader" style="display:none;"></i></a>
-                </center>
+				</div>
+			@endif
+		</div>
+		<input type="hidden" id="count_blogs" value="" />
+		<center class="pt-36 pb-70 mpt-30 m-text-left mpl-14">
+			<a href="{{url('/blogs')}}" class="btn btn-outline"  style="width: 186px; border: 2px solid black;">More blogs <i class="fa fa-spinner fa-spin loader" style="display:none;"></i></a>
+		</center>
 	</div>
 	
 	<div class="m-40 mm-0 mpt-40 mpb-40 mpl-16 mpr-16">
 		<div class="blog-subscribe">
 			<div class="row">
 				<div class="col-12 col-sm-7 col-md-7 col-lg-7 col-xl-7 col-xxl-7 pr-10p mp-0">
-					<h4 class="mpr-0">Subscribe to our Newsletter</h4>
+					<h4 class="mpr-0 fs-48">Subscribe to our Newsletter</h4>
 					<p>Stay up to date with the latest news and updates</p>
 				</div>
-				<div class="col-12 col-sm-5 col-md-5 col-lg-5 col-xl-5 col-xxl-5 mp-0">
+				<div id='newslaterfrm2' class="col-12 col-sm-5 col-md-5 col-lg-5 col-xl-5 col-xxl-5 mp-0 zcwf_lblLeft newslaterfrm2">
 					@if(getcong('signup_newslatter') == 1)
-                {!! Form::open(array('url' => array('subscribe'),'name'=>'search_form','id'=>'newsletter-form','role'=>'form')) !!}
-        			<div class="input-group mb-3" style="margin: 20px 0px;">
+                {!! Form::open(array('url' => array('subscribe'),'name'=>'newslaterfrm2name','id'=>'newslaterfrm2id','role'=>'form')) !!}
+        			<!-- Zoho -->
+					<input type='text' style='display:none;' name='xnQsjsdp' value='a0f1857302244adef9516abaaaa98ab3df994663f8cf0ad4ba1f4fc1362e9716'></input> 
+					<input type='hidden' name='zc_gad' id='zc_gad' value=''></input>
+					<input type='text' style='display:none;' name='xmIwtLD' value='fd0e7eb842cbac62628b4595e49a1026a49cad49aefcb04e35189af7ae4c86907b1e759d2cd0e683166a4a04589dc150'></input> 
+					<input type='text'  style='display:none;' name='actionType' value='TGVhZHM='></input>
+					<input type='text' style='display:none;' name='returnURL' value='null' > </input>
+					<!-- Do not remove this code. -->
+					<input type='text' style='display:none;' id='ldeskuid' name='ldeskuid'></input>
+					<input type='text' style='display:none;' id='LDTuvid' name='LDTuvid'></input>
+					<!-- Do not remove this code. -->
+					<div class='zcwf_row' style="display: none;">
+						<div class='zcwf_col_fld'>
+							<input type='text' id='Last_Name' name='Last Name' aria-valuemax='80' maxlength='80'></input>
+						</div>
+					</div>
+					<div class='zcwf_row wfrm_fld_dpNn' style="display: none;">
+						<div class='zcwf_col_fld'>
+							<select class='zcwf_col_fld_slt' id='Lead_Source' name='Lead Source'>
+								<option selected value='Newsletter&#x20;Subscriber'>Newsletter Subscriber</option>
+							</select>
+						</div>
+					</div>
+        			<!-- Zoho -->
+					<div class="input-group mb-3" style="margin: 20px 0px;">
 					@if(Session::has('flash_message_subscribe'))  		
 						<button style="display:none" id="on_success" data-bs-toggle="modal" data-bs-target="#on_success_newslatter">On Success</button>
 						<div class="modal fade" id="on_success_newslatter" tabindex="-1" aria-labelledby="on_success_newslatter" aria-hidden="true">
@@ -675,7 +610,7 @@ use Illuminate\Support\Str;
                         <div class="row">
 							<div class="col-12 col-sm-8 col-md-12 col-lg-8 col-xl-8 p-0 p-0">
 								<div class="newsletter news_button">
-									<input class="float_input w-100" type="text" name="email" id="email_id" placeholder="Enter your email" required="">
+									<input class="float_input w-100" type='text' ftype='email' autocomplete='false' id='Email' aria-required='true' aria-label='Email' name='Email' aria-valuemax='100' crmlabel='' maxlength='100' placeholder="Enter your email" required />
 								</div>
 							</div>
 							<div class="col-12 col-sm-3 col-md-3 col-lg-3 col-xl-3 pr-0">
@@ -687,7 +622,7 @@ use Illuminate\Support\Str;
 								<label class="form-check-label fs-14" for="agreed"> I accept all the <a href="{{url('/terms-conditions')}}" class="text-black">Terms &amp; Conditions</a> and <a href="{{url('/privacy-policy')}}" class="text-black">Privacy Policy</a></label>
 							</div>
 							</div>
-								<button type="submit" class="btn btn-default btn_float bg-black text-white m-show-only t-show" style="padding: 12px 24px;">Subscribe</button>
+								<button id='formsubmit' role='button' type="submit" class="btn btn-default btn_float bg-black text-white m-show-only t-show formsubmit zcwf_button" value='Submit' aria-label='Submit' title='Submit' style="padding: 12px 24px;">Subscribe</button> 
 						</div>
         			</div>
         		{!! Form::close() !!}
@@ -723,36 +658,38 @@ use Illuminate\Support\Str;
 	    });
 	});
     $(document).ready(function (){
-		var owl;
-		owl= $('.loop').owlCarousel({
+		var owl = $('.loop');
+		var owlInstance = owl.owlCarousel({
 			center: false,
-			nav: true,
+			nav: false,
 			items: 3,
-			loop: true,
+			loop: false,
 			autoplay: true,
-			margin:16,
-			responsive:{
-			  0: {
-				items: 1.2,
-				nav: true,
-				mouseDrag:true,
-				touchDrag:true
+			margin: 18,
+			responsive: {
+				0: {
+					items: 1.2,
+					nav: true,
+					mouseDrag: true,
+					touchDrag: true
 				},
-			  600:{
-				items: 3,
-				nav: true,
-				mouseDrag:true,
-				touchDrag:true
-			  }
+				600: {
+					items: 3,
+					nav: true,
+					mouseDrag: true,
+					touchDrag: true,
+					stagePadding:10
+				}
 			},
 			URLhashListener: true,
 			autoplayHoverPause: true,
 		});
-		
+
 		var owl1;
 		owl1= $('.loop1').owlCarousel({
 			center: false,
 			nav: false,
+			dots: false,
 			items: 2,
 			loop: true,
 			autoplay: true,
@@ -760,13 +697,13 @@ use Illuminate\Support\Str;
 			responsive:{
 			  0: {
 				items: 1.2,
-				nav: true,
+				nav: false,
 				mouseDrag:true,
 				touchDrag:true
 				},
 			  600:{
 				items: 2,
-				nav: true,
+				nav: false,
 				mouseDrag:true,
 				touchDrag:true
 			  }
@@ -774,6 +711,40 @@ use Illuminate\Support\Str;
 			URLhashListener: true,
 			autoplayHoverPause: true,
 		});
+		//BLOG
+		let blog_owl = $('.blog_loop').owlCarousel({
+			center: false,
+			nav: false, // Set to false because we're using custom nav buttons
+			items: 3,
+			loop: true,
+			autoplay: true,
+			margin: 16,
+			responsive: {
+				0: {
+					items: 1.2,
+					nav: false,
+					mouseDrag: true,
+					touchDrag: true
+				},
+				600: {
+					items: 3,
+					nav: false,
+					mouseDrag: true,
+					touchDrag: true
+				}
+			},
+			URLhashListener: true,
+			autoplayHoverPause: true,
+		});
+
+		// Custom navigation buttons
+		$('.owl-next-custom').click(function() {
+			$('.blog_loop').trigger('next.owl.carousel');
+		});
+		$('.owl-prev-custom').click(function() {
+			$('.blog_loop').trigger('prev.owl.carousel');
+		});
+
 		
 		/*
 		owl.on('changed.owl.carousel', function(e) {

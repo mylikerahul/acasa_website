@@ -14,32 +14,47 @@ $canon = $slug;
 </div>
  <div class="container-xxl pl-0 pr-0 property">
 	<div class="container p-0 m-w-100" id="search_data">
-		<div class="row mp-20 pt-40 mpt-43">
+		<div class="row mpb-20 pt-40 mpt-43">
 			<h1 class="p-0">Archive Properties</h1>
 		</div>
-		<div class="row pb-24 mpl-16 mpr-16 mpb-10" id="load_more_data">
+		<div class="row pb-24 mpl-0 mpr-0 mpb-10" id="load_more_data">
 			<?php 
-			$i= 1;
-			$pc = 0;
-			if(!$properties->isEmpty()){
-				$pc = count($properties);
-				$comp_item = session_property();
+				$i = 1;
+				$pc = 0;
+				if (!$properties->isEmpty()) {
+					$pc = count($properties);
+					$comp_item = session_property();
+				?>
+				@foreach($properties as $it => $property)
+					@php
+						$position = ($i - 1) % 3;
+						if ($position === 0) {
+							$pclass = 'pl-0 pr-12 m-pl-0 m-pr-0';
+						} elseif ($position === 1) {
+							$pclass = 'pl-12 pr-12 m-pl-0 m-pr-0';
+						} else {
+							$pclass = 'pl-12 pr-0 m-pl-0 m-pr-0';
+						}
+					@endphp
+					<div class="col-xl-4 col-md-4 col-xxl-4 col-sm-12 col-xs-12 pb-36 mpr-0 m-pl-0 mpl-0 {{ $pclass }}">
+						<?php echo property_item($property); ?>	
+					</div>
+					<?php $i++; ?>
+				@endforeach
+			<?php 
+				} else {
+					echo '<p class="text-center">No Record Found...</p>';
+				} 
 			?>
-			@foreach($properties as $it => $property)
-				<div class="col-xl-4 col-md-4 col-xxl-4 col-sm-12 col-xs-12 pl-0 pb-36 mpr-0">
-					<?php echo property_item($property); ?>	
-				</div>
-			<?php $i++; ?>
-			@endforeach
-			<?php }else{
-				echo '<p class="text-center">No Record Found...</p>';
-			} ?>
 		</div>
-		<center class="">
+		<!--<center class="">
 			<input type="hidden" id="count_property" value="0" />
 			<input type="hidden" id="counter" value="0" />
 			<button onclick="load_more_property()" class="btn btn-primary" id="sale_button1" style="width:250px; border: 2px solid black;">Show More Properties</a>
-		</center>
+		</center> -->
+		<!-- begin:pagination -->
+            @include('_particles.pagination', ['paginator' => $properties])             
+		<!-- end:pagination -->
 		<div class="section6-0">
 			<div class="container-xxl pl-0 pr-0">
 			<div class="row">
@@ -58,6 +73,7 @@ $canon = $slug;
 </div>
 @endsection
 @push('scripts')
+<?php /*
 <script>
     function load_more_blogs(fc){
         var get_from = $('#count_blogs').val();
@@ -80,7 +96,8 @@ $canon = $slug;
               $("#loading_overlay").css("display", "none");
             }
         });
-    }    
+    }  
+	
     function load_more_property(){
         var get_from = $('#count_property').val();
         get_from = parseInt(get_from);
@@ -110,7 +127,9 @@ $canon = $slug;
             });
         }
     }
+
 </script>
+	*/ ?>
 @endpush
 
 

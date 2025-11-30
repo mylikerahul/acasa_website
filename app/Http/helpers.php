@@ -592,19 +592,22 @@ function bedroom($bed, $icon=null){
 	return $bed;
 }
 
-function product_item($item , $col=null){
+function product_item($item , $col=null,$pclass=null){
 	$comp_item = session_project();
 	$html = '';
 	$col = (!empty($col))? $col : 4;
+	if(empty($pclass)){
+		$pclass='pl-12 pr-12';
+	}
 	$id = (!empty($item->id))? $item->id : 0;
 	$checked = (in_array($id, $comp_item))? 'checked="checked"':'';
-	$html .='<div class="col-12 col-xl-'.$col.' col-md-'.$col.' col-xxl-'.$col.' col-sm-12 pb-15 pl-0 mpl-0 mpr-0 item_project" item-id="'.$id.'">
+	$html .='<div class="col-12 col-xl-'.$col.' col-md-'.$col.' col-xxl-'.$col.' col-sm-12 pb-36 '.$pclass.' mpl-0 pb-36 mpr-0 item_project" item-id="'.$id.'">
 				<div class="w-100 project-item">
 				<div class="card border-0" style="width: 100%;background-color: #000;">
 				  <div class="card-header card_mobile">
 					<label class="card_label" for="pro_'.$id.'">
 					<input '.$checked.' type="checkbox" class="form-check-input" id="pro_'.$id.'" onclick="add_to_compair('.$id.', \'project\')"> 
-					<label class="text-black" for="pro_'.$id.'">Compare</label>
+					<label class="text-black" for="pro_'.$id.'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 1L21 5M21 5L17 9M21 5H7C5.93913 5 4.92172 5.42143 4.17157 6.17157C3.42143 6.92172 3 7.93913 3 9V11M7 23L3 19M3 19L7 15M3 19H17C18.0609 19 19.0783 18.5786 19.8284 17.8284C20.5786 17.0783 21 16.0609 21 15V13" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></label>
 					</label>
 				  </div>';
 	$media_img_f = '';
@@ -629,48 +632,81 @@ function product_item($item , $col=null){
 	}
 	$slug = url('/dubai/'.$commu.''. $item->project_slug);
 	$img_count = 0;
-	if(!empty($fmedias)){
-		$s = 1;
-		$html .='<div id="fs_'.$id.'" class="carousel slide" data-interval="false">
-			<div class="carousel-inner">';
-				foreach($fmedias as $fmedia){
-					if(!empty($fmedia->path)){
-						$media_img_f =   url('/').'/public/upload/media/'.$fmedia->path;
-						if(file_exists(public_path() .'/upload/media/'.$fmedia->path)){
-							$img_count++;
-						}
-						$ac_class = ($s == 1)? 'active':'';
-						$html .='<div class="carousel-item '.$ac_class.'">
-							<a class="link" href="'.$slug.'" target="_blank">
-							<div class="crop h-active" style="background-image:url(\''.$media_img_f .'\')"></div>
-							</a>
-						</div>';
-					}
-				   $s++;
-				}
-				$html .='
-					</div>
-					<button class="carousel-control-prev" type="button" data-bs-target="#fs_'.$id.'" data-bs-slide="prev" style="transform: matrix(-1, 0, 0, 1, 0, 0);">
-						<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M10.5069 18.7071L9.79981 19.4142L8.38559 18L9.0927 17.2929L10.5069 18.7071ZM15.7998 12L16.5069 11.2929C16.8974 11.6834 16.8974 12.3166 16.5069 12.7071L15.7998 12ZM9.0927 6.70711L8.38559 6L9.79981 4.58579L10.5069 5.29289L9.0927 6.70711ZM9.0927 17.2929L15.0927 11.2929L16.5069 12.7071L10.5069 18.7071L9.0927 17.2929ZM15.0927 12.7071L9.0927 6.70711L10.5069 5.29289L16.5069 11.2929L15.0927 12.7071Z" fill="#141414"/>
-						</svg>
-					</button>
-					<button class="carousel-control-next" type="button" data-bs-target="#fs_'.$id.'" data-bs-slide="next">
-						<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-							<path d="M10.5069 18.7071L9.79981 19.4142L8.38559 18L9.0927 17.2929L10.5069 18.7071ZM15.7998 12L16.5069 11.2929C16.8974 11.6834 16.8974 12.3166 16.5069 12.7071L15.7998 12ZM9.0927 6.70711L8.38559 6L9.79981 4.58579L10.5069 5.29289L9.0927 6.70711ZM9.0927 17.2929L15.0927 11.2929L16.5069 12.7071L10.5069 18.7071L9.0927 17.2929ZM15.0927 12.7071L9.0927 6.70711L10.5069 5.29289L16.5069 11.2929L15.0927 12.7071Z" fill="#141414"/>
-						</svg>
-					</button>
-			</div>';
-		}else{
-			$building = (!empty($item->sub_community_id))? get_project_data($item->sub_community_id)->name : $item->building;
-			$default_property = url('/public/upload/gallery/default_property.gif');
-			$html .='<a class="link" href="'.$slug.'" target="_blank">
-						<img class="card-img-top h-active" alt="'.$building.'" src="'.$default_property.'">     
-					</a>';
-		}
-		$html .='<div class="card-body-abs">
+	//
+if (!empty($fmedias)) {
+    $s = 1;
+
+    // ✅ Count valid media records
+    $valid_media_count = 0;
+    foreach ($fmedias as $fmedia) {
+        if (!empty($fmedia->path)) {
+            $valid_media_count++;
+        }
+    }
+
+    $html .= '<div id="fs_' . $id . '" class="carousel slide carousel-project" data-interval="false">';
+
+    // ✅ Show dots only if more than one item
+    if ($valid_media_count > 1) {
+        $html .= '<div class="carousel-indicators">';
+        $i = 0;
+        foreach ($fmedias as $fmedia) {
+            if (!empty($fmedia->path)) {
+                $activeClass = ($i === 0) ? 'active' : '';
+                $ariaCurrent = ($i === 0) ? 'aria-current="true"' : '';
+                $html .= '<button type="button" data-bs-target="#fs_' . $id . '" data-bs-slide-to="' . $i . '" class="' . $activeClass . '" ' . $ariaCurrent . ' aria-label="Slide ' . ($i + 1) . '"></button>';
+                $i++;
+            }
+        }
+        $html .= '</div>';
+    }
+
+    $html .= '<div class="carousel-inner">';
+    foreach ($fmedias as $fmedia) {
+        if (!empty($fmedia->path)) {
+            $media_img_f = url('/') . '/public/upload/media/' . $fmedia->path;
+            if (file_exists(public_path() . '/upload/media/' . $fmedia->path)) {
+                $img_count++;
+            }
+            $ac_class = ($s == 1) ? 'active' : '';
+            $html .= '<div class="carousel-item ' . $ac_class . '">
+                <a class="link" href="' . $slug . '" target="_blank">
+                <div class="crop h-active" style="background-image:url(\'' . $media_img_f . '\')"></div>
+                </a>
+            </div>';
+        }
+        $s++;
+    }
+    $html .= '</div>';
+
+    // ✅ Show arrows only if more than one item
+    if ($valid_media_count > 1) {
+        $html .= '
+        <button class="carousel-control-prev" type="button" data-bs-target="#fs_' . $id . '" data-bs-slide="prev" style="transform: matrix(-1, 0, 0, 1, 0, 0);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10.5069 18.7071L9.79981 19.4142L8.38559 18L9.0927 17.2929L10.5069 18.7071ZM15.7998 12L16.5069 11.2929C16.8974 11.6834 16.8974 12.3166 16.5069 12.7071L15.7998 12ZM9.0927 6.70711L8.38559 6L9.79981 4.58579L10.5069 5.29289L9.0927 6.70711ZM9.0927 17.2929L15.0927 11.2929L16.5069 12.7071L10.5069 18.7071L9.0927 17.2929ZM15.0927 12.7071L9.0927 6.70711L10.5069 5.29289L16.5069 11.2929L15.0927 12.7071Z" fill="#141414"/>
+            </svg>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#fs_' . $id . '" data-bs-slide="next">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M10.5069 18.7071L9.79981 19.4142L8.38559 18L9.0927 17.2929L10.5069 18.7071ZM15.7998 12L16.5069 11.2929C16.8974 11.6834 16.8974 12.3166 16.5069 12.7071L15.7998 12ZM9.0927 6.70711L8.38559 6L9.79981 4.58579L10.5069 5.29289L9.0927 6.70711ZM9.0927 17.2929L15.0927 11.2929L16.5069 12.7071L10.5069 18.7071L9.0927 17.2929ZM15.0927 12.7071L9.0927 6.70711L10.5069 5.29289L16.5069 11.2929L15.0927 12.7071Z" fill="#141414"/>
+            </svg>
+        </button>';
+    }
+
+    $html .= '</div>';
+} else {
+    $building = (!empty($item->sub_community_id)) ? get_project_data($item->sub_community_id)->name : $item->building;
+    $default_property = url('/public/upload/gallery/default_property.gif');
+    $html .= '<a class="link" href="' . $slug . '" target="_blank">
+        <img class="card-img-top h-active" alt="' . $building . '" src="' . $default_property . '">     
+    </a>';
+}
+
+	//
+	$html .='<!--<div class="card-body-abs">
 						<span class="card-btn-white">'.$ltype.'</span>
-					</div>
+					</div>-->
 		</div>
 			<div class="pt-20 pb-20 pl-12 pr-12 mpt-12 mpb-12 mpl-14 mpr-14 top-less-border">
 					<div class="col-12 p-0">
@@ -703,7 +739,7 @@ function product_item($item , $col=null){
 		$ProjectName = substr($ProjectName, 0, 26).'..';
 	}
 	$html .='<div class="col-10 text-left p-0">
-				<h5 class="m-0 pt0"><a class="link" href="'.$slug.'" target="_blank"><b class="ff-m fs-18 lh-18 m-0">'.$ProjectName.'</b></a></h5>
+				<h5 class="m-0 pt0"><a class="link" href="'.$slug.'" target="_blank"><b class="fs-18 lh-18 m-0">'.$ProjectName.'</b></a></h5>
 			</div>
 			<div class="col-2 text-right p-0">
 				<i style="cursor: pointer;" class="pull-right fa text-gray hart-icon '.$cl.' '.$clicked.'" onclick="'.$add_to_favorite.'"  aria-hidden="true"></i>
@@ -713,16 +749,15 @@ function product_item($item , $col=null){
 	if(!empty($item->community_id)){
 		$gscd = get_sub_community_data($item->community_id);
 		if(!empty($gscd->name)){
-			$address =$gscd->name.',';
+			$address = $gscd->name;
 		}
-	}
-	if(!empty($item->city_id)){
+	}elseif(!empty($item->city_id)){
 		$gcd = get_community_data($item->city_id);
 		if(!empty($gcd->name)){
-			$address .=' '.$gcd->name;
+			$address =$gcd->name;
 		}
 	}
-	$html .='<div class="card-text pb-2 mh-13 lh-13 fs-13 ff-m">'.$address.'</div>';
+	$html .='<div class="card-text pb-2 mh-14 lh-14 fs-14">'.$address.'</div>';
 	$area_size = (!empty($item->area_size))? $item->area_size : 2;
 	$asize_id = get_area_size_id($area_size);
 	$area_name = (!empty($asize_id->name))? $asize_id->name : '';
@@ -744,7 +779,7 @@ function product_item($item , $col=null){
 					<path d="M4.5 11V14H7.5" stroke="#757575" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
 				</svg>';
 	$area = $siz_icon.' '.$area.' '.$area_name;
-	$price = (!empty($item->price))? '<svg width="25" height="11" viewBox="0 0 25 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+	$price = (!empty($item->price))? '<span>Start Price - </span><svg width="25" height="10" viewBox="0 0 25 11" fill="none" xmlns="http://www.w3.org/2000/svg">
 						<path d="M5.79004 8.42188L6.37109 10.5H8.39453L5.19531 0.546875H3.45215L0.191406 10.5H2.21484L2.80273 8.42188L5.79004 8.42188ZM3.27441 6.78809L4.32031 3.12402L5.33887 6.78809H3.27441ZM15.4287 6.13867V4.62109H11.3408V2.1123L16.0986 2.1123V0.546875L9.41309 0.546875L9.41309 10.5H16.1191V8.94824H11.3408V6.13867H15.4287ZM17.6709 10.5H20.3437C20.7858 10.5 21.2005 10.4453 21.5879 10.3359C21.9798 10.2266 22.3376 10.0693 22.6611 9.86426C22.9391 9.69108 23.1943 9.47689 23.4268 9.22168C23.6592 8.96191 23.862 8.67936 24.0352 8.37402C24.2174 8.03223 24.3587 7.65625 24.459 7.24609C24.5592 6.83594 24.6094 6.40072 24.6094 5.94043V5.12012C24.6094 4.6416 24.5547 4.19043 24.4453 3.7666C24.3405 3.34277 24.1901 2.9554 23.9941 2.60449C23.8255 2.31738 23.6273 2.05306 23.3994 1.81152C23.1761 1.56543 22.9209 1.35807 22.6338 1.18945C22.3057 0.984375 21.9411 0.827148 21.54 0.717773C21.139 0.603841 20.7083 0.546875 20.248 0.546875L17.6709 0.546875L17.6709 10.5ZM19.6055 2.10547H20.248C20.4805 2.10547 20.6947 2.13281 20.8906 2.1875C21.0911 2.23763 21.2734 2.31055 21.4375 2.40625C21.6517 2.53385 21.8385 2.69792 21.998 2.89844C22.1621 3.09896 22.2943 3.32682 22.3945 3.58203C22.4766 3.79622 22.5381 4.0332 22.5791 4.29297C22.6247 4.54818 22.6475 4.81934 22.6475 5.10645V5.94043C22.6475 6.24577 22.6247 6.5306 22.5791 6.79492C22.5381 7.05469 22.4766 7.29167 22.3945 7.50586C22.2943 7.75195 22.1735 7.96842 22.0322 8.15527C21.8955 8.33757 21.7406 8.48796 21.5674 8.60645C21.3988 8.72038 21.2119 8.80697 21.0068 8.86621C20.8018 8.92546 20.5807 8.95508 20.3437 8.95508H19.6055L19.6055 2.10547Z" fill="#757575"/>
 						</svg> '.number_format($item->price) : '';
 	$bedroom = bedroom($item->bedroom, 1);
@@ -789,28 +824,28 @@ function product_item($item , $col=null){
 			<div class="row">';
 			$intity = '';
 				if(!empty($bedroom)){
-					$intity .='<span class="p-icon-c fs-14">'.$bedroom.'</span>';
+					//$intity .='<span class="card-text fs-14">'.$bedroom.'</span>';
 				}
 				if($bedroom !='' && $apartment !=''){
-					$intity .='<span class="p-icon-c fs-14 card-seprator"> | </span>';
+					//$intity .='<span class="card-text fs-14 card-seprator"> | </span>';
 				}
 				if(!empty($apartment)){
-					$intity .='<span class="p-icon-c fs-14">'.$apartment.'</span>';
+					//$intity .='<span class="card-text fs-14">'.$apartment.'</span>';
 				}
 				if(($bedroom !='' || $apartment !='') && $price !=''){
-					$intity .='<span class="p-icon-c fs-14 card-seprator"> | </span>';
+					//$intity .='<span class="card-text fs-14 card-seprator"> | </span>';
 				}
 				if(!empty($price)){
-					$intity .='<span class="p-icon-c fs-14">'.$price.'</span>';
+					$intity .='<span class="card-text fs-14">'.$price.'</span>';
 				}
 				if(($bedroom !='' || $apartment !='' || $price !='') && $area !=''){
-					//$intity .='<span class="p-icon-c fs-14 card-seprator"> | </span>';
+					//$intity .='<span class="card-text fs-14 card-seprator"> | </span>';
 				}
 				if(!empty($area)){
-					//$intity .='<span class="p-icon-c fs-14">'.$area.'</span>';
+					//$intity .='<span class="card-text fs-14">'.$area.'</span>';
 				}
 				if(!empty($intity)){
-					$html .='<div class="col-12 pull-left card-bg bg-unset ff-m pl-0 mt-0">'.$intity.'</div>';
+					$html .='<div class="col-12 pull-left card-bg bg-unset pl-0 mt-0 pt-0 pb-0">'.$intity.'</div>';
 				}
 	
 	$html .='</div>
@@ -866,7 +901,9 @@ function property_item($property){
 	}
 	$price = '';
 	if($property->price != 'NULL' && $property->price != ''){
-		$price = 'AED '. number_format($property->price);
+		$price = '<span>Start Price - </span><svg width="25" height="10" viewBox="0 0 25 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M5.79004 8.42188L6.37109 10.5H8.39453L5.19531 0.546875H3.45215L0.191406 10.5H2.21484L2.80273 8.42188L5.79004 8.42188ZM3.27441 6.78809L4.32031 3.12402L5.33887 6.78809H3.27441ZM15.4287 6.13867V4.62109H11.3408V2.1123L16.0986 2.1123V0.546875L9.41309 0.546875L9.41309 10.5H16.1191V8.94824H11.3408V6.13867H15.4287ZM17.6709 10.5H20.3437C20.7858 10.5 21.2005 10.4453 21.5879 10.3359C21.9798 10.2266 22.3376 10.0693 22.6611 9.86426C22.9391 9.69108 23.1943 9.47689 23.4268 9.22168C23.6592 8.96191 23.862 8.67936 24.0352 8.37402C24.2174 8.03223 24.3587 7.65625 24.459 7.24609C24.5592 6.83594 24.6094 6.40072 24.6094 5.94043V5.12012C24.6094 4.6416 24.5547 4.19043 24.4453 3.7666C24.3405 3.34277 24.1901 2.9554 23.9941 2.60449C23.8255 2.31738 23.6273 2.05306 23.3994 1.81152C23.1761 1.56543 22.9209 1.35807 22.6338 1.18945C22.3057 0.984375 21.9411 0.827148 21.54 0.717773C21.139 0.603841 20.7083 0.546875 20.248 0.546875L17.6709 0.546875L17.6709 10.5ZM19.6055 2.10547H20.248C20.4805 2.10547 20.6947 2.13281 20.8906 2.1875C21.0911 2.23763 21.2734 2.31055 21.4375 2.40625C21.6517 2.53385 21.8385 2.69792 21.998 2.89844C22.1621 3.09896 22.2943 3.32682 22.3945 3.58203C22.4766 3.79622 22.5381 4.0332 22.5791 4.29297C22.6247 4.54818 22.6475 4.81934 22.6475 5.10645V5.94043C22.6475 6.24577 22.6247 6.5306 22.5791 6.79492C22.5381 7.05469 22.4766 7.29167 22.3945 7.50586C22.2943 7.75195 22.1735 7.96842 22.0322 8.15527C21.8955 8.33757 21.7406 8.48796 21.5674 8.60645C21.3988 8.72038 21.2119 8.80697 21.0068 8.86621C20.8018 8.92546 20.5807 8.95508 20.3437 8.95508H19.6055L19.6055 2.10547Z" fill="#757575"/>
+						</svg>  '. number_format($property->price);
 	}
 	$cl = '';
 	$uid = (!empty(Auth::user()->id))? Auth::user()->id : 0;
@@ -906,16 +943,16 @@ function property_item($property){
 					<div class="card-header card_mobile">
 						<label class="card_label" for="pro_'.$id.'">
 							<input '.$checked.' type="checkbox" class="form-check-input" id="pro_'.$id.'" onclick="'.$add_to_compare.'"> 
-							<label class="text-black" for="pro_'.$id.'">Compare</label>
+							<label class="text-black" for="pro_'.$id.'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 1L21 5M21 5L17 9M21 5H7C5.93913 5 4.92172 5.42143 4.17157 6.17157C3.42143 6.92172 3 7.93913 3 9V11M7 23L3 19M3 19L7 15M3 19H17C18.0609 19 19.0783 18.5786 19.8284 17.8284C20.5786 17.0783 21 16.0609 21 15V13" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></label>
 						</label>
 					</div>
 					<a href="'.$url.'" class="img-container">
 						<div class="crop mh-active" style="background-image:url(\''.$img_path .'\')"></div>						
 					</a>
 					
-					<div class="card-body-abs">
+					<!--<div class="card-body-abs">
 						<span class="card-btn-white">'.$ltype.'</span>
-					</div>
+					</div>-->
 				</div>';
 	$hart_icon = ($cl == 'clicked')? 'fa-heart' : 'fa-heart-o';
 	$name = '';
@@ -975,37 +1012,37 @@ function property_item($property){
 	$area_name = (!empty($asize_id->name))? $asize_id->name : '';
 	$area = (!empty($property->area))? number_format($property->area) : '';
 	$area = $siz_icon.' '.$area.' '.$area_name;
-    $html.='<div class="row p-15 top-less-border">
+    $html.='<div class="row p-15 top-less-border" style="min-height:unset;">
 				<div class="sec-1 row p-0">
 					<div class="col-10 text-left p-0">
-						<h5 class="card-title m-0 pt4"><a href="'.url($property->property_slug).'" class="link">'.$name.'</a></h5>
+						<h5 class="card-title m-0 pt4"><a href="'.url($property->property_slug).'" class="link"><b class="fs-18 lh-18 m-0">'.$name.'</b></a></h5>
 					</div>
 					<div class="col-2 text-right p-0">
 						<i style="cursor: pointer;" class="pull-right fa text-gray hart-icon '.$cl.' '.$hart_icon.'" onclick="add_to_favorite(this, '.$id.','.$uid.', \'property\')" aria-hidden="true"></i>
 					</div>
 				</div>
 				<div class="col-12 pl-0 pr-0 pt4">
-					<p class="card-text card-price m-0 pt4">'.$price.'</p>
-					<p class="card-text card-address m-0 pt4">'.$address.'</p>
+					<p class="card-text pb-2 mh-14 lh-14 fs-14 m-0">'.$address.'</p>
+					<p class="card-text fs-14">'.$price.'</p>
 				</div>';
 				$intity = '';
 				if(!empty($bedroom)){
-					$intity .='<span class="p-icon-c fs-14">'.$bedroom.'</span>';
+					//$intity .='<span class="card-text fs-14">'.$bedroom.'</span>';
 				}
 				if($bedroom !='' && $apartment !=''){
-					$intity .='<span class="p-icon-c fs-14 card-seprator"> | </span>';
+					//$intity .='<span class="card-text fs-14 card-seprator"> | </span>';
 				}
 				if(!empty($apartment)){
-					$intity .='<span class="p-icon-c fs-14">'.$apartment.'</span>';
+					//$intity .='<span class="card-text fs-14">'.$apartment.'</span>';
 				}
 				if(($bedroom !='' || $apartment !='') && $area !=''){
-					$intity .='<span class="p-icon-c fs-14 card-seprator"> | </span>';
+					//$intity .='<span class="card-text fs-14 card-seprator"> | </span>';
 				}
 				if(!empty($area)){
-					$intity .='<span class="p-icon-c fs-14">'.$area.'</span>';
+					//$intity .='<span class="card-text fs-14">'.$area.'</span>';
 				}
 				if(!empty($intity)){
-				$html .='<div class="col-12 pull-left card-bg">'.$intity.'</div>';
+					//$html .='<div class="col-12 pull-left card-bg">'.$intity.'</div>';
 				}
 				$html .='
 			</div>
@@ -1175,19 +1212,19 @@ function property_item_marketing($property){
 				</div>';
 				$intity = '';
 				if(!empty($bedroom)){
-					$intity .='<span class="p-icon-c fs-14">'.$bedroom.'</span>';
+					$intity .='<span class="card-text fs-14">'.$bedroom.'</span>';
 				}
 				if($bedroom !='' && $apartment !=''){
-					$intity .='<span class="p-icon-c fs-14 card-seprator"> | </span>';
+					$intity .='<span class="card-text fs-14 card-seprator"> | </span>';
 				}
 				if(!empty($apartment)){
-					$intity .='<span class="p-icon-c fs-14">'.$apartment.'</span>';
+					$intity .='<span class="card-text fs-14">'.$apartment.'</span>';
 				}
 				if(($bedroom !='' || $apartment !='') && $area !=''){
-					$intity .='<span class="p-icon-c fs-14 card-seprator"> | </span>';
+					$intity .='<span class="card-text fs-14 card-seprator"> | </span>';
 				}
 				if(!empty($area)){
-					$intity .='<span class="p-icon-c fs-14">'.$area.'</span>';
+					$intity .='<span class="card-text fs-14">'.$area.'</span>';
 				}
 				if(!empty($intity)){
 				$html .='<div class="col-12 pull-left card-bg bg-white m-show-only pt-14 pl-15 pr-15 mt-0" style="border-top: 1px solid #E2E2E2; border-radius: 0px;">'.$intity.'</div>';

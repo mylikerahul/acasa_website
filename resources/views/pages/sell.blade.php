@@ -11,26 +11,21 @@
 .form-control{appearance: auto;}
 @media only screen and (max-width: 768px) {
 	.pt-87{padding-top: 47px;}
+	#h1-header, .heading{min-height: auto;}
 }
 .data{
-	font-size: 2.5rem;
-}
-.quick {
-    font-size: 62px;
-    color: white !important;
-    padding-bottom: 100px;
+	font-size:24px;
 }
 .Ready{
-	font-size: 60px;
+	font-size: 30px;
 }
 .step{
-	font-size: 24px !important;
+	font-size: 18px !important;
 	color: white !important;
-	font-family: "inter" !important;
 	padding-bottom:0px !important;
 }
 .data1 {
-    font-size: 39px;
+    font-size:24px;
 }
 </style>
 <div class="container-xxl pl-0 pr-0">
@@ -53,7 +48,7 @@
 		<div class="col-6 sec1-left" id="bg-left">
 			<img src="{{ URL::asset('public/assets/sell_header_bg.webp') }}" alt="Sell Header Bg" id="img-header">
 		</div>
-		<div class="col-6 sec1-right" id="bg-right">
+		<div class="col-6 sec1-right mpr-16 mpl-16" id="bg-right">
 			<p id="h1-header">Ready to sell with us?</p>
 			<p id="p-header">We have the experience, network and personal approach to help you through every step of the sales process. We work with you from start to finish to help you successfully sell your property with the greatest efficiency at the maximum price.</p>
 			<a class="btn bg-black text-white" href="#ready_to_sell">Get Started</a>
@@ -61,7 +56,7 @@
 	</div>
 </div>
 <div class="clearfix"></div>
-<div class="section2-sell" id="ready_to_sell">
+<div class="section2-sell mpr-5 mpl-5" id="ready_to_sell">
 	<div class="row">
 		<div class="col-6">
 			<p id="sec2-title">
@@ -203,10 +198,10 @@
             </select>
 	  </div>
 	  <div class="col-md-12 mpl-12 mpr-12">
-	    <input type="checkbox" name="accept" checked="checked"> I accept all the Terms & Conditions and Privacy Policy
+	    <input class="form-check-input" type="checkbox" name="accept" checked="checked"> I accept all the Terms & Conditions and Privacy Policy
 	  </div>
 	  <div class="col-md-12 mpl-12 mpr-12">
-	    <input type="checkbox" name="stubscribe" value="1" checked="checked"> I'd like to subscribe to the newsletter to receive exclusive content.
+	    <input class="form-check-input" type="checkbox" name="stubscribe" value="1" checked="checked"> I'd like to subscribe to the newsletter to receive exclusive content.
 	  </div>
 	  
                         <div class="col-12 col-xl-7 col-md-7 col-xxl-7 col-sm-12 col-xs-12 mpl-12 mpr-12">
@@ -232,33 +227,33 @@
 		<div class="col-3" style="background:url({{ URL::asset('public/assets/sellproperties.webp') }}); background-position: 100% 93%;background-repeat: no-repeat;background-size: cover;">
 			<img src="{{ URL::asset('public/assets/sellproperties2.webp') }}" alt="Sell Properties"  class="img-responsive sec3-img2">
 		</div>
-		<div class="col-9">
-			<h2 class="fs-40 mb-2 c-black pf fw-600 text-start quick mfs-36">6 Quick Steps to Sell your Property for the Maximum Price</h2>
+		<div class="col-9 mpr-16 mpl-16">
+			<h2 class="fs-56 mb-2 text-white pf fw-600 text-start quick mfs-36 mpb-20">6 Quick Steps to Sell your Property for the Maximum Price</h2>
 			<div class="row">
-				<div class="col-4">
+				<div class="col-4 mpr-0 mpl-0">
 					<p class="fs-40 mb-2 c-black pf fw-600 text-start step">Step 1</p>
 					<p>Contact us by email, phone or through the online booking form.</p>
 				</div>
-				<div class="col-4">
+				<div class="col-4 mpr-0 mpl-0">
 				<p class="fs-40 mb-2 c-black pf fw-600 text-start step">Step 2</p>
 					<p>An experienced agent will meet with you at your convenience property to undertake a marketing appraisal.</p>
 				</div>
-				<div class="col-4">
+				<div class="col-4 mpr-0 mpl-0">
 				<p class="fs-40 mb-2 c-black pf fw-600 text-start step">Step 3</p>
 					<p>Get your property in front of the right buyers. Your property is promptly listed on our unique marketing platform.</p>
 				</div>
 			</div>
 			<br>
 			<div class="row">
-				<div class="col-4">
+				<div class="col-4 mpr-0 mpl-0">
 				<p class="fs-40 mb-2 c-black pf fw-600 text-start step">Step 4</p>
 					<p>Our agents do what they do best – show buyers the true value of your property and the charms of the local neighbourhood.</p>
 				</div>
-				<div class="col-4">
+				<div class="col-4 mpr-0 mpl-0">
 				<p class="fs-40 mb-2 c-black pf fw-600 text-start step">Step 5</p>
 					<p>You move from an agreed price to a completed sale, we make sure everything runs smoothly and you get the best offer.</p>
 				</div>
-				<div class="col-4">
+				<div class="col-4 mpr-0 mpl-0">
 				<p class="fs-40 mb-2 c-black pf fw-600 text-start step">Step 6</p>
 					<p>Congratulations, you have now sold your Dubai property!</p>
 				</div>
@@ -268,7 +263,7 @@
 </div>
 <div class="clearfix"></div>
 <div class="container-xxl pl-0 pr-0">
-<div class="section4-sell">
+<div class="section4-sell mpr-16 mpl-16">
 	<h5>WHY MAKES US UNIQUE? <img src="{{ URL::asset('public/assets/line.webp') }}" alt="Line"></h5>
 	<div class="row">
 		<div class="col-4">
@@ -294,8 +289,8 @@
 		<div class="col-6 sec5-left">
 			<img src="{{ URL::asset('public/assets/readytosell-2.webp') }}"  alt="Readytosell" class="img-responsive">
 		</div>
-		<div class="col-6 sec5-right">
-			<h3 class="fs-40 mb-2 c-black pf fw-600 text-start Ready">Ready to sell with us?</h3>
+		<div class="col-6 sec5-right mpr-16 mpl-16">
+			<h3 class="fs-56 mb-2 c-black pf fw-600 text-start">Ready to sell with us?</h3>
 			<p>We have the experience, network and personal approach to help you through every step of the sales process. We work with you from start to finish to help you successfully sell your property with the greatest efficiency at the maximum price.</p>
 			<a href="#ready_to_sell" class="btn bg-black text-white" id="readytosellbutton">Get Started</a>
 		</div>

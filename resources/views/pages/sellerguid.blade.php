@@ -9,8 +9,8 @@
 	.pt-87{padding-top: 94px;}
 	.abso_box{box-sizing: border-box;display: flex;flex-direction: column;padding: 36px 54px;gap: 8px;position: absolute;bottom: -100px;border-left: 16px solid #141414;box-shadow: 0px 12px 16px -4px rgb(16 24 40 / 10%), 0px 4px 6px -2px rgb(16 24 40 / 5%);border-radius: 12px;}
 	.pt-148{padding-top:120px;}
-	.h1_p{color: #141414 !important;font-size: 48px !important;line-height: 60px !important;padding-bottom:8px;}
-	strong{font-style: normal;font-weight: 700 !important;font-size: 36px;line-height: 44px;letter-spacing: -0.02em;color: #141414;}
+	.h1_p{color: #141414 !important;font-size: 35px !important;line-height: 44px !important;padding-bottom:8px;}
+	strong{font-style: normal;font-weight: 700 !important;font-size: 32px;line-height: 44px;letter-spacing: -0.02em;color: #141414;}
 	.fs-30{font-size:30px !important;}
 	.lh-38{line-height:38px;}
 	.page_wrapper p{margin-bottom:28px;margin-top:28px;}
@@ -31,11 +31,13 @@
 	strong{font-family: 'Playfair Display' !important;font-style: normal;}
 	@media only screen and (max-width: 768px) {
 		.pt-87{padding-top:47px;}
-		.h1_p {color: #141414 !important;font-size: 36px !important;line-height: 44px !important;padding-bottom: 6px;}
+		.h1_p {color: #141414 !important;font-size: 35px !important;line-height: 44px !important;padding-bottom: 6px;}
 		.abso_box{padding: 16px 16px;gap: 0px;border-left: 8px solid #141414;}
 		strong{font-size: 18px;line-height: 28px;}
-		.m-height-152{min-height:152px;}
-		.feature_property{min-height: 566px;}
+		.m-height-152{min-height:auto;}
+		.feature_property{min-height: auto;}
+		.mpb-20{padding-bottom: 20px;}
+		#h1-header, .heading{min-height: auto;}
 	}
 	#valid-msg {color: #00c900;font-size: 12px;}
 	#error-msg {font-size: 12px;color: #950505;}
@@ -57,10 +59,12 @@
 <div class="container pl-0 pr-0">
     	<div class="row">
     		<div class="col-12 col-sm-8 col-md-8 col-lg-8 col-xl-8 col-xxl-8 pl-0 pr-36 mp-0">
-    		    <p class="pb-0 pl-0 pr-0 lh-38 fs-30 fw-400 c-black pt-148">At Acasa, our team of expert sales agents are at your beck & call whenever you need them and will guide you through this frantically scary experience and turn it into a pleasurable win-win agreement.</p>
+    		    <p class="pb-0 pl-0 pr-0 lh-28 fs-18 fw-400 c-black pt-148">At Acasa, our team of expert sales agents are at your beck & call whenever you need them and will guide you through this frantically scary experience and turn it into a pleasurable win-win agreement.</p>
     			<img class="img-responsive" alt="banner"  src="{{url('/public/assets/static/banner2.webp')}}" />
+				<div id="take-pretty-pictures">
 				<p class="p-0 lh-28 fs-18 fw-400 c-light">Anything that looks good, sells faster! Often sellers don’t pay attention to making their offer ‘look’ attractive, and thereby struggle halfway down the road. So, here’s what we suggest; </p>
 				<strong>Take Pretty Pictures</strong>
+				</div>
 				<p class="p-0 lh-28 fs-18 fw-400 c-light">A picture speaks a thousand words! When probable buyers visit a property portal or approach our agents at Acasa, they should be ‘wowed’ looking at pictures of your home. If there is anything like ‘love at first sight of the picture’, we should aim to get that done! </p>
 				<p class="p-0 lh-28 fs-18 fw-400 c-light">Since we at Acasa eat, sleep, and breathe ‘real estate properties, we know what it takes to make a home look good. As an add-on service, we connect you with expert photographers who are highly professional & experienced to capture your homes in their best avatar. Here are some handy tips to follow while scheduling a photoshoot;</p>
 				<ul>
@@ -73,24 +77,28 @@
 					<li>
 						<p class="p-0 lh-28 fs-18 fw-400 c-light">Dust your windows, doors, chairs, etc., and make sure there is no speck of dirt showing in the photograph. Even a bit of dirt can seem untidy and reckless on the path of the homeowners. </p>
 					</li>
+					<div id="floorplan-and-epcs">
+					</div>
 				</ul>
 				<p class="p-0 lh-28 fs-18 fw-400 c-light">Our photographers will do a thorough recce of the place and prepare a plan of action before the shoot.</p>
 					
 				
 				<strong>Floorplan and EPCs</strong>
+				<div id="sign-a-contract-with-real-estate-agent">
 				<p class="p-0 lh-28 fs-18 fw-400 c-light">A floorplan is a basic piece of information that is furnished by the real estate agents, for the buyers to get a fair bit of information about what the property looks like. It gives you a glimpse of what your living space will look like and how it will flow into the bedroom area. A 2D or 3D diagram is prepared to indicate the floorplan and our photographers from Acasa are trained for the job. They will first measure the home and then produce the required drawings that will be featured on our website. </p>
 				<strong>Sign a Contract with Real Estate Agent </strong>
 				<p class="p-0 lh-28 fs-18 fw-400 c-light">All our agents are trustworthy and RERA-approved and therefore you can count on us for authenticity. We would require you to sign ‘Form A’ – which is a mandatory document by RERA to formally mandate the marketing & brokering of your property by the agent. The form aims to make the process transparent and includes the following; property details, agent commission, service charges, payment schedules, mortgage status, and listing details. Once this form is submitted to DLD (Dubai Land Development) via their online system, you will be given a ‘permit number’ which states that your property can be officially advertised. </p>
+				</div>
 			</div>
     		<div class="col-12 col-sm-4 col-md-4 col-lg-4 col-xl-4 col-xxl-4 pr-0 pl-36 mp-0 relative">
     			<div class="box-radius sticky">
 					<ul>
-						<li class="lh-28 fs-18 fw-600" style="color: #141414;">Take Pretty Pictures</li>
-						<li class="lh-28 fs-18 fw-400 c-light">Floorplan and EPCs</li>
-						<li class="lh-28 fs-18 fw-400 c-light">Sign a Contract with Real Estate Agent </li>
-						<li class="lh-28 fs-18 fw-400 c-light">Prepare for ‘The Viewing’</li>
-						<li class="lh-28 fs-18 fw-400 c-light">Use Our Marketing Portals</li>
-						<li class="lh-28 fs-18 fw-400 c-light">Keep Your Documents Handy </li>
+						<li><a class="lh-28 fs-16 fw-400 c-light text-decoration-none" href="#take-pretty-pictures">Take Pretty Pictures</a></li>
+						<li><a class="lh-28 fs-16 fw-400 c-light text-decoration-none" href="#floorplan-and-epcs">Floorplan and EPCs</a></li>
+						<li><a class="lh-28 fs-16 fw-400 c-light text-decoration-none" href="#sign-a-contract-with-real-estate-agent">Sign a Contract with Real Estate Agent </a></li>
+						<li><a class="lh-28 fs-16 fw-400 c-light text-decoration-none" href="#prepare-for-the-viewing">Prepare for ‘The Viewing’</a></li>
+						<li><a class="lh-28 fs-16 fw-400 c-light text-decoration-none" href="#use-our-marketing-portals">Use Our Marketing Portals</a></li>
+						<li><a class="lh-28 fs-16 fw-400 c-light text-decoration-none" href="#keep-your-documents-handy">Keep Your Documents Handy </a></li>
 					</ul>
 				</div>
 			</div>
@@ -103,8 +111,10 @@
 	<div class="container p-0">
 		<div class="row">
     		<div class="col-12 col-sm-8 col-md-8 col-lg-8 col-xl-8 col-xxl-8 pl-0 mp-0">
-			<p class="p-0 lh-28 fs-18 fw-400 c-light">Form F also known as a Memorandum of Understanding (MOU) is a paper required that indicates the ‘sales contract’ between the buyer and seller of the property. It contains Terms & Conditions agreed upon by both parties, with the pricing details, selling cost, and also the transfer date. This Form F is a very important piece of document & is legally binding on both parties. So, prepare Form F with great care and take the help of our agents to carefully get all details mentioned on the form.</p>
+			<div id="prepare-for-the-viewing">
+				<p class="p-0 lh-28 fs-18 fw-400 c-light">Form F also known as a Memorandum of Understanding (MOU) is a paper required that indicates the ‘sales contract’ between the buyer and seller of the property. It contains Terms & Conditions agreed upon by both parties, with the pricing details, selling cost, and also the transfer date. This Form F is a very important piece of document & is legally binding on both parties. So, prepare Form F with great care and take the help of our agents to carefully get all details mentioned on the form.</p>
 				<strong class="mt-28 block">Prepare for ‘The Viewing’</strong>
+				</div>
 				<p class="p-0 lh-28 fs-18 fw-400 c-light">Welcoming probable home buyers into your existing abode is an art that needs to be mastered correctly. Research suggests that most buyers decide to purchase the property on their first or second visit. This means you have only ‘one chance’ to make a big impression and fascinate the buyer about the property. Here are some tips suggested by our viewing experts to keep in mind; <p>
 				<ul>
 					<li>
@@ -122,17 +132,21 @@
 					<li>
 						<p class="p-0 lh-28 fs-18 fw-400 c-light">Do things that are unexpected. Who doesn’t like to be treated with a ‘welcome drink’ at arrival and some music in the background? Going that extra mile will earn you some brownie points and chances are that the dotted lines could be signed sooner than you had imagined. </p>
 					</li>
-					<li>		
+					<li>
+<div id="use-our-marketing-portals">
+</div>					
 						<p class="p-0 lh-28 fs-18 fw-400 c-light">Highlight not only what they are getting from the home, but also the neighborhood and the society at large. For example; two blocks down the road you will have access to schools, hospitals & coffee shops. The clubhouse celebrates community festivals like Eid and Diwali, and the swimming pool committee arranges for a coach every Thursday. These tiny details make a huge difference, so make sure you pronounce them clearly. </p>
 					</li>
 				</ul>
 				<strong>Use Our Marketing Portals</strong>
+				<div id="keep-your-documents-handy">
 				<p class="p-0 lh-28 fs-18 fw-400 c-light">To attract the right buyers, you need to place your property advertisements in the right media. Our expert marketing team at Acasa knows just how to execute this job to perfection. Alongside our online listing on https://www.acasa.ae/ we will publish your Advert on our social media channels & also suggest local newspapers/magazines to push your offering. </p>
 				<strong>Keep Your Documents Handy </strong>
+				</div>
 				<p class="p-0 lh-28 fs-18 fw-400 c-light">Ideally, before you even plan to list your property, the following documents must be kept handy. Your offer for sale can be accepted at any time, so be prepared with the following; if you are a UAE resident then you need a valid passport, resident visa, and Emirates I, which is updated with your latest information. For non-residents, only a valid passport which is currently valid is required. </p>
 			</div>
-			<div class="col-12 col-xl-4 col-md-4 col-xxl-4 col-sm-12 col-xs-12 first left pl-0 pt-48">
-			<div class="box-radius">
+			<div class="col-12 col-xl-4 col-md-4 col-xxl-4 col-sm-12 col-xs-12 first left pl-0 pt-48 mpr-0">
+			<div class="box-radius sticky">
 		    @if(Session::has('flash_message_contact'))
 				<button style="display:none" id="on_success_btn" data-bs-toggle="modal" data-bs-target="#on_success">On Success</button>
 				<div class="modal fade" id="on_success" tabindex="-1" aria-labelledby="on_success" aria-hidden="true">
@@ -188,7 +202,7 @@
                 </div>
                 <div class="col-12 pt-15">
                     <div class="row">
-                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 col-xxl-12 pl-0 pr-0 pb-16 {{ $errors->has('g-recaptcha-response') ? ' has-error' : '' }} mp-15">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 col-xxl-12 pl-0 pr-0 pb-16 {{ $errors->has('g-recaptcha-response') ? ' has-error' : '' }} mp-0">
                             {!! app('captcha')->display() !!}
                             @if ($errors->has('g-recaptcha-response'))
                                 <span class="help-block">
@@ -223,29 +237,37 @@
 </div>
 <div class="container-xx pl-0 pr-0 home white-bg">
 		<div class="container p-0 m-w-100 mp-0 mm-0">
-			<div class="section2 property mpb-0 mpt-40 mpl-16 mpr-16">
+			<div class="section2 property mpb-0 mpt-40 mpl-0 mpr-0">
 				<?php 
 				$i=1;
-				$f_sales = \App\Models\Properties::where(['featured_property'=>1, 'status'=>1])->orderBy('id', 'ASC')->inRandomOrder()->get()->take(3); 
+				//$f_sales = \App\Models\Properties::where(['featured_property'=>1])->orderBy('id', 'desc')->groupBy('project_id')->orderBy('updated_at', 'desc')->inRandomOrder()->get()->take(3); 
+				// $f_sales = \App\Models\Properties::where('featured_property', '!=','')->groupBy('project_id')->orderBy('id', 'desc')->get()->take(3); 
+				$f_sales = \App\Models\Properties::where('featured_property', '!=', '')
+    ->groupBy('project_id')
+    ->latest('id')
+    ->take(3)
+    ->get();
 				$comp_item = session_property();
 				?>
-				<h2 class="heading" style="text-align:center;">Featured Properties</h2>
+				<p class="fs-48 pf ls-02 text-center fw-400 c-black lh-72">Featured Properties</p>
 				<div class="row pt-64 mpt-40 m-hide">
 					@foreach($f_sales as $item)
 					<?php
-					$cl = 'pl-18 pr-18';
+					$cl = 'pl-12 pr-12';
 					if($i == 1){ 
-						//$cl = 'pl-0 pr-24';
+						$cl = 'pl-0 pr-12';
+					}elseif($i % 3 == 0){ 
+						$cl = 'pl-12 pr-0';
 					}else if($i == count($f_sales)){
-						//$cl = 'pl-24 pr-0';
+						$cl = 'pl-12 pr-12';
 					} ?>
-					<div class="pitem col-12 col-sm-4 col-md-4 col-xl-4 col-xxl-4 mpl-0 mpr-0 mpb-32 {{$cl}}">
+					<div class="col-12 col-sm-4 col-md-4 col-xl-4 col-xxl-4 mpl-0 mpr-0 mpb-32 {{$cl}}">
 						<?php echo property_item($item); ?>
 					</div>
 					<?php $i++; ?>
 					@endforeach
 				</div>
-				<div class="row mpt-40 mpb-40 m-show-only feature_property">
+				<div class="row mpt-40 mpb-40 m-show-only feature_property home_slider">
 					<div class="loop owl-carousel owl-theme pl-0 pr-0">
 							@foreach($f_sales as $item)
 							<div class="col item">

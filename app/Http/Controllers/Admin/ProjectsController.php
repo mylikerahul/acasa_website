@@ -727,6 +727,7 @@ class ProjectsController extends MainAdminController
 		}else{
 		    $Project_slug = str_slug($request->input('property_name'), '-');
 		}
+
         if($_POST){
             
             if($request->file('featured_image')){
@@ -749,8 +750,14 @@ class ProjectsController extends MainAdminController
                 }
             }
 			$data =  \Input::except(array('_token'));
+			
+			$find_slug = Projects::where('project_slug',$Project_slug)->select('project_slug')->first();
+			if(!empty($find_slug)){
+				$Project_slug = $Project_slug .'-duplicate_'.mt_rand(1000, 9999);
+			}
+			
 			$rule=array(
-			'project_slug' 	=> 'required:|unique:project_listing',
+			'project_slug' 	=> 'required',
 			'property_name' => 'required',
 			'description' => 'required',
 			);
@@ -762,7 +769,7 @@ class ProjectsController extends MainAdminController
 			
             $price = (!empty($request->input('price')))? str_replace(',','', $request->input('price')) : NULL;
             $area = (!empty($request->input('area')))? str_replace(',','', $request->input('area')) : NULL;
-            $data = array( 
+			$data = array( 
                 'ProjectName'       => $request->input('property_name'),
                 'Description'       => $request->input('description'),
                 'featured_project'  => (!empty($request->input('featured_property')))? $request->input('featured_property') : 0,
@@ -914,13 +921,13 @@ class ProjectsController extends MainAdminController
         		foreach($medias as $media){
         			$img_name= (!empty($media->path))? $media->path : '';
         			if($img_name !=''){
-        				$file = public_path().'/upload/media/'.$img_name;
+        				$file = public_path('/upload/media/'.$img_name);
         				if(file_exists($file)){
     						$thumb = 310;
     						$medium = 650;
         					
-        					$th_path = public_path().'/upload/media/thumbnail/'.$img_name;
-        					$md_path = public_path().'/upload/media/medium/'.$img_name;
+        					$th_path = public_path('/upload/media/thumbnail/'.$img_name);
+        					$md_path = public_path('/upload/media/medium/'.$img_name);
         					
         					$img = Image::make($file);
         					$img->backup();
@@ -928,14 +935,14 @@ class ProjectsController extends MainAdminController
             					$img->resize(null, $thumb, function ($constraint) {
             					  $constraint->aspectRatio();
             					});
-            					$img->save('upload/media/thumbnail/'.$img_name);
+            					$img->save($th_path);
         					}
         					$img->reset();
         					if(!file_exists($md_path)){
             					$img->resize(null, $medium, function ($constraint) {
             					  $constraint->aspectRatio();
             					});
-            					$img->save('upload/media/medium/'.$img_name);
+            					$img->save($md_path);
         					}
         				}
         			}

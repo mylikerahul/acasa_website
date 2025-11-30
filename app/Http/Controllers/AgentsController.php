@@ -12,7 +12,10 @@ use Illuminate\Support\Facades\Crypt;
 use Illuminate\Contracts\Encryption\DecryptException;
 class AgentsController extends Controller{
     public function index(){  
-		$agents = User::where('usertype','Agents')->where('status','1')->orderBy('id', 'desc')->get();
+		$agents = User::where('usertype', 'Agents')
+              ->where('status', '1')
+              ->orderByRaw("FIELD(id, 109, 91) DESC")
+              ->get();
 		$page = Webcontrol::where('slug','agents')->first();
         return view('pages.agents',compact('agents', 'page'));
     }

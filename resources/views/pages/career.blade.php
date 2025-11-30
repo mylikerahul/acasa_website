@@ -12,7 +12,7 @@
 	.c_54{color: #545454 !important;}
 	.c-14{color: #141414 !important;}
 	.pt-36{padding-top:36px;}
-	.w-100{display:block;}
+	.w-100{width: 100%;}
 	.lh-28{line-height: 28px !important;}
 	.lh-24{line-height: 24px !important;}
 	.icon-absolute{position: absolute;right: 0;}

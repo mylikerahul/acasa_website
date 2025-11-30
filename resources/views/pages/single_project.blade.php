@@ -87,6 +87,7 @@ $url .= (!empty($projects->project_slug))? strtolower($projects->project_slug) :
 <style>
 .black-btn {padding-top:11px !important;padding-bottom:11px !important;}
 .mh-700{border-radius: 0 !important;}
+.mh-700{min-height: 500px; max-height: 500px;}
 .form-control{font-size: 16px !important; line-height: 24px; padding-top:8px;padding-right:0px !important;padding-bottom:8px;}
 html,body{height:100%;margin:0;padding:0}
 #map{float:left;min-height:550px;height:100%;width:80%}
@@ -100,6 +101,8 @@ cursor:pointer}#sidebar li:nth-child(odd){background-color:#fcfcfc}
 .pb-20 {padding-bottom: 15px !important;margin-bottom: 0 !important;}
 .mb-12{margin-bottom:12px;}
 .pt-6{padding-top:6px;}
+.pr-7{padding-right: 7px !important;}
+.pl-7{padding-left: 7px !important;}
 .mb-20{margin-bottom:20px;}
 .pb-14{padding-bottom:14px;}
 .pt-20{padding-top: 16px;padding-bottom: 0;}
@@ -125,7 +128,7 @@ cursor:pointer}#sidebar li:nth-child(odd){background-color:#fcfcfc}
 .p-51{padding: 6px 36% !important;}
 .section1-sp{background-color: #fff;}
 .border-bottom-1{border-bottom: 1px solid #EEEEEE;}
-.section1-sp .enquiry-box{padding-left:40px; padding-bottom:0px; padding-right:74px;float:left;}
+.section1-sp .enquiry-box{padding-left:40px; padding-bottom:0px; padding-right:0px;float:left;}
 .bold{font-weight:500 !important;font-size:20px;line-height: 30px;color:#1F1F1F;margin-bottom: 4px;}
 .proj-note{ont-weight: 400 !important;font-size: 16px;line-height: 24px; margin:0; padding:0;color: #545454;margin-bottom:9px !important;}
 .compare-label{margin-top:-6px;color:black; width:122px; height:34px;background-color: white;padding: 5px 16px;float: right;border-radius: 22px;box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.2);}
@@ -142,6 +145,8 @@ cursor:pointer}#sidebar li:nth-child(odd){background-color:#fcfcfc}
 .pr-50{padding-right: 50px;}
 .pr-12{padding-right:12px;}
 .fw-400{font-weight: 400;}
+.project_heading, .t-heading{font-size: 32px !important; line-height: 48px;}
+.project_heading{padding-top: 24px !important;}
 .fw-600{font-weight: 600 !important;}
 .fs-c-light{color: #545454 !important;}
 .fs-c-light-1{color: #757575 !important;}
@@ -161,17 +166,19 @@ cursor:pointer}#sidebar li:nth-child(odd){background-color:#fcfcfc}
 .lh-28{font-style: normal;line-height: 28px;color: #141414;}
 .dev_img{border: 1px solid #E2E2E2;border-radius: 100px;width: 90px;height: 90px;}
 .pt-12{padding-top:12px;}
+.pb-20{padding-bottom:20px !important;}
 .pt-18{padding-top:18px;}
 .pt-10{padding-top:10px;}
 .tt-c{text-transform: capitalize;}
 .pt-11{padding-top:11px;}
 .pl-10{padding-left:10px;}
+.fs-36{font-size: 32px !important;}
 .pb-69{padding-bottom:69px;}
 .lh-44{font-style: normal;color: #141414;font-weight: 600;line-height: 44px;letter-spacing: -0.02em;}
 .fs-light-18{font-style: normal;font-weight: 400;font-size: 18px;line-height: 28px;color: #545454;}
 .pb-18{padding-bottom:18px;}
 .inline-grid {display: inline-grid;vertical-align: middle;padding-left: 8px;}
-.dev_desc{text-align: left;display: grid;font-style: normal;font-weight: 600 !important;font-size: 36px;line-height: 44px;letter-spacing: -0.02em;color: #141414;padding-top:11px;padding-bottom: 0;}
+.dev_desc{text-align: left;display: grid;font-style: normal;font-weight: 600 !important;font-size: 32px;line-height: 44px;letter-spacing: -0.02em;color: #141414;padding-top:11px;padding-bottom: 0;}
 .floor_image{min-height:420px; max-height:420px;}
 .view-all-media{box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.2);border-radius: 6px !important;margin-right: 6px;padding: 3px 8px;}
 .card-body-abs{background:none !important;}
@@ -225,6 +232,7 @@ button.mfp-arrow{height: 44px !important;}
 	.m-pl-0{padding-left: 0px !important;}
 	.m-pr-0{padding-right: 0px !important;}
 	.m-pt-30{padding-top: 30px !important;}
+	.section1-sp .enquiry-box{padding-left:0px !important; padding-right:0px !important;}
 }
 .t-heading{
 		padding-top: 0px !important;
@@ -292,8 +300,9 @@ button.mfp-arrow{height: 44px !important;}
 	$project_name = ($project_name != '')? $project_name : $projects->ProjectName;
 ?>
 <div class="pt-40 pl-0 pr-0 section1-sp mp-0">
+	<div class="container p-0">
 	<div class="row section1-sp border-bottom-1 m-border-bottom-0" style="position: relative;">
-		<div class="col-12 col-sm-12 col-md-7 col-xl-7 col-xxl-7 p-0">
+		<div class="col-12 col-sm-12 col-md-7 col-xl-7 col-xxl-7 pl-0 pr-0 pt-24">
 			<?php
 				$comp_item = session_project();
 			?>
@@ -364,9 +373,12 @@ button.mfp-arrow{height: 44px !important;}
 					</svg>
 
 					</a>
-					<label class="compare-label" for="pro_{{ (!empty($projects->id))? $projects->id : 0}}">
+					<label class="compare-label" for="pro_{{ (!empty($projects->id))? $projects->id : 0}}" style="width: auto;">
 					  <input {{(in_array($projects->id, $comp_item))? 'checked="checked"':''}} type="checkbox" class="form-check-input" id="pro_{{ (!empty($projects->id))? $projects->id : 0}}" onclick="add_to_compair({{ (!empty($projects->id))? $projects->id : 0}}, 'project')"> 
-					  <label style="color: black;" for="pro_{{ (!empty($projects->id))? $projects->id : 0}}">Compare</label>
+					  <!--<label style="color: black;" for="pro_{{ (!empty($projects->id))? $projects->id : 0}}">Compare</label>-->
+					  <label style="color: black;" for="pro_{{ (!empty($projects->id))? $projects->id : 0}}">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17 1L21 5M21 5L17 9M21 5H7C5.93913 5 4.92172 5.42143 4.17157 6.17157C3.42143 6.92172 3 7.93913 3 9V11M7 23L3 19M3 19L7 15M3 19H17C18.0609 19 19.0783 18.5786 19.8284 17.8284C20.5786 17.0783 21 16.0609 21 15V13" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+					  </label>
 					</label>
 				</div>
 				<?php
@@ -473,10 +485,10 @@ button.mfp-arrow{height: 44px !important;}
 			</div>
 		</div>
 		<div class="col-12 col-sm-12 col-md-5 col-xl-5 col-xxl-5 mp-0 ">
-			<div class="enquiry-box" id="enq_error">
+			<div class="enquiry-box pr-0 w-100" id="enq_error">
 			<h1 class="project_heading tt-c">{{$project_name}}</h1>
-			<strong class="bold block">Request for info of your favourite property</strong>
-			<p class="proj-note">Please fill in all the fields marked with <span style="color:#D09125">*</span></p>
+			<!--<strong class="bold block">Request for info of your favourite property</strong>
+			<p class="proj-note">Please fill in all the fields marked with <span style="color:#D09125">*</span></p>-->
 			@if ($errors->any())
 				<div class="alert alert-danger">
 					<ul>
@@ -491,24 +503,30 @@ button.mfp-arrow{height: 44px !important;}
 			<input type="hidden" name="agent_id" value="{{(!empty($projects->agent_id))? $projects->agent_id : ''}}">
 			<input type="hidden" name="item_type" value="project">
 			<input type="hidden" name="type" value="request_info">
-			<div class="form-control border-0 pt-20">
-				<label>Name <span style="color:#D09125;">*</span></label>
-				<input type="text" class="form-control" id="name_focus" name="name" value="{{old('name')}}" style="border-radius: 4px !important;" required> 
+			<div class="row p-0 m-0 mt-2">
+			<div class="col-12 col-md-6 form-control border-0 w-50 mw-100 pr-7">
+				<!--<label>First Name <span style="color:#D09125;">*</span></label>-->
+				<input type="text" class="form-control" id="name_focus" name="name" value="{{old('name')}}" placeholder="First Name *" style="border-radius: 4px !important;" required> 
+			</div>
+			<div class="col-12 col-md-6 form-control border-0 w-50 mw-100 pl-7">
+				<!--<label>Last Name <span style="color:#D09125;">*</span></label>-->
+				<input type="text" class="form-control" id="name_focus" name="name" value="{{old('name')}}" placeholder="Last Name *" style="border-radius: 4px !important;" required> 
+			</div>
 			</div>
 			<div class="form-control border-0">
-				<label>Phone Number <span style="color:#D09125;">*</span></label>
+				<!--<label>Phone Number <span style="color:#D09125;">*</span></label>-->
 				<input type="text" class="form-control" id="phone_1" name="phone" value="{{old('phone')}}" style="border-radius: 4px !important;" required>
 				<span id="valid-msg1" class="hide"></span>
 				<span id="error-msg1" class="hide"></span>
 			</div>
 			<div class="form-control border-0">
-				<label>Email address<span style="color:#D09125;">*</span></label>
-				<input type="email" class="form-control" name="email" value="{{old('email')}}" style="border-radius: 4px !important;" required> 
+				<!--<label>Email address<span style="color:#D09125;">*</span></label>-->
+				<input type="email" class="form-control" name="email" value="{{old('email')}}" placeholder="Enter your email address *" style="border-radius: 4px !important;" required> 
 			</div>
 			
 			<div class="form-control border-0">
-				<label>Your Message <span style="color:#D09125;">*</span></label>
-				<textarea class="form-control" id="message" name="message" style="height: auto;padding: 8px 13px;margin-bottom: 0px;min-height:60px; border-radius: 4px !important;" required><?php echo old('message'); ?></textarea>
+				<!--<label>Your Message <span style="color:#D09125;">*</span></label>-->
+				<textarea class="form-control" id="message" name="message" placeholder="Enter your message*" style="height: auto;padding: 8px 13px;margin-bottom: 0px;min-height:60px; border-radius: 4px !important;" required><?php echo old('message'); ?></textarea>
 			</div>
 			<div class="form-control border-0 p-0">
 			<div class="form-check pb-20">
@@ -523,28 +541,32 @@ button.mfp-arrow{height: 44px !important;}
 		</div>
 		</div>
 	</div>
+	</div>
 	
 	<div class="section1-sp pt-60 plr-230 mp-16 mpt-68 mpb-24" id="about_project">
-    	<p class="fs-14 lh-20 mb-2 font-captal">{{ (!empty($projects->community_id))? get_sub_community_data($projects->community_id)->name.',' : ''}} 
-					{{ (!empty($projects->city_id))? get_community_data($projects->city_id)->name.',' : ''}} 
-					{{ (!empty($projects->state_id))? get_city_data($projects->state_id)->name : ''}}</p>
+    	<p class="fs-14 lh-20 mb-2 font-captal">
+		@if(!empty($projects->community_id))
+			{{get_sub_community_data($projects->community_id)->name}} 
+		@else
+			{{ (!empty($projects->city_id))? get_community_data($projects->city_id)->name.',' : ''}} 
+		@endif
+		{{ (!empty($projects->state_id))? get_city_data($projects->state_id)->name : ''}}</p>
     	<h3 class="t-heading text-start mb-0">{{(!empty($projects->ProjectName))? $projects->ProjectName : ''}}</h3>
-    	<div class="all_p_left pt-0">
-    	    <?php 
-                $desc = strip_tags($projects->Description, '<p>');
-                $desc = str_replace('<p></p>', '', str_replace('<p>&nbsp;</p>', '', $desc)); 
-                $active_read_more= 0;
-            ?>
-            <div id="show_info">
-			<?php if(!empty($desc)){ $des_len = strlen($desc); echo substr($desc, 0, 500); } if($des_len > 500){ $active_read_more= 1; echo '..';} ?>
-			@if($active_read_more == 1)
-				<a href="#about_project" id="read_more" class="text-black">Read More</a>
-			@endif
-			</div>
-            <div id="hide_info" style="display:none;">
-				<?php echo $desc; ?>
-				<a href="#about_project" class="text-black" style="display:none;" id="read_less">Read Less</a>
-			</div>
+    	<div class="all_p_left pt-0 pb-20">
+@php
+    $description = $projects->Description;
+
+    // Replace ".\n" or ".\r\n" with ".|||BREAK|||" to mark paragraph breaks
+    $formatted = preg_replace('/\.(\r?\n)/', '.|||BREAK|||', $description);
+
+    // Split on the custom marker
+    $paragraphs = explode('|||BREAK|||', $formatted);
+@endphp
+
+@foreach ($paragraphs as $para)
+    <p>{{ trim($para) }}</p>
+@endforeach
+
     	</div>
 	    <div class="btn-group m-hide">
 	        <button class="btn btn-black-1 request_info">Request for info</button>
@@ -759,7 +781,7 @@ button.mfp-arrow{height: 44px !important;}
 	  <div class="modal-dialog">
 		<div class="modal-content">
 		  <div class="modal-header border-0">
-			<p class="modal-title" id="exampleModalLabel"><div class="step_1">Schedule a tour</div><div id="step_1_back" style="display:none"><i style="cursor:pointer;" class="fa fa-arrow-left" aria-hidden="true"></i></div></p>
+			<p class="modal-title" id="exampleModalLabel"><div id="step_1_back" style="display:none"><i style="cursor:pointer;" class="fa fa-arrow-left" aria-hidden="true"></i></div><div class="step_1 pl-16">Schedule a tour</div></p>
 			<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 		  </div>
 		  {!! Form::open(array('url'=>'save_tour','method'=>'POST', 'id'=>'send_tour')) !!}
@@ -944,15 +966,16 @@ button.mfp-arrow{height: 44px !important;}
 			if(@$faci->concierge_service == 'yes'){ $fac_arr[] = 'Concierge Service'; }
 			if(@$faci->valet_parking == 'yes'){ $fac_arr[] = 'Valet parking'; }
 			if((!empty($faci->swimming_pool)) || (!empty($faci->swimming_pool_private)) || (!empty($faci->swimming_pool_communal)) || (!empty($faci->swimming_pool_overflow)) || (!empty($faci->swimming_pool_heated)) || (!empty($faci->swimming_pool_infinity)) || (!empty($faci->swimming_pool_cooled)) || (!empty($faci->swimming_pool_standard)) || (!empty($faci->swimming_pool_both))){
-				$fac_arr[] = 'Swimming Pool '.
-				(!empty($faci->swimming_pool_private))? ' Private ' : ''.
-				(!empty($faci->swimming_pool_communal))? 'Communal ' : ''.
-				(!empty($faci->swimming_pool_overflow))? 'Overflow ' : ''.
-				(!empty($faci->swimming_pool_heated))? 'Temperature Control ' : ''.
-				(!empty($faci->swimming_pool_infinity))? 'Infinity ' : ''.
-				(!empty($faci->swimming_pool_cooled))? 'Cooled ' : ''.
-				(!empty($faci->swimming_pool_standard))? 'Standard ' : ''.
-				(!empty($faci->swimming_pool_both))? 'Both' : '';
+				$swpool = 'Swimming Pool ';
+				if(!empty($faci->swimming_pool_private)){ $swpool .= ' Private '; }
+				if(!empty($faci->swimming_pool_communal)){ $swpool .= 'Communal '; }
+				if(!empty($faci->swimming_pool_overflow)){ $swpool .='Overflow '; }
+				if(!empty($faci->swimming_pool_heated)){ $swpool .='Temperature Control '; }
+				if(!empty($faci->swimming_pool_infinity)){ $swpool .='Infinity '; }
+				if(!empty($faci->swimming_pool_cooled)){ $swpool .='Cooled '; }
+				if(!empty($faci->swimming_pool_standard)){ $swpool .='Standard '; }
+				if(!empty($faci->swimming_pool_both)){ $swpool .='Both'; }
+				$fac_arr[] = $swpool;
 			}
 			if(@$faci->Jacuzzi == 'yes'){ $fac_arr[] = 'Jacuzzi';}
 			if(@$faci->steam_room == 'yes'){ $fac_arr[] = 'Steam Room';}
@@ -1128,12 +1151,13 @@ button.mfp-arrow{height: 44px !important;}
 				<?php } ?>
 				</div>
 		@endif
-		<div class="p-130 pt-0 mp-0 mpl-16 mpr-16">
-			{!! Form::open(array('role'=>'form', 'id'=>'download_broucher_frm', 'enctype' => 'multipart/form-data')) !!}
+		<div id="downloadBro" class="p-130 pt-0 mp-0 mpl-16 mpr-16 zcwf_lblLeft downloadBro">
+			{!! Form::open(array('role'=>'form', 'id'=>'download_broucher_frm', 'name'=>'brochureform_name', 'enctype' => 'multipart/form-data')) !!}
 				<input type="hidden" id="bro_agent_id" name="bro_agent_id" value="{{(!empty($projects->agent_id))? $projects->agent_id : ''}}">
 				<input type="hidden" id="bro_item_type" name="bro_item_type" value="project">
 				<input type="hidden" id="bro_property_id" name="bro_property_id" value="{{(!empty($projects->id))? $projects->id : ''}}">
 				<input type="hidden" id="bro_type" name="bro_type" value="download_broucher">
+				
 				<div class="bg-light b-radius-4 mpt-40">
 					<h5 class="fs-24 lh-32 m-0 pb-16">Enter your details to download the brochure</h5>
 					<div class="row">
@@ -1146,9 +1170,9 @@ button.mfp-arrow{height: 44px !important;}
 								<div id="err_msg1"></div>
 						</div>
 						<div class="col-12 col-sm-3 col-md-3 col-xl-3 col-xxl-3 pl-0 pr-12 mpb-8 m-pr-0 relative">
-								<input type="text" placeholder="123 452 5344" class="input-white" id="bro_phone" name="bro_phone" />
+								<input type="text" placeholder="123 452 5344" class="input-white" id="bro_phone" name="bro_phone" /> 
 								<span id="valid-msg" class="hide"></span>
-								<span id="error-msg" class="hide"></span>							
+								<span id="error-msg" class="hide"></span>
 						</div>
 						<div class="col-12 col-sm-2 col-md-2 col-xl-2 col-xxl-2 p-0">
 							<button type="button" id="download_broucher_frm_submit_btn" class="btn bg-black text-white pull-right w-100"><i id="d_spinn" class="fa fa-spinner fa-spin" style="display:none"></i> Download</button>
@@ -1238,16 +1262,18 @@ button.mfp-arrow{height: 44px !important;}
 	foreach($id_agents as $agent_id){
 		$agent= getUserInfo($agent_id);
 		if(!empty($agent->image_icon)){ 
-			$agent_img = 'members/'.$agent->image_icon.'-s.webp'; 
+			$agent_img = 'members/'.$agent->image_icon.'-b.jpg'; 
 		}else{ 
 			$agent_img = 'no-image.png'; 
 		}
 		$a_img = url('/public/upload/').'/'.$agent_img;
 		$a_name  =(!empty($agent->full_name))? $agent->full_name: '';
+		$salutation  =(!empty($agent->salutation))? $agent->full_name: 'Sales Agent';
 		$a_email =(!empty($agent->email))? $agent->email :'';
 		if(!empty($a_email)){
 			$aemail[] = $a_email;
 		}
+		
 		$a_emails .= $a_email.',';
 		$a_phone =(!empty($agent->mobile_phone))? $agent->mobile_phone: '';
 		$agent_html .= '<div class="clearfix"></div>
@@ -1262,7 +1288,7 @@ button.mfp-arrow{height: 44px !important;}
 					</div>
 					<div class="col-9 p-0">
 					<p class="fs-18 mb-0 lh-28 fw-600">'. $a_name .' 
-					<p class="fs-16 fw-400 lh-24 fs-c-light mb-0">Sales Agent</p>
+					<p class="fs-16 fw-400 lh-24 fs-c-light mb-0">'.$salutation.'</p>
 					<div class="fs-16 lh-24 fw-400">
 						<svg width="18" height="16" viewBox="0 0 18 16" fill="none" xmlns="http://www.w3.org/2000/svg">
 						<path d="M12.75 14.375H5.25C3 14.375 1.5 13.25 1.5 10.625V5.375C1.5 2.75 3 1.625 5.25 1.625H12.75C15 1.625 16.5 2.75 16.5 5.375V10.625C16.5 13.25 15 14.375 12.75 14.375Z" stroke="#545454" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
@@ -1333,7 +1359,7 @@ button.mfp-arrow{height: 44px !important;}
 					<span class="fs-16 fw-400 lh-24 c-light mb-0 pt-6 mpb-10">{{num_property_bydeveloperid($developer->id)}} Properties and {{num_project_bydeveloperid($developer->id)}} Project</span>
 </p>
 			</div><div class="clearfix"></div>
-			<div class="pt-15 m-0 pb-18 mpt-0">
+			<div class="pt-15 m-0 pb-20 mpt-0">
 				@if(!empty($developer->informations))
 					<?php 
 					$desc = (!empty($developer->informations))? $developer->informations : '';
@@ -1344,20 +1370,23 @@ button.mfp-arrow{height: 44px !important;}
 					?>
 				@endif
 				<div id="show_info3" class="fs-light-18">
-				<?php 
+				<?php echo $desc; 
+				/*
 				if(!empty($desc)){ 
 					echo substr(strip_tags($desc), 0, 250); 
 					if($desc_len > 250){ 
 						echo '..'; 
 						$active_read_more = 1; 
 					} 
-				} 
+				} */ 
 				?></div>
+				<?php /*
 				<div id="hide_info3" class="fs-light-18" style="display:none;"><?php echo $desc; ?></div>
 				@if($active_read_more == 1)
 				<a href="#DeveloperDescripton" class="fw-600 pt-10 text-black lh-28" id="read_more3">Read More</a>
 				@endif
 				<a href="#DeveloperDescripton" class="text-black fw-600 lh-28" style="display:none;" id="read_less3">Read Less</a>
+				*/ ?>
 			</div>
 			<a href="{{url('/developers/'.$developer->seo_slug)}}" style="width: fit-content;" class="btn bg-black">View properties by developer</a>
 		</div>
@@ -1418,15 +1447,15 @@ button.mfp-arrow{height: 44px !important;}
                 	    $active_read_more = 0;
                 	}
         			?>
-            			<div id="show_info2" class="fs-light-18 pt-10"><?php if(!empty($desc)){ echo substr(strip_tags($desc), 0, 250); if($desc_len > 250){echo '..'; $active_read_more = 1; } } ?></div>
-        			    <div id="hide_info2" class="fs-light-18 pt-10" style="display:none;"><?php echo $desc; ?></div>
-        			<div class=" m-0 pb-18">    
+            			<div id="show_info2" class="fs-light-18 pt-10" style="display:none;"><?php if(!empty($desc)){ echo substr(strip_tags($desc), 0, 250); if($desc_len > 250){echo '..'; $active_read_more = 1; } } ?></div>
+        			    <div id="hide_info2" class="fs-light-18 pt-10"><?php echo $desc; ?></div>
+        			<!--
+					<div class=" m-0 pb-18">    
 						@if($active_read_more == 1)
             			<a href="#location_description" class="pt-10 lh-28 text-black fw-600" id="read_more2">Read More</a>
             			@endif
             			<a href="#location_description" class="pt-10 lh-28 text-black fw-600" style="display:none;" id="read_less2">Read Less</a>
-        			</div>
-        		    
+        			</div> -->
         		    <a href="{{$loca_url}}" class="btn-light-1 pull-left m-hide">Properties in {{(!empty($comm->name))? ucfirst($comm->name) : 'location'}}</a> 
         		    <a href="{{$loca_url}}" class="btn bg-black m-show-only">View all Properties in {{(!empty($comm->name))? ucfirst($comm->name) : 'location'}}</a> 
 					<!--<a class="pull-left text-center more-like" href="{{$loca_name}}">Know more about location</a>-->

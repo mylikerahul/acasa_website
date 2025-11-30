@@ -106,7 +106,7 @@
 				$sp .=(!empty($tp))? $tp : '';
 				?>
 				
-				<div class="s_heading pb">Selecy Price</div>
+				<div class="s_heading pb">Select Price</div>
 					<div class="row pb-24">
 						<div class="col-6 pl-0 pr-0">
 							<div class="s_heading_small">Minimum:</div>

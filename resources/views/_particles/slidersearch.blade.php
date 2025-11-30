@@ -1,7 +1,7 @@
 <!-- Main Slider -->
   <section id="main-slider">
     
-    @foreach(\App\Slider::orderBy('slider_title')->get() as $slide)
+    @foreach(\App\Models\Slider::orderBy('slider_title')->get() as $slide)
     <div class="items">
       <div class="img-container" data-bg-img="{{ URL::asset('upload/slides/'.$slide->image_name.'.jpg') }}"></div>
       <!-- Change the URL section based on your image\'s name -->

@@ -21,7 +21,7 @@ span.help-block{color: red;}
     color: #950505;
 	}
 </style>
-<div class="section1-about mp-0" style="background-image: url({{ URL::asset('public/assets/yellowgradient.webp') }});">
+<div class="section1-about mpt-0 mpb-0 mpr-5 mpl-0 " style="background-image: url({{ URL::asset('public/assets/yellowgradient.webp') }});">
     <div class="container pl-0 pr-0">
 	<div class="row">
 		<div class="col-12 col-xl-6 col-md-6 col-xxl-6 col-sm-12 col-xs-12 p-0">
@@ -32,9 +32,9 @@ span.help-block{color: red;}
 	</div>
 </div>
 <div class="container pl-0 pr-0">
-<div class="section-contact" style="background:unset">
+<div class="section-contact mpr-5 mpl-5" style="background:unset">
 	<div class="row">
-		<div class="col-12 col-xl-6 col-md-6 col-xxl-6 col-sm-12 col-xs-12 first left pl-0">
+		<div class="col-12 col-xl-6 col-md-6 col-xxl-6 col-sm-12 col-xs-12 first left pl-0 mpr-0">
 		    @if(Session::has('flash_message_contact'))
 				<button style="display:none" id="on_success_btn" data-bs-toggle="modal" data-bs-target="#on_success">On Success</button>
 				<div class="modal fade" id="on_success" tabindex="-1" aria-labelledby="on_success" aria-hidden="true">
@@ -113,7 +113,7 @@ span.help-block{color: red;}
                 </div>
             {!! Form::close() !!}
 		</div>
-		<div class="col-12 col-xl-6 col-md-6 col-xxl-6 col-sm-12 col-xs-12 first right">
+		<div class="col-12 col-xl-6 col-md-6 col-xxl-6 col-sm-12 col-xs-12 first right mpr-0 mpl-0">
 			<p> <img  alt ="Line" src="{{url('/public/assets/line.webp')}}"></p>
 			<h2 class="pf text-start fs-40">Get In Touch</h2>
 			<p class="pt-15"><i class="fa fa-map-marker" aria-hidden="true"></i>&nbsp;<?php echo getcong('contact_us_address'); ?></p>

@@ -22,11 +22,10 @@ $canon = $slug;
 .pb-64{padding-bottom: 64px !important;}
 .pt-64{padding-top: 64px !important;}
 .mt-56{margin-top: 56px !important;}
+.mb-20{margin-bottom: 20px !important;}
 .pr-10p{padding-right: 10%;}
 .gray-btn-bg {background: #dee2e6;border-radius: 33px !important;margin-right: 10px;}
 .crop{background-size: cover !important;height:240px;}
-.exclusive-container {background: none !important;padding: 0;margin: 0;}
-.exclusive-container a {text-transform: capitalize !important;background:#fff !important;}
 .blog-border{padding:16px 26px 24px 26px;}
 .mh-96{min-height: 96px;}
 .blog-title1{min-height:95px;}
@@ -94,13 +93,6 @@ if(!empty($type_data->descriptions)){ ?>
         	 </ul>
         	</div>
     	</div>
-    	@if(count($property_list_type)>0)
-    	<!--<ul class="list-inline cat_item">
-    	    @foreach($property_list_type as $property_ls_type)
-    	        <li><a href="javascript:void(0)" onclick="getPropertyType('{{ Crypt::encryptString($property_ls_type->id) }}')" class="tag"> {{ $property_ls_type->types}}</a></li>
-    	    @endforeach
-    	 </ul> -->
-    	@endif
         </div>
 <?php 
 }else{ 
@@ -149,7 +141,7 @@ if(!empty($type_data->descriptions)){ ?>
             <div class="container p-0" id="search_data">
                 <div class="row pt-28 mpt-40">
 				<div class="col-12 col-sm-9 col-lg-9 col-md-9 col-xl-9 col-xxl-9 p-0">
-                    <h1 class="pl-0 m-0 h1_p">{{(!empty($mod_res->heading))? ucfirst(@$mod_res->heading) : 'Luxury Apartments for Sale in Dubai' }}</h1>
+                    <h1 class="pl-0 m-0 h1_p mb-20">{{(!empty($mod_res->heading))? ucfirst(@$mod_res->heading) : 'Luxury Apartments for Sale in Dubai' }}</h1>
 				</div>
 				<div class="col-12 col-sm-3 col-lg-3 col-md-3 col-xl-3 col-xxl-3 p-0">
 					<ul class="list-inline m-0 pull-right m-hide pt-12" id="short_by">
@@ -170,40 +162,53 @@ if(!empty($type_data->descriptions)){ ?>
 						</li>
 					 </ul>
 				</div>
-                <p class="p-0 lh-28 fs-18 fw-400 c-light"><?php echo (!empty($mod_res->descriptions_other))? html_entity_decode(@$mod_res->descriptions_other) : 'Browse our selection of the best areas to live in Dubai'; ?></p>
+                <!--<p class="p-0 lh-28 fs-18 fw-400 c-light"><?php echo (!empty($mod_res->descriptions_other))? html_entity_decode(@$mod_res->descriptions_other) : 'Browse our selection of the best areas to live in Dubai'; ?></p>-->
                 </div>
                 <div class="row pb-24 mpb-10" id="load_more_data">
-                    <?php 
-                    $i= 1;
-                    $pc = 0;
-                	if(!$properties->isEmpty()){
+                <?php 
+					$i = 1;
+					$pc = 0;
+					if (!$properties->isEmpty()) {
 						$disp = array();
-                	    $pc = count($properties);
-                	?>
-                    @foreach($properties as $it => $property)
-						<div class="pitem col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4  pl-0 pb-36 m-pr-0 item_property" item-id="{{$property->id}}">
-							<?php 
-							echo property_item($property);
-							$disp[] = $property->id;						
-							?>	
+						$pc = count($properties);
+				?>
+					@foreach($properties as $it => $property)
+						@php
+							$position = ($i - 1) % 3;
+
+							if ($position === 0) {
+								$pclass = 'pl-0 pr-12';
+							} elseif ($position === 1) {
+								$pclass = 'pl-12 pr-12';
+							} else {
+								$pclass = 'pl-12 pr-0';
+							}
+						@endphp
+
+						<div class="pitem col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4 pb-36 m-pr-0 m-pl-0 item_property {{ $pclass }}" item-id="{{ $property->id }}">
+							{!! property_item($property) !!}
+							@php $disp[] = $property->id; $i++; @endphp
 						</div>
-                	<?php $i++; ?>
-                    @endforeach
-                    <?php }else{
-                		echo '<p class="text-center">No Record Found...</p>';
-                	} ?>
+					@endforeach
+				<?php 
+					} else {
+						echo '<p class="text-center">No Record Found...</p>';
+					} 
+				?>
+
                 </div>
-        	    <center class="">
+        	    <!--<center class="">
         	        <input type="hidden" id="count_property" value="0" />
         	        <input type="hidden" id="counter" value="0" />
 					<input type="hidden" id="loaded_items" value="{{implode(',',$disp)}}" />
                     <button onclick="load_more_property()" class="btn btn-outline" id="load_more_property" style="width:250px; border: 2px solid black;">Show More Properties <i class="fa fa-spinner fa-spin loader" style="display:none;"></i></button>
-                </center>
+                </center>-->
+				@include('_particles.pagination', ['paginator' => $properties])
 		</div>
 				<div class="row p-56 pt-0 pb-0 pr-0 m-pl-0 mt-56" style="background: #F7F7F7;">
 					<div class="col-12 col-lg-6 col-md-6 col-sm-12 pt-64 pb-64">
-						<h3 class="f-fra fs-48 lh-60 c-14 ls-02" style="font-weight: 300 !important;">Want advice from our experts?</h3>
-						<p class="fs-18 lh-28 fw-400 f-dm c-light pr-10p m-pr-0">Operating from Dubai, one of the world’s most dynamic cities for real estate, we have the expertise and contacts to source those properties.</p>
+						<h3 class="pf fs-48 mfs-36 lh-1_2 c-14 ls-02 text-start mb-2" style="font-weight: 300 !important;">Acasa is now the official marketing channel partner of Manzil Life.</h3>
+						<p class="fs-18 lh-28 fw-400 c-light pr-10p m-pr-0">Together, we are building more than just business—we're cultivating a vibrant, connected community of homeowners, travelers, and investors.</p>
 					</div>
 					<div class="col-12 col-lg-6 col-md-6 col-sm-12 pr-0 m-pl-0">
 						<img class="w-100" src="{{ URL::asset('public/assets/img/Frame 1211.png') }}">
@@ -250,31 +255,16 @@ if(!empty($type_data->descriptions)){ ?>
 										<div class="crop" style="border-radius:0 !important;background-image:url({{$img}})"></div>
 									</a>
 								</div>
-								<div class="col-12 blog-border" style="border-top:0;border-left:1px solid #CACACA">
-									<div class="exclusive-container">
+								<div class="col-12">
+									<div class="exclusive-container pl-0 ml-0">
 										<a href="{{$link}}" class="btn white-btn font-captal">{{$desktop_btn_txt}}</a>
 									</div>
-									<a class="link blog-title1 m-0" href="{{$link}}">
+									<a class="link fs-16 lh-18 m-0" href="{{$link}}">
 										<div class="row">
-											<div class="col-11 pl-0 pr-0 blog-heading1 pt-6 fw-600 mh-96">{{$title}}</div>
-											<div class="col-1 p-0">
-												<img src="{{url('/public/assets/arrow-top.png')}}" class="pull-right p-10">
-											</div>
+											<div class="col-11 pl-0 pr-0 pt-6">{{$title}}</div>
+											<div class="col-1 p-0 text-end"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7 17L17 7M17 7H7M17 7V17" stroke="#141414" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
 										</div>
 									</a>
-									<!--
-									<div class="row " style="padding-top:24px;">
-										<div class="col p-0" style="flex: 0 0 0%">
-											<img style="border-radius: 100%;width:40px; height:40px;" src="{{$img_path}}">
-										</div>
-										<div class="col-10 pr-0 tpw-60">	
-											<span class="p-0">
-												<div class="auther">{{$writer}}</div>
-												<div class="publish_date">{{$publish_date}}</div>
-											</span>
-										</div>
-									</div>
-									-->
 								</div>
 							</div>
 						</div>

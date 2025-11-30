@@ -1,6 +1,25 @@
 @extends("admin.admin_app")
 @section("content")
-<script src="https://cdn.ckeditor.com/4.12.1/standard/ckeditor.js"></script>
+<style>
+  .cke_notification, .cke_notification_warning {
+    display: none !important;
+  }
+</style>
+<script>
+  // Wait until CKEditor is loaded
+  window.addEventListener('load', function () {
+    const style = document.createElement('style');
+    style.innerHTML = `
+      .cke_notification, .cke_notification_warning {
+        display: none !important;
+      }
+    `;
+    document.head.appendChild(style);
+  });
+</script>
+<!-- Load CKEditor (must be immediately after the suppression) -->
+<script src="https://cdn.ckeditor.com/4.22.1/standard/ckeditor.js"></script>
+
 <div id="main">
 	<div class="page-header">
 		<h2> {{ isset($blogs->name) ? 'Edit: '. $blogs->name : 'Add Blog' }}</h2>

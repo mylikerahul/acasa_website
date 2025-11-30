@@ -21,7 +21,7 @@
 				<img class="img-responsive" src="{{ URL::asset('public/site_assets/img/agent_default.webp') }}" alt="{{$developer->name}}">
 				@section('head_image', config('app.url').'public/site_assets/img/agent_default.webp')
 				@endif
-				<h1 class="fs-16 mb-0" style="font-family: Inter !important;">{{$developer->name}}</h1>
+				<h1 class="fs-16 mb-0 pt-20" style="font-family: Inter !important;">{{$developer->name}}</h1>
 			    <label class="label pb-36 fs-14">Developer</label>
 			    
 			    @if(Session::has('sales'))

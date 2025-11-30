@@ -22,7 +22,7 @@
 				<iframe src="{{$india->url}}?rel=0&modestbranding=1&autohide=1&mute=1&showinfo=0&controls=0&autoplay=1" style="height:654px;min-width:100%; max-width:100%; width:100%;" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 				</li>
 			@elseif($india->slider_category == 'image')
-				@foreach(\App\Slider::orderBy('slider_title')->get() as $slide)
+				@foreach(\App\Models\Slider::orderBy('slider_title')->get() as $slide)
 				  
 				  <div class="item ">
             		  <img class="image" alt=" Image" src="{{ URL::asset('public/upload/slides/'.$slide->image_name.'.jpg') }}" style="height:450px; width:100%; object-fit: cover;"/>

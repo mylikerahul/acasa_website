@@ -7,7 +7,8 @@
 {!! NoCaptcha::renderJs() !!}
 
 <style>
-.fs-56{font-size: 56px !important;}
+.fs-56{font-size:35px !important;}
+.section1-about h1{font-size: 35px; line-height: 48px;}
 .lh-1_2{line-height: 1.2 !important;}
 #valid-msg {color: #00c900;font-size: 12px;}
 #error-msg {font-size: 12px;color: #950505;}
@@ -15,12 +16,39 @@
 	.section1-about h1{top: 150px;}
 	.section1-about p{top: 150px;}
 }
+.agent-card {
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.agent-card:hover {
+    transform: scale(1.03);
+}
+
+.agent-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.5); /* semi-transparent dark overlay */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    font-size: 0.85rem;
+}
+
+.agent-card:hover .agent-overlay {
+    opacity: 1;
+}
+
 </style>
 
-<div class="section1-about" style="background-image: url({{ URL::asset('public/assets/yellowgradient.webp') }});">
+<div class="section1-about mpr-16 mpl-16" style="background-image: url({{ URL::asset('public/assets/yellowgradient.webp') }});">
     <div class="container-xxl pl-0 pr-0">
 	<div class="row">
-		<div class="col12">
+		<div class="col12 mpr-0 mpl-0">
 			<h1 id="headertextabout1">We’re building the<br>future of real estate.</h1>
 			<!--<p id="headertextabout2">We’re building the future of real estate.</p>-->
 			<p>To help everyone find the best place in the world for you.</p>
@@ -29,7 +57,7 @@
 	</div>
 </div>
 <div class="container-xxl pl-0 pr-0">
-<div class="section2-about">
+<div class="section2-about mpr-16 mpl-16">
 	<div class="row first-about">
 		<div class="col-5 first left">
 			<p>ABOUT US  <img src="{{ URL::asset('public/assets/line.webp') }}" alt="Line"></p>
@@ -46,11 +74,11 @@
 		</div>
 		<div class="col-7 second right">
 			<div class="row">
-				<div class="col-12 col-sm-6 col-md-12 col-lg-6 col-xl-6 col-xxl-6">
+				<div class="col-12 col-sm-6 col-md-12 col-lg-6 col-xl-6 col-xxl-6 mpr-0 mpl-0">
 					<p class="mfs-36 pf fs-56 fw-600 mb-0 mpb-20">Buy</p>
 					<p>We offer an incredible network of experts and a wide range of homes for sale in Dubai. We carry a dedicated work ethic and detail-oriented approach, combined with a deep understanding that helps you find the best home.</p>
 				</div>
-				<div class="col-12 col-sm-6 col-md-12 col-lg-6 col-xl-6 col-xxl-6">
+				<div class="col-12 col-sm-6 col-md-12 col-lg-6 col-xl-6 col-xxl-6 mpr-0 mpl-0">
 					<p class="mfs-36 pf fs-56 fw-600 mb-0 mpb-20">Sell</p>
 					<p class="p-0">We have the experience, network and personal approach to help you through every step of the sales process. We work with you from start to finish to help you successfully sell your property with the greatest efficiency at the maximum price.</p>
 				</div>
@@ -85,27 +113,33 @@
 			<p class="mfs-36 pf fs-56 fw-600 mb-3 lh-1_2">Our award-winning team of experts</p>
 			<p>As real estate experts, our negotiation skills, our ability to secure the best properties and the most attractive prices on a Dubai property – and our bespoke service – gives us the edge crucial in a highly competitive market. Whether you’re a buyer or seller, we are committed to doing our very best by you.</p>
 			<img src="{{ URL::asset('public/assets/aboutus.webp') }}" id="rowfirstimg" alt="About Us">
-			<img src="{{ URL::asset('public/assets/aboutus-mobile.webp') }}" id="rowfirstimg-mobile" alt="Mobile">
-			<?php /*
-			<div class="row">
-			    @php $i=1; @endphp
-			    @foreach($users as $agent)
-				<div class="col-6 fifth @if($i == 1) left @else right @endif inner">
-					<div class="card">
-					  <a href="{{url('/user/'.$agent->email)}}" class="link">
-					  <img src="{{ URL::asset('public/upload/members/'.$agent->image_icon.'-b.webp') }}" class="card-img-top" alt="{{$agent->full_name}}">
-					  <div class="card-body card-body-abs w-100">
-					  	<h5 class="teamname m-0"><b>{{$agent->full_name}}</b></h5>
-					    <p class="card-text" class="teamrole">{{$agent->salutation}}</p>
-					  </div>
-					  </a>
-					</div>		
-				</div>
+			<img src="{{ URL::asset('public/assets/aboutus-mobile.png') }}" id="rowfirstimg-mobile" alt="Mobile">
+			
+			<div class="row gx-3 gy-4 justify-content-center pt-24">
+				@foreach($users as $agent)
+					<div class="col-6 col-sm-4 col-md-3 col-lg-3 m-0 p-1">
+						<div class="agent-card position-relative overflow-hidden rounded shadow-sm">
+							<a href="{{ url('/user/'.$agent->email) }}" class="link d-block">
+								@if($agent->image_icon)
+									<img class="img-fluid w-100" src="{{ URL::asset('public/upload/members/'.$agent->image_icon.'-b.jpg') }}" alt="{{ $agent->full_name }}" />
+								@else
+									<img class="img-fluid w-100" src="{{ URL::asset('public/site_assets/img/agent_default.webp') }}" alt="{{ $agent->full_name }}">
+								@endif
+
+								<div class="agent-overlay d-flex flex-column justify-content-center align-items-center text-white text-center">
+									<h6 class="mb-1 fw-bold">{{ $agent->full_name }}</h6>
+									<small class="fst-italic">{{ $agent->salutation }}</small>
+								</div>
+							</a>
+						</div>
+					</div>
 				@endforeach
 			</div>
-			<?php */ ?>
+
+			<?php /*
 			<br>
 			<a class="btn btn-primary" href="{{url('/agents')}}" id="sale_button1" style="width: 252px; border: 2px solid black;">View all the members</a>
+			<?php */ ?>
 		</div>
 	</div>
 	<div class="row fifth-about">

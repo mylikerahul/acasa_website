@@ -17,6 +17,7 @@
 .drop_active .arrow_up{display:block !important;}
 .drop_active .arrow_down{display:none !important;}
 .select2-dropdown{z-index: 5;}
+#delayed-visible-section {display: none;}
 </style>
 <div class="container-xx bg-white m-hide p-0">
 {!! Form::open(array('url' => 'searchprojects','class'=>'project_search m-0 pt-14 pb-14','id'=>'projectsearch','role'=>'form')) !!}
@@ -24,21 +25,23 @@
 <div class="row" id="search">
 	<div class="col-12 col-sm-6 col-md-12 col-xl-6 col-xxl-6 pb-12 pl-0 pr-0 pb-0 relative">
 		<img class="search-img" src="{{ URL::asset('public/assets/charm_search.png') }}" />
-		<select name="keyword[]" class="form-control" id="keyword" placeholder="Enter the location or properties" multiple >
-		<?php
-		$key_id = '';
-		if(!empty($_REQUEST['keyword'])){
-			$i = 1;
-			foreach($_REQUEST['keyword'] as $key){
-				if($i > 1){ $key_id .=',';}
-				$key_id .= $key;
-				echo '<option value="'.$key.'" selected="selected">'.$key.'</option>';
-				$i++;
+		<div id="delayed-visible-section">
+			<select name="keyword[]" class="form-control" id="keyword" placeholder="Enter the location or properties" multiple >
+			<?php
+			$key_id = '';
+			if(!empty($_REQUEST['keyword'])){
+				$i = 1;
+				foreach($_REQUEST['keyword'] as $key){
+					if($i > 1){ $key_id .=',';}
+					$key_id .= $key;
+					echo '<option value="'.$key.'" selected="selected">'.$key.'</option>';
+					$i++;
+				}
 			}
-		}
-		?>
-		</select>
-		<input type="hidden" id="key_id" value="<?php echo $key_id; ?>" />
+			?>
+			</select>
+			<input type="hidden" id="key_id" value="<?php echo $key_id; ?>" />
+		</div>
 	</div>
 	<div class="col-12 col-sm-6 col-md-12 col-xl-6 col-xxl-6 pb-12 pl-0 pr-0 pb-0 relative">
 		<div class="row">
@@ -342,6 +345,10 @@
 				$('.drop-container').removeClass('show');
 			}
 		}
+  });
+  
+  window.addEventListener('load', function() {
+        document.getElementById('delayed-visible-section').style.display = 'block';
   });
   </script>
   @endpush

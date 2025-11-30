@@ -10,13 +10,13 @@
 	#valid-msg {color: #00c900;font-size: 12px;}
 	#error-msg {font-size: 12px;color: #950505;}
 </style>
-    <div class="container pl-0 pr-0 pt-70 agent_property">
+    <div class="container pl-0 pr-0 pt-70 agent_property mpt-40">
         <div class="row">
 		    <div id="enq_error" class="col-sm-2 col-xs-6 text-left mp-0 pl-0">
 				@if($agent->image_icon)
-				<img class="img-responsive" src="{{ URL::asset('public/upload/members/'.$agent->image_icon.'-b.jpg') }}" alt="{{$agent->full_name}}">
+				<img class="img-responsive pb-1" src="{{ URL::asset('public/upload/members/'.$agent->image_icon.'-b.jpg') }}" alt="{{$agent->full_name}}">
 				@else
-				<img class="img-responsive" src="{{ URL::asset('public/site_assets/img/agent_default.webp') }}" alt="{{$agent->full_name}}">
+				<img class="img-responsive pb-1" src="{{ URL::asset('public/site_assets/img/agent_default.webp') }}" alt="{{$agent->full_name}}">
 				@endif
 				<strong>{{$agent->full_name}}</strong>
 			    <label class="label pb-36 fs-14">Sales Director</label>
@@ -106,10 +106,10 @@
     			<a href="#hide_info" class="pt-36 text-black hidden" id="read_more">Read More</a>
     			</div>
 		</div>
-		    <div class="col-sm-10 col-xs-12 mp-0 pr-0">
+		    <div class="col-sm-10 col-xs-12 mp-0 pr-0 mpt-40">
 		        <h5>Property lisited by {{$agent->full_name}} <img src="{{url('/public/assets/line.webp')}}" alt="Line"></h5>
     		    @if(!empty($properties))
-    		    <div class="row pt-36 img-hw-fix" id="load_more_data">
+    		    <div class="row pt-20 img-hw-fix" id="load_more_data">
     		        <?php $comp_item = session_property(); ?>
     		        @foreach($properties as $property)
     		            <div class="col-xl-4 col-md-4 col-xxl-4 col-sm-12 col-xs-12 pl-0 pb-36 mpr-0">
@@ -123,12 +123,12 @@
         	        <input type="hidden" id="counter" value="0" />
                     <button onclick="load_more_property()" class="btn btn-primary" id="sale_button1" style="width:250px; border: 2px solid black;">Show More Properties</a>
                 </center>
-            	<p class="pt-70 fs-20 fw-600 mb-1">Project lisited by {{$agent->full_name}} <img src="{{url('/public/assets/line.webp')}}" alt="Line Web"></p>
+            	<p class="pt-70 fs-20 fw-600 mb-1 pb-20">Project lisited by {{$agent->full_name}} <img src="{{url('/public/assets/line.webp')}}" alt="Line Web"></p>
     		    @if(count($projects) > 0)
     		    <div class="row pt-36" id="load_more_project">
     		        <?php $comp_item = session_property(); ?>
     		        @foreach($projects as $item)
-    		            <div class="col-xl-6 col-md-6 col-xxl-6 col-sm-12 col-xs-12 pb-15 pl-0 mpl">
+    		            <div class="col-xl-6 col-md-6 col-xxl-6 col-sm-12 col-xs-12 pb-36 pl-0 mpl-0 mpr-0">
                 		    <div class="w-100">
                     			<div class="card border-0" style="width: 100%;background-color: #000;">
                     			  <div class="card-header card_mobile">

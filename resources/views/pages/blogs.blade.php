@@ -6,14 +6,16 @@
 @section("content")
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet"> 
 <style>
-.blog-heading{font-style: normal;color: #161616;font-size: 24px;line-height: 32px;}
+.blog-heading{font-style: normal; min-height: 85px; color: #161616;font-size: 24px;line-height: 32px; min-height: 85px;}
 .blog-heading1{font-style: normal;color: #161616;font-size: 20px;line-height: 30px;}
 .fw-500{font-weight: 500;letter-spacing: -0.02em;}
 .fw-600{font-weight:600;}
+.p{min-height: 118px;}
 .pt-87{padding-top: 75px;}
+.pt-80{padding-top: 80px;}
 .mt-32{margin-top:32px;}
-.crop{background-size: cover !important;height:240px;}
-.exclusive-container {background: none !important;padding: 0;margin: 0;}
+.crop{background-size: cover !important;height:280px;}
+.exclusive-container {background: none !important;padding: 0;}
 .exclusive-container a {text-transform: capitalize !important;background:#fff !important;}
 .radius-0{border-radius:0px !important;}
 .p-24{padding:24px;}
@@ -21,6 +23,8 @@
 .pt-36{padding-top:36px;}
 .mh-96{min-height: 96px;}
 .pagi{padding-top:20px; border-top:1px solid #CACACA;}
+.mh-118{min-height: 118px; max-height: 118px;}
+
 .pagi ul{margin:0;}
 .blog-border {padding: 16px 26px 16px 26px;}
 @media only screen and (max-width: 768px) {
@@ -63,7 +67,7 @@
 	</style>
 <div class="container-xxl pl-0 pr-0">
     <div class="container p-0">
-        <div class="row mp-0 mpt-43 pt-70 tp-0">
+        <div class="row pt-80 tp-0">
             <h1 class="blog-heading fw-500 pt-0 pl-0 pr-0 pb-32 m-0" style="font-family:inter!important;">{{(!empty($blog->heading))? $blog->heading : ''}}</h1>
 			@if(!empty($blog->descriptions))
 				<p class="p-0"><?php echo (!empty($blog->descriptions))? strip_tags(html_entity_decode($blog->descriptions)) : ''; ?></p>
@@ -142,45 +146,45 @@
 					}
 					$item = '
 							<div class="row mpb-15">
-								<div class="col-12 p-0" style="border: 1px solid #cacaca;border-bottom: 0;">
+								<div class="col-12 p-0">
 									<a class="link" href="'.$link.'">
 										<div class="crop radius-0" style="background-image:url('.$img.')"></div>
 									</a>
 								</div>
-								<div class="col-12 blog-border" style="border-top:0;border-left:1px solid #CACACA">
-									<div class="exclusive-container">
+								<div class="col-12 pl-0 pr-0">
+									<div class="exclusive-container pl-0 ml-0">
 										<a href="'.$cat_link.'" class="btn white-btn font-captal">'.$desktop_btn_txt.'</a>
 									</div>
-									<a class="link blog-title1 m-0" style="padding-bottom: 12px;" href="'.$link.'">
+									<a class="link fs-16 lh-18 m-0" style="padding-bottom: 12px;" href="'.$link.'">
 										<div class="row">
 											<div class="col-11 pl-0 pr-0 pb-12 blog-heading pt-8 m-0 fw-600">'.$title.'</div>
 											<div class="col-1 p-0">
-												<img src="'. URL::asset('public/assets/arrow-top.webp') .'" class="pull-right p-10" alt="Arrow Top" />
+												<img src="'. URL::asset('public/assets/svg/arrow-up-right.svg') .'" class="pull-right p-10" alt="Arrow Top" />
 											</div>
 										</div>
 									</a>
-									<p class="p pr-0 m-0 t-show m-hide">'.$desc.'</p>'.
+									<p class="p pr-0 m-0 t-show m-hide mh-118">'.$desc.'</p>'.
 									$th_span.'
 								</div>
 							</div>';
 				}elseif($i == 2 || $i == 3){
 					$item = '
 						<div class="row mpb-15 mpt-15 tp-0 timgwc">
-							<div class="col-12 col-sm-12 col-lg-6 col-xl-6 col-xxl-6 p-0 mbb-0" style="border: 1px solid #cacaca;border-right: 0;">
+							<div class="col-12 col-sm-12 col-lg-6 col-xl-6 col-xxl-6 p-0 mbb-0">
 								<a class="link" href="'.$link.'">
 								<div class="crop radius-0" style="background-image:url('.$img.')"></div>
 								</a>
 							</div>
 							<div class="col-12 col-sm-12 col-lg-6 col-xl-6 col-xxl-6 blog-border mbt-0 mpb-15 p-24">
-							<div class="exclusive-container">
+							<div class="exclusive-container pl-0 ml-0">
 								<a href="'.$cat_link.'" class="btn white-btn font-captal">'.$desktop_btn_txt.'</a>
 							</div>
-								<a class="link blog-title" href="'.$link.'">
+								<a class="link fs-16 lh-18 m-0" href="'.$link.'">
 									<div class="row">
-										<div class="col-12 pl-0 pr-0 blog-heading1 fw-600 pt-12 m-hide">'.$title.'</div>
-										<div class="col-11 pl-0 pr-0 blog-heading1 fw-600 pt-12 m-show-only">'.$blog->title.'</div>
+										<div class="col-12 pl-0 pr-0 pt-6 pt-12 m-hide">'.$title.'</div>
+										<div class="col-11 pl-0 pr-0 pt-6 pt-12 m-show-only">'.$blog->title.'</div>
 										<div class="col-1 p-0 m-show-only">
-											<img src="'. URL::asset('public/assets/arrow-top.webp') .'" class="pull-right p-10" alt="Arrow Top Web" />
+											<img src="'. URL::asset('public/assets/svg/arrow-up-right.svg') .'" class="pull-right p-10" alt="Arrow Top Web" />
 										</div>
 									</div>
 								</a>
@@ -196,20 +200,20 @@
 					}
 						$item = '
 							<div class="row mpb-0 mpt-32">
-								<div class="col-12 p-0" style="border: 1px solid #cacaca;border-bottom: 0;">
+								<div class="col-12 p-0">
 									<a class="link" href="'.$link.'">
 										<div class="crop crop radius-0" style="background-image:url('.$img.')"></div>
 									</a>
 								</div>
-								<div class="col-12 blog-border" style="border-top:0;border-left:1px solid #CACACA">
-									<div class="exclusive-container">
+								<div class="col-12 pl-0 pr-0">
+									<div class="exclusive-container pl-0 ml-0">
 										<a href="'.$cat_link.'" class="btn white-btn font-captal">'.$desktop_btn_txt.'</a>
 									</div>
-									<a class="link blog-title1 m-0" href="'.$link.'">
+									<a class="link fs-16 lh-18 m-0" href="'.$link.'">
 										<div class="row">
-											<div class="col-11 pl-0 pr-0 blog-heading1 pt-6 fw-600 mh-96">'.$title.'</div>
+											<div class="col-11 pl-0 pr-0 pt-6">'.$title.'</div>
 											<div class="col-1 p-0">
-												<img src="'. URL::asset('public/assets/arrow-top.webp') .'" class="pull-right p-10" alt="Arrow Top Webp" />
+												<img src="'. URL::asset('public/assets/svg/arrow-up-right.svg') .'" class="pull-right p-10" alt="Arrow Top Webp" />
 											</div>
 										</div>
 									</a>
@@ -236,7 +240,7 @@
 					?>
 					</div>
 					</div>
-					<div class="container-xxl pl-0 pr-0 fixme" id="blog_header" style="z-index: 5;">
+					<!--<div class="container-xxl pl-0 pr-0 fixme" id="blog_header" style="z-index: 5;">
 						<div class="pl-0 pr-0 white-bg blog-cat  mt-32">
 							<div class="container p-0">
 								<div class="row top-list-row">
@@ -271,7 +275,7 @@
 								</div>
 							</div>
 						</div>
-					</div>
+					</div>-->
 					<div class="container-xxl pl-0 pr-0">
 					<div class="container p-0">
 					<?php

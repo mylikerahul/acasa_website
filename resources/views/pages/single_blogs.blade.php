@@ -15,6 +15,7 @@
 	.blog-single .blog-desc strong, .blog-single .blog-desc b{font-style: normal;font-weight: 600;color: #161616;margin:0;font-size:18px;line-height:28px;}
 	.sticky{position: sticky;}
 	.w-40{width: 40px;}
+	.fs-20{font-size: 20px; line-height: 28px;}
 	.blog-single .blog-desc img{width:100% !important; height:100% !important;}
 	@media only screen and (max-width: 768px){
 		.crop{height:240px;}
@@ -42,16 +43,17 @@
 	.pt-87 {padding-top: 88px !important;}
 }
 .blog-single h2{padding:0 !important; text-align:left !important;}
+.blog-single h1{font-size: 35px; line-height: 45px;}
 </style>
 <div class="container p-0 blog-single relative" style="background: #f7f7f7;z-index:7;">
 	<div class="row pt-70">
-			<div class="col-12 col-sm-6 col-md-6 col-xl-6 col-xxl-6 mp-0" style="padding-top:150px;">
+			<div class="col-12 col-sm-6 col-md-6 col-xl-6 col-xxl-6 mp-0">
 				<div class="exclusive-container">
 					<a href="{{ url('/blogs/dubai/'.$blog->category)}}" class="btn white-btn font-captal">{{ (!empty($blog->category))? $blog->category : ''}}</a>
 					<!--<span>6 min Read</span>-->
 				</div>
 				<h1 class="pt-15 mfs-36">{{$blog->title}}</h1>
-				<b class="pt-15 fs-24">{{$blog->sub_title}}</b>
+				<p class="pt-15 fs-20 fw-600">{{$blog->sub_title}}</p>
 				
 				<p class="p pr-15"><?php 
 				$writer = (!empty($blog->writer))? $blog->writer :1;

@@ -1,4 +1,4 @@
-<div class="topbar">
+<div class="topbar container-fluid">
     <div class="container p-0">
 	<div class="row">
 		<div class="col" style="text-align: right;padding-top: 7px;padding-bottom: 7px;padding-right: 0;">
@@ -23,7 +23,7 @@
 	</div>
 	</div>
 </div>
-<nav class="yamm navbar navbar-expand-lg navbar-light bg-light fixed-top mmt-0">
+<nav class="yamm navbar navbar-expand-lg navbar-light bg-light fixed-top mmt-0 container-fluid">
     <div class="clearfix"></div>
     <div class="container p-0">
         <a class="navbar-brand mob_logo pt-0 pb-8 mp-0 mm-0" style="min-height:30px;" href="{{ config('app.url') }}"><img style="height: 26px;" class="lazyload mob_logo_img" src="{{ URL::asset('public/assets/logo.svg') }}"></a>
@@ -345,5 +345,5 @@
         </div>
     </div>
 </nav>
-	<div class="w-100 pt-87"></div>
+	<div class="w-100 pt-87 mpt-40"></div>
 @include("_particles.search-global")

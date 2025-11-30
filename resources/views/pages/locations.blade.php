@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
 .pt-87 {padding-top: 69px;}
-h1.heading{font-family: 'Playfair Display';letter-spacing: -0.02em;font-style: normal;font-weight: 700;font-size: 48px;line-height: 60px;color: #161616;margin-bottom:9px;display:block;}
+h1.heading{font-family: 'Playfair Display';letter-spacing: -0.02em;font-style: normal;font-weight: 700;font-size: 35px;line-height: 48px;color: #161616;margin-bottom:9px;display:block;}
 .b_title_1{font-weight: 500;font-size: 16px;line-height: 24px;color: #585858;padding-top: 4px;}
 .br_title_1 strong{font-family: 'Inter';font-style: normal;font-weight: 500;font-size: 24px;line-height: 32px;color: #141414;margin-bottom:9px;display:block;}
 .br_title_1 p{font-family: 'Inter';font-style: normal;font-weight: 400;font-size: 18px;line-height: 28px;letter-spacing: -0.02em;color: #545454;margin-bottom:9px;display:block;}
@@ -30,6 +30,9 @@ h1.heading{font-family: 'Playfair Display';letter-spacing: -0.02em;font-style: n
 	.mpb-6{padding-bottom:6px !important;}
 	.mpt-6{padding-top:6px !important;}
 }
+@media only screen and (max-width: 768px){
+	#h1-header, .heading{min-height: auto;}
+}
 </style>
 <div class="container-xx pl-0 pr-0 mt-24 head br_tt bg-white border-top">
     <?php  
@@ -41,7 +44,7 @@ h1.heading{font-family: 'Playfair Display';letter-spacing: -0.02em;font-style: n
 	<img src="<?php echo URL::asset('public/upload/website/'.$mod_res->imageurl.'.jpg'); ?>" class="img-responsive">
     <?php } */ ?>
     <div class="container p-0 m-w-100">
-        <div class="row mp-20 pt-40 mpt-43 all_p_left">
+        <div class="row mpt-20 mpb-20 mpl-0 mpr-0 pt-40 mpt-43 all_p_left">
 			<div class="col-lg-7 col-md-12 br_title_1 p-0">
             <h1 class="p-0 heading">Locations In Dubai</h1>
             @if(!empty($mod_res->descriptions))
@@ -61,7 +64,7 @@ h1.heading{font-family: 'Playfair Display';letter-spacing: -0.02em;font-style: n
 			  if($i == 1){
 				  $mc = 'col-12';
 			  }else{
-				  $mc = 'col-6';
+				  $mc = 'col-12';
 			  }
 				if($i % 3 == 0){
 					$cl = 'pb-32 pl-0 pt-16 pr-0';
@@ -74,7 +77,7 @@ h1.heading{font-family: 'Playfair Display';letter-spacing: -0.02em;font-style: n
 					$tab_col = 'tab-col-1';
 				}
 			  ?>
-              <div class="col-xl-4 col-md-6 col-xxl-4 col-sm-12 col-xs-12 {{$mc}} mpb-6 mpt-6 mpl-16 mpr-16 {{$cl}} {{$tab_col}}">
+              <div class="col-xl-4 col-md-6 col-xxl-4 col-sm-12 col-xs-12 {{$mc}} mpb-6 mpt-6 mpl-0 mpr-0 {{$cl}} {{$tab_col}}">
 			  <div class="b_title br_title s-title">
                 <?php 
                     $loca = explode(',',$location->name);

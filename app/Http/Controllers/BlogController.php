@@ -14,7 +14,7 @@ class BlogController extends Controller{
 	public function index(){
 	    $query = DB::table('blogs')->where('status','1')->select('*')->orderBy('id', 'desc');
 		$count = $query->count();
-		$blogs = $query->paginate(9);	
+		$blogs = $query->paginate(15);	
 		$blog = Webcontrol::where('slug','blogs')->first();
 		$allcate = Category::orderBy('id','desc')->get();
 		return view('pages.blogs',compact('blogs', 'count', 'blog', 'allcate')); 

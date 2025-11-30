@@ -7,7 +7,7 @@
 	$c_slug = ($slug == '')? 'home' : str_replace('/', '',$slug);
 	$mod_res = DB::table('webcontrol')->select('*')->where('slug', $c_slug)->first();
 
-if(!empty($mod_res)){	
+if(!empty($mod_res)){
 ?>
 <title>{{$mod_res->seo_title}}</title>
 <meta property="keywords" content="{{$mod_res->seo_keywork}}" />
@@ -77,11 +77,18 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 .sell .dropdown-menu{min-width: 40% !important;right: 50% !important;}
 a.menu-item.item_277, a.menu-item.item_276, a.menu-item.item_290, a.menu-item.item_302{pointer-events: none;}
 #show_compair{bottom: 96px;}
+.exclusive-container a.btn.white-btn.font-captal{display: none !important;}
+.crop{height:280px !important;}
+.pr-20{padding-right: 1.5rem;}
+.container-fluid{padding: 0px;}
 #err_msg, #err_msg1, #err_msg2, #err_msg3{position: absolute;bottom: 93px;font-size: 13px;left: 8%;color: #8f0505;}
 #download_broucher_frm #err_msg1, #download_broucher_frm #err_msg2, #download_broucher_frm #err_msg3{bottom:3px;font-size: 12px;}
 .black-btn:visited{background: #000 !important;}
 .chat-container{bottom: 96px;}
 .mobile-navi{position: fixed;bottom: 0px;z-index: 9;background: #F9F9F9;}
+.close-icon{padding: 4px 5px; box-shadow: 0px 4px 8px -2px #1018281A, 0px 2px 4px -2px #1018280F;}
+div#minz_property_compare, div#minz_project_compare{display: none;}
+label.selected_item.box1.link{display: inline-flex; padding: 10px 12px;}
 @media only screen and (min-width:1200px) and (max-width: 992px){
 	.align-items-center{-webkit-box-align: unset !important;-ms-flex-align: center !important;align-items: unset !important;}
 	.mmt-0{margin-top:0 !important;}
@@ -91,7 +98,45 @@ a.menu-item.item_277, a.menu-item.item_276, a.menu-item.item_290, a.menu-item.it
 @media only screen and (max-width: 767px){
 	#hide_compare, #hide_compare_proj{bottom: 0px; left: 5px;}
 	.mpb-70{padding-bottom:70px;}
+	.mpl-5{padding-left: 5px !important;}
+	#h1-header, .t-heading{font-size:35px !important;}
 }
+@media only screen and (min-width: 1550px) {
+	.container-fluid{max-width: 1400px;}
+}
+.box input[type=checkbox], .box input:checked[type=checkbox]{border-radius: 0 !important;margin-top: 7px !important;}
+#h1-header {font-weight: 700 !important;font-size:42px;color: black;}
+.h1_p{font-weight: 600 !important;color: #000000 !important;line-height:46px !important;letter-spacing: -0.02em;}
+.fs-48,.t-heading, .h1_p{font-size:20px !important;text-transform: uppercase;}
+.carousel-indicators [data-bs-target] {width:6px;height:6px;border-radius: 50%;margin: 0 4px;opacity: 0.6;transition: all 0.3s ease;border: none;}
+.carousel-indicators .active {width:7px;height:7px;opacity: 1;}
+.pagination-box ul.pagination {
+    margin: 0;
+    padding: 0;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.pagination-box .page-item {
+    margin: 0 3px;
+}
+
+.pagination-box .page-link {
+    border-radius: 8px !important;
+    border: 1px solid #ddd;
+    padding: 8px 14px;
+    color: #333;
+    transition: 0.3s;
+}
+
+.pagination-box .page-link:hover,
+.pagination-box .page-item.active .page-link {
+    background-color: #000;
+    color: #fff !important;
+    border-color: #000;
+}
+.carousel-control-next, .carousel-control-prev {bottom: unset !important;background:#ffffffd9 !important;top:50% !important;padding:3px !important;border: unset !important;opacity: 0.9 !important;box-shadow:0px 2px 4px rgb(0 0 0) !important;border-radius: 30px !important;width:30px !important;}
+.carousel-project .carousel-control-prev, .carousel-project .carousel-control-next, .carousel-project .owl-nav {display: none;}
 </style>
 <script type="text/javascript">
 (function() {
@@ -119,8 +164,31 @@ a.menu-item.item_277, a.menu-item.item_276, a.menu-item.item_290, a.menu-item.it
     n.type = "text/javascript", n.id = "sendinblue-js", n.async = !0, n.src = "https://sibautomation.com/sa.js?key=" + window.sib.client_key, i.parentNode.insertBefore(n, i), window.sendinblue.page();
 })();
 </script>
+<!-- Zoho Start script -->
+<script src="https://cdn-in.pagesense.io/js/acasa/0720cbc3deb4437f8c58aa429233df83.js"></script>
+<!-- Zoho End script -->
+<script>
+  if (window.innerWidth < 768) {
+    // Only load SalesIQ for tablets and desktops
+    window.$zoho = window.$zoho || {};
+    $zoho.salesiq = $zoho.salesiq || { ready: function () {} };
+
+    var d = document;
+    var s = d.createElement("script");
+    s.src = "https://salesiq.zohopublic.in/widget?wc=siqffbff2e53a66b73e9507c6c18bd8435a1f0f923d0cbf03e39843cd23cc7a5558";
+    s.defer = true;
+    s.id = "zsiqscript";
+    d.body.appendChild(s);
+  }
+</script>
 </head>
-<body class="bg @if(request()->segment('1')=='user') agent-details-page @endif @if(request()->segment('1')=='agents') agents-page @endif">
+<body class="bg container-fluid @if(request()->segment('1')=='user') agent-details-page @endif @if(request()->segment('1')=='agents') agents-page @endif">
+<?php /*
+<!-- Zoho Start script -->
+<script>window.$zoho=window.$zoho || {};$zoho.salesiq=$zoho.salesiq||{ready:function(){}}</script>
+<script id="zsiqscript" src="https://salesiq.zohopublic.in/widget?wc=siqffbff2e53a66b73e9507c6c18bd8435a1f0f923d0cbf03e39843cd23cc7a5558" defer></script>
+<!-- Zoho End script -->
+*/ ?>
 <!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-59HPCR57"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -129,6 +197,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <div class="mobile_after_nav_open">
 @yield("content")
 <?php $comp_item = session_property(); ?>
+<div class="container-fluid">
 <div class="compaired-item" style="display:none;">
     <div class="row">
 	<h2 class="text-left fs-18 lh-28 fw-600 c-black">Compare Properties
@@ -152,6 +221,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             </div>
         </div>
     </div>
+</div>
 </div>
 <?php $comp_item1 = session_project(); ?>
 <div id="show_compair" style="{{(count($comp_item) > 0 || count($comp_item1) > 0)? '' : 'display:none'}}">
@@ -210,6 +280,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 			</a>
 		</p>
 </div>
+<div class="container-fluid">
 <div class="compaired-proj" style="display:none;">
     <div class="row">
 		<h2 class="text-left fs-18 lh-28 fw-600 c-black">Compare Project
@@ -234,49 +305,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
     </div>
 </div>
-
-<?php //if(!empty(Auth::user()->id)){ if(Auth::user()->id == 20){ ?>
-<div class="chat_box m-hide" id="open_chat" style="cursor: pointer;"><svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="44" height="44" rx="22" fill="#1F1F1F"/>
-<path d="M11.5 32.5V13.8333C11.5 12.5447 12.5447 11.5 13.8333 11.5H30.1667C31.4553 11.5 32.5 12.5447 32.5 13.8333V25.5C32.5 26.7887 31.4553 27.8333 30.1667 27.8333H18.5C17.995 27.8324 17.5035 27.9962 17.1 28.3L11.5 32.5Z" fill="#F7F7F7"/>
-</svg>
 </div>
-
-<div class="chat-box hidden" id="close_chat" style="cursor: pointer;">
-	<svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="44" height="44" rx="22" fill="#1F1F1F"/>
-<path d="M29 15L15 29M15 15L29 29" stroke="#F7F7F7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-</svg>
-
-</div>
-{!! Form::open(array('url'=>'chat_form', 'id'=>'chat_form','role'=>'form','enctype' => 'multipart/form-data')) !!}
-	<div id="chat_container" class="chat-container hidden">
-		<div class="bg-black w-100 title fs-18 text-white">
-			<!--<div style="position: absolute;top: 11px;"><img width="45" height="45" style="border-radius: 100%;" src="{{ URL::asset('public/assets/online_member.webp') }}" /></div> -->
-			Welcome to ACASA ! <img class="pull-right chat_menu" src="{{ URL::asset('public/assets/coolicon.png') }}" />
-		</div>
-		<ul class="dropdown-menu chat_menu_item">
-			<li class="border-bottom"><a class="link c-black" onclick="restart_chat()">Restart</a></li>
-			<li><a href="{{url('/contact-us')}}" class="link c-black" target="_blank">Contact Us</a></li>
-		</ul>
-		<div class="chat-content white-bg w-100" id="chat_content" style="display:block"></div>
-		<div id="err_msg"></div>
-		<div id="chat_before" style="display:none;float:left;position: absolute;bottom: 85px;"><p class="before" style="width:min-content">...</p></div>
-		<div class="chat-text-box">
-			<input type="text" name="chat-text" id="chat-input" placeholder="Type a message..." />
-			<button type="submit" class="btn chat-submit"><img class="pull-right" src="{{ URL::asset('public/assets/chat-submit.png') }}" /></button>
-		</div>
-	</div>
-	<input type="hidden" id="c_name" name="name" value="" />
-	<input type="hidden" id="c_email" name="email" value="" />
-	<input type="hidden" id="c_phone" name="phone" value="" />
-	<input type="hidden" id="c_note" name="note" value="" />
-	<input type="hidden" id="first_choose" value="" />
-	<input type="hidden" id="chat_history" name="chat_history" value="" />
-	<input type="hidden" id="chat_html" name="chat_html" value="" />
-	<div id="c_history" style="display:none;"></div>
-{!! Form::close() !!}
-<?php //} }  ?>
 @include("_particles.new_footer")
 </div>
 @if(Auth::check())
@@ -508,6 +537,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             });
         }
     }
+
     $(document.body).on('click', '#download_broucher_frm_submit_btn' ,function(event){
         var property_id = $('#bro_property_id').val();
         var type        = $('#bro_type').val();
@@ -533,11 +563,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 			$('#err_msg3').html("Invalid Name.");
 			return false; 
 		}
-		var emailRegex = /^([a-zA-Z0-9_\.\+\-])+\@(([a-zA-z0-9\-])+\.)+([a-zA-Z0-9]{2,4})$/;
-		if (emailRegex.test(email)){
+		var emailRegex = /^([a-zA-Z0-9_\.\+\-])+@([a-zA-Z0-9\-]+\.)+([a-zA-Z]{2,4})$/;
+		if (emailRegex.test(email)) {
 			$("#err_msg1").html(''); 
-		}else{
-			$("#err_msg1").html('invalid email.');
+		} else {
+			$("#err_msg1").html('Invalid email.');
 			return false;
 		}
 		var phoneRegex = /^[\(\)\.\- ]{0,}[0-9]{3}[\(\)\.\- ]{0,}[0-9]{3}[\(\)\.\- ]{0,}[0-9]{4}[\(\)\.\- ]{0,}$/;
@@ -587,6 +617,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         });
         event.preventDefault();
     });
+	
     $(document.body).on('click', '.icon_del_compaire' ,function(event){
         var pid = $(this).attr('data-id');
         var type = $(this).attr('data-type');
@@ -600,6 +631,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                    "_token": "{!! csrf_token() !!}"
                    },
                success:function(res) {
+					$('#comp_count').html(res);
+					$('#comp_count1').html(res);
+					$('#pro_'+pid).trigger('click');
                     $('#quick_compaire_'+pid).parent().remove();
                },
                 error: function (error) {
@@ -622,6 +656,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     $('.loop3').remove();
 					$('#comp_count').html(0);
 					$('#comp_count1').html(0);
+					setTimeout(function() {
+						$('#hide_compare').trigger('click');
+					}, 1000);
                },
                 error: function (error) {
                     console.log(error);
@@ -643,6 +680,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     $('.loop3').remove();
 					$('#compp_count').html(0);
 					$('#compp_count1').html(0);
+					setTimeout(function() {
+						$('#hide_compare_proj').trigger('click');
+					}, 1000);
                },
                 error: function (error) {
                     console.log(error);
@@ -754,6 +794,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         URLhashListener: false,
         autoplayHoverPause: true
       });
+		
+	$('.loop, .loop1, .carousel-project').hover(
+	function () {
+		let $carousel = $(this);
+
+		if ($carousel.hasClass('loop')) {
+			let itemCount = $carousel.find('.owl-item').length;
+			if (itemCount > 3) {
+				$carousel.find('.owl-nav').fadeIn(300);
+			}
+		} else {
+			// Show only the hovered carousel's nav
+			$carousel.find('.carousel-control-prev, .carousel-control-next').fadeIn(300);
+		}
+	},
+	function () {
+		let $carousel = $(this);
+		$carousel.find('.carousel-control-prev, .carousel-control-next, .owl-nav').fadeOut(500);
+	}
+);
+
+
       $('#hide_compare, #minz_property_compare').on('click', function(){
           $('.compaired-item').hide();
           //var comp_count = $('#comp_count').html();
@@ -861,636 +923,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 			$('#'+ th +' .nav-link i').addClass('fa-angle-up');
 		}
 	});
-	$(document).ready(function(){
-		$('#open_chat,#open_chat_m').trigger('click');
-	    $('#open_chat,#open_chat_m').on('click', function(){
-	        $(this).addClass('hidden');
-			$('#open_chat_m').removeClass('hidden');
-	        $('#close_chat').removeClass('hidden');
-	        $('#chat_container').removeClass('hidden');
-			var chat_content = $('#chat_content').html();
-			if(chat_content.length <= 1){
-				var timer,timer1,timer2;
-				/*
-				timer = setTimeout(function(){
-					chat_question(1);
-					clearTimeout(timer);
-				}, 1000);
-				*/
-				timer1 = setTimeout(function(){
-					chat_question(2);
-					clearTimeout(timer1);
-				}, 2000);
-				
-				timer2 = setTimeout(function(){
-					chat_answer(2);
-					clearTimeout(timer2);
-				}, 3000);
-				$('#c_history').append('q:2,a:2');
-			}
-	    });
-	    $('#close_chat').on('click', function(){
-	        $(this).addClass('hidden');
-	        $('#chat_container').addClass('hidden');
-			$('#open_chat').removeClass('hidden');
-	    });
-		// Press Enter On text area
-		$('#chat-input').keypress(function (e){
-			var attr = $('#chat-input').attr('data-attr');
-			var c_input = $(this).val();
-			if(attr == 'name'){
-				var specialChars = "<>0123456789@!#$%^&*()_+[]{}?:;|'\"\\,./~`-="
-				var check = function(string){
-					for(i = 0; i < specialChars.length;i++){
-						if(string.indexOf(specialChars[i]) > -1){
-							return true
-						}
-					}
-					return false;
-				}
-				if (check(c_input) == false) {
-					$('#err_msg').html("");
-				}else{
-					$('#err_msg').html("Invalid Name.");
-					return false; 
-				}
-			}else{
-				var key = e.which;
-				if(key == 13){
-					$('.chat-submit').click();
-					return false; 
-				}
-			}
-		});
-		$('.chat_menu').on('click', function(){
-			$('.chat_menu_item').toggleClass('show');
-		});
-	});
-	$(document.body).on('click', '.chat-submit' ,function(e){
-		var timer,timer1,timer2;
-		var attr = $('#chat-input').attr('data-attr');
-		var input = $('#chat-input').val();
-		//
-		if(attr == 'email'){
-				var emailRegex = /^([a-zA-Z0-9_\.\+\-])+\@(([a-zA-z0-9\-])+\.)+([a-zA-Z0-9]{2,4})$/;
-				if (emailRegex.test(input)){
-					$("#err_msg").html(''); 
-				}else{
-					$("#err_msg").html('invalid email.');
-					return false;
-				}
-		}else if(attr == 'phone'){
-			var c_phone = $('#c_phone').val();
-			if(c_phone ==''){
-				var phoneRegex = /^[\(\)\.\- ]{0,}[0-9]{3}[\(\)\.\- ]{0,}[0-9]{3}[\(\)\.\- ]{0,}[0-9]{4}[\(\)\.\- ]{0,}$/;
-				var phoneRegex1 = /^(((\+44\s?\d{4}|\(?0\d{4}\)?)\s?\d{3}\s?\d{3})|((\+44\s?\d{3}|\(?0\d{3}\)?)\s?\d{3}\s?\d{4})|((\+44\s?\d{2}|\(?0\d{2}\)?)\s?\d{4}\s?\d{4}))(\s?\#(\d{4}|\d{3}))?$/;
-				var phoneRegex2 = /^(?:\+?61|0)[2-478](?:[ -]?[0-9]){8}$/;
-				var phoneRegex3 = /^(0|91)?[6-9][0-9]{9}$/;
-				var phoneRegex4 = /^\+(?:[0-9] ?){6,14}[0-9]$/;
-				if(input == '0000000' || input == '00000000' || input == '000000000' || input == '0000000000'){
-					setTimeout(function(){ $("#err_msg").html('invalid Phone.');  }, 5000);
-					return false;
-				}else if(phoneRegex.test(input) || phoneRegex1.test(input) || phoneRegex2.test(input) || phoneRegex3.test(input) || phoneRegex4.test(input)){
-					$("#err_msg").html(''); 
-				}else{
-					setTimeout(function(){ $("#err_msg").html('Please Enter valid Phone.'); }, 5000);
-					return false;
-				}
-			}
-		}
-		//
-		// stop chat 
-		var attr1 = $('#chat-input').attr('data-status');
-		var choose_num = $('#first_choose').val();
-		if(input !=''){
-			$('#chat_content').append('<p class="user">'+input+'</p><div class="clearfix"></div>');
-			$('#chat-input').val('');
-			if(attr1 == 'stop'){
-				$('#c_email').val(input);
-				timer = setTimeout(function(){
-					chat_question(14);
-					clearTimeout(timer);
-				}, 1000);
-			}
-			var attr = $('#chat-input').attr('data-attr');
-			if (typeof attr !== 'undefined' && attr !== false) {
-				if(attr == 'name' && attr1 !='stop'){
-					$('#c_name').val(input);
-					timer = setTimeout(function(){
-						chat_question(14);
-						clearTimeout(timer);
-					}, 1000);
-					timer1 = setTimeout(function(){
-					chat_question(15);
-					clearTimeout(timer1);
-					}, 2000);
-					$('#chat-input').attr('data-attr', 'email');
-					$('#chat-input').focus();
-				}
-				
-				if(attr == 'email' && attr1 !='stop'){
-					$('#c_email').val(input);
-					timer = setTimeout(function(){
-						chat_question(16);
-						clearTimeout(timer);
-					}, 1000);
-					$('#chat-input').attr('data-attr', 'phone');
-					$('#chat-input').focus();
-				}
-				if(attr == 'note'){
-					timer = setTimeout(function(){
-							$('#c_note').val(input);
-							clearTimeout(timer);
-					}, 1000);
-					timer1 = setTimeout(function(){
-							chat_question(59);
-							$('#first_choose').val(0);
-							return false;
-							clearTimeout(timer1);
-					}, 2000);
-					
-				}
-				if(attr == 'phone'){
-					$('#c_phone').val(input);
-					$('#chat-input').attr('data-attr', 'attachment');
-					if(choose_num == 6 || choose_num == 2){
-						timer = setTimeout(function(){
-							chat_question(49);
-							clearTimeout(timer);
-						}, 1000);
-						$('#chat-input').attr('data-attr', 'note');
-						$('#chat-input').focus();
-					}else if(choose_num == 5){
-						timer = setTimeout(function(){
-							chat_question(57);
-							clearTimeout(timer);
-						}, 1000);
-						timer1 = setTimeout(function(){
-							$('#chat-input').attr('data-attr', 'note');
-							$('#chat-input').focus();
-							clearTimeout(timer1);
-						}, 2000);
-					}else if(choose_num == 3){
-						timer = setTimeout(function(){
-							chat_question(51);
-							clearTimeout(timer);
-						}, 1000);
-						timer1 = setTimeout(function(){
-							chat_answer(51);
-							clearTimeout(timer1);
-						}, 2000);
-					}else if(choose_num == 4){
-						timer = setTimeout(function(){
-							chat_question(20);
-							clearTimeout(timer);
-						}, 1000);
-						timer1 = setTimeout(function(){
-							chat_answer('resume');
-							clearTimeout(timer1);
-						}, 2000);
-					}else{
-						if(attr1 !='stop'){
-							timer = setTimeout(function(){
-								chat_question(58);
-								clearTimeout(timer);
-							}, 1000);
-							timer1 = setTimeout(function(){
-								$('#chat-input').attr('data-attr', 'note');
-								$('#chat-input').focus();
-								clearTimeout(timer1);
-							}, 2000);
-						}
-					}
-				}
-			}else{
-				timer1 = setTimeout(function(){
-					chat_question(28);
-					clearTimeout(timer1);
-				}, 1000);
-				
-				timer2 = setTimeout(function(){
-					chat_question(15);
-					clearTimeout(timer2);
-				}, 2000);
-				$('#chat-input').attr('data-attr', 'email');
-				$('#chat-input').focus();
-			}
-		}
-		var formData = new FormData('#chat_form');
-		$('#chat_html').val($('#chat_content').html());
-		$.ajax({
-			type:'POST',
-			url:'{{ url('/chat_form')}}',
-			data:formData,
-			processData: false,
-			contentType: false,
-			success:function(res){
-				console.log(res);
-			},
-			error: function (error) {
-				console.log(error);
-			}
-		});
-	});
-	$(document.body).on('submit', '#chat_form' ,function(e){
-		var history = $('#c_history').html();
-		$('#chat_history').val(history);
-		$('#chat_html').val($('#chat_content').html());
-		e.preventDefault();
-		var formData = new FormData(this);
-		$.ajax({
-			type:'POST',
-			url:'{{ url('/chat_form')}}',
-			data:formData,
-			processData: false,
-			contentType: false,
-			beforeSend: function(){
-			   $("#chat_before").css("display", "block");
-			},
-		   success:function(res){
-			   $("#chat_before").css("display", "none");
-			   if(res != ''){
-				$('#chat_content').append('<p class="system">'+res+'</p><div class="clearfix"></div>');
-			   }
-			   $('#chat_content').scrollTop($('#chat_content').get(0).scrollHeight);
-		   },
-			error: function (error) {
-				//alert(error);
-			}
-		});
-	});
-	
-	$(document.body).on('change', 'input:radio[type="radio"]' ,function(event){
-		var id=$(this).val();
-		var timer,timer1,timer2,timer3;
-		if(id == 2){
-			timer = setTimeout(function(){
-				chat_question(1);
-				clearTimeout(timer);
-			}, 1000);
-			timer1 = setTimeout(function(){
-				chat_question(50);
-				clearTimeout(timer1);
-			}, 2000);
-			timer2 = setTimeout(function(){
-				chat_question(30);
-				clearTimeout(timer2);
-			}, 3000);
-			timer3 = setTimeout(function(){
-				chat_answer(6);
-				clearTimeout(timer3);
-			}, 4000);
-			$('#first_choose').val(2);
-		}
-		if(id == 4){
-			timer = setTimeout(function(){
-				chat_question(4);
-				clearTimeout(timer);
-			}, 1000);
-			timer1 = setTimeout(function(){
-				chat_question(5);
-				clearTimeout(timer1);
-			}, 2000);
-			timer2 = setTimeout(function(){
-				chat_answer(5);
-				clearTimeout(timer2);
-			}, 3000);
-		}
-		if(id == 6){
-			timer = setTimeout(function(){
-				chat_question(6);
-				clearTimeout(timer);
-			}, 1000);
-			timer2 = setTimeout(function(){
-				chat_answer(6);
-				clearTimeout(timer2);
-			}, 2000);
-			$('#first_choose').val(6);
-		}
-		if(id == 7){
-			timer = setTimeout(function(){
-				if($('#first_choose').val() == 2){
-					chat_question(23);
-				}else{
-					chat_question(7);	
-				}
-				clearTimeout(timer);
-			}, 1000);
-			timer1 = setTimeout(function(){
-				chat_answer(7);
-				clearTimeout(timer1);
-			}, 2000);
-		}
-		if(id == 8){
-			timer = setTimeout(function(){
-				chat_question(8);
-				clearTimeout(timer);
-			}, 1000);
-			timer1 = setTimeout(function(){
-				chat_answer(8);
-				clearTimeout(timer1);
-			}, 2000);
-		}
-		if(id == 9){
-			timer = setTimeout(function(){
-				chat_question(9);
-				clearTimeout(timer);
-			}, 1000);
-			timer1 = setTimeout(function(){
-				chat_answer(9);
-				clearTimeout(timer1);
-			}, 2000);
-		}
-		if(id == 10){
-			timer = setTimeout(function(){
-				if($('#first_choose').val() == 2){
-					chat_question(26);
-				}else{
-					chat_question(10);
-				}
-				clearTimeout(timer);
-			}, 1000);
-			timer1 = setTimeout(function(){
-				chat_answer(10);
-				clearTimeout(timer1);
-			}, 2000);
-		}
-		if(id == 11){
-			if($('#first_choose').val() == 2){
-				timer = setTimeout(function(){
-					chat_question(12);
-					clearTimeout(timer);
-				}, 1000);
-				timer1 = setTimeout(function(){
-					chat_question(27);
-					clearTimeout(timer1);
-				}, 2000);
-				$('#chat-input').focus();
-				$('#chat-input').attr('data-attr', 'name');
-			}else if($('#first_choose').val() == 5){
-				timer = setTimeout(function(){
-					chat_question(56);
-					clearTimeout(timer);
-				}, 1000);
-				timer1 = setTimeout(function(){
-					chat_question(13);
-					clearTimeout(timer1);
-				}, 2000);
-				timer2 = setTimeout(function(){
-					$('#chat-input').focus();
-					$('#chat-input').attr('data-attr', 'name');
-					clearTimeout(timer2);
-				}, 3000);
-			}else{
-				timer = setTimeout(function(){
-					chat_question(11);
-					clearTimeout(timer);
-				}, 1000);
-				timer1 = setTimeout(function(){
-					chat_answer(11);
-					clearTimeout(timer1);
-				}, 2000);
-			}
-		}
-		if(id == 12){
-			timer = setTimeout(function(){
-				chat_question(12);
-				clearTimeout(timer);
-			}, 1000);
-			timer1 = setTimeout(function(){
-				chat_question(27);
-				clearTimeout(timer1);
-			}, 2000);
-			$('#chat-input').focus();
-			$('#chat-input').attr('data-attr', 'name');
-		}
-		if(id == 13){
-			timer = setTimeout(function(){
-				chat_question(13);
-				clearTimeout(timer);
-			}, 1000);
-			$('#chat-input').focus();
-			$('#chat-input').attr('data-attr', 'name');
-			$('#first_choose').val(4);
-		}
-		if(id == 17){
-			timer = setTimeout(function(){
-				chat_question(17);
-				clearTimeout(timer);
-			}, 1000);
-			timer1 = setTimeout(function(){
-				chat_question(18);
-				clearTimeout(timer1);
-			}, 2000);
-			timer2 = setTimeout(function(){
-				chat_answer(18);
-				clearTimeout(timer2);
-			}, 3000);
-			$('#first_choose').val(3);
-		}
-		if(id == 19){
-			timer = setTimeout(function(){
-				chat_question(19);
-				clearTimeout(timer);
-			}, 1000);
-			timer1 = setTimeout(function(){
-				chat_answer(19);
-				clearTimeout(timer1);
-			}, 2000);
-		}
-		if(id == 20){
-			if($('#first_choose').val() == 3){
-				timer = setTimeout(function(){
-					chat_question(12);
-					clearTimeout(timer);
-				}, 1000);
-				timer1 = setTimeout(function(){
-					chat_question(13);
-					clearTimeout(timer1);
-				}, 2000);
-				timer2 = setTimeout(function(){
-					$('#chat-input').focus();
-					$('#chat-input').attr('data-attr', 'name');
-					clearTimeout(timer2);
-				}, 3000);
-			}else{
-				timer = setTimeout(function(){
-					chat_question(55);
-					clearTimeout(timer);
-				}, 1000);
-				timer1 = setTimeout(function(){
-					chat_answer(53);
-					clearTimeout(timer1);
-				}, 2000);
-				$('#first_choose').val(4);
-			}
-		}
-		if(id == 21){
-			timer = setTimeout(function(){
-				chat_question(24);
-				clearTimeout(timer);
-			}, 1000);
-			timer1 = setTimeout(function(){
-				chat_answer(56);
-				clearTimeout(timer1);
-			}, 2000);
-			$('#first_choose').val(5);
-		}
-		if(id == 22){
-			timer1 = setTimeout(function(){
-				chat_question(22);
-				clearTimeout(timer1);
-			}, 1000);
-			timer2 = setTimeout(function(){
-				chat_answer(22);
-				clearTimeout(timer2);
-			}, 3000);
-		}
-		if(id == 23){
-			timer1 = setTimeout(function(){
-				chat_question(23);
-				clearTimeout(timer1);
-			}, 1000);
-			timer2 = setTimeout(function(){
-				chat_answer(23);
-				clearTimeout(timer2);
-			}, 3000);
-		}
-		if(id == 24){
-			timer1 = setTimeout(function(){
-				chat_question(24);
-				clearTimeout(timer1);
-			}, 1000);
-			timer2 = setTimeout(function(){
-				chat_answer(24);
-				clearTimeout(timer2);
-			}, 3000);
-		}
-		if(id == 25){
-			timer1 = setTimeout(function(){
-				chat_question(25);
-				clearTimeout(timer1);
-			}, 1000);
-			timer2 = setTimeout(function(){
-				chat_answer(25);
-				clearTimeout(timer2);
-			}, 3000);
-		}
-		if(id == 26){
-			timer1 = setTimeout(function(){
-				chat_question(26);
-				clearTimeout(timer1);
-			}, 1000);
-			timer2 = setTimeout(function(){
-				chat_answer(26);
-				clearTimeout(timer2);
-			}, 3000);
-		}
-		if(id == 27){
-			timer1 = setTimeout(function(){
-				chat_question(27);
-				clearTimeout(timer1);
-			}, 1000);
-			$('#chat-input').focus();
-			$('#chat-input').attr('data-attr', 'name');
-		}
-		if(id == 48){
-			timer = setTimeout(function(){
-				if($('#first_choose').val() == 2){
-					chat_question(24);
-				}else{
-					chat_question(48);
-				}
-				clearTimeout(timer);
-			}, 1000);
-			timer1 = setTimeout(function(){
-				if($('#first_choose').val() == 2){
-					chat_answer(50);
-				}else{
-					chat_answer(48);
-				}
-				clearTimeout(timer1);
-			}, 2000);
-		}
-		if(id == 52){
-			timer = setTimeout(function(){
-				chat_answer('resume');
-				clearTimeout(timer);
-			}, 1000);
-		}
-		if(id == 53){
-			timer = setTimeout(function(){
-				chat_answer(52);
-				clearTimeout(timer);
-			}, 1000);
-		}
-		if(id == 54){
-			timer = setTimeout(function(){
-				chat_question(54);
-				clearTimeout(timer);
-			}, 1000);
-			
-			$('#chat-input').focus();
-			$('#chat-input').attr('data-attr', 'note');
-		}
-	});
-
-	function restart_chat(){
-		$('#chat_content').html('');
-		$('#c_history').html('');
-		$('#open_chat,#open_chat_m').trigger('click');
-		$('.chat_menu').trigger('click');
-	}
-	function chat_question(id){
-		$('#c_history').append('q:'+id+',');
-		$.ajax({
-		   type:'POST',
-		   url:'{{ url('/')}}/chat_question',
-		   data:{
-			   "id" : id,
-			   "_token": "{!! csrf_token() !!}"
-			   },
-			beforeSend: function(){
-               $("#chat_before").css("display", "block");
-            },
-			timeout: 10000,
-		   success:function(res){
-			   $("#chat_before").css("display", "none");
-			   var cimg = '';
-			   if(id == 2){
-				//cimg = '<div class="w-100 text-center"><img width="80" height="80" style="border-radius: 100%;" src="{{ URL::asset('public/assets/online_member.webp') }}" /></div>';
-			   }
-			   $('#chat_content').append(cimg + '<p class="system">'+res+'</p><div class="clearfix"></div>');
-			   $('#chat_content').scrollTop($('#chat_content').get(0).scrollHeight);
-		   },
-			error: function (error) {
-				//alert(error);
-			}
-		});
-	}
-	function chat_answer(id){
-		$('#c_history').append('a:'+id+',');
-		$.ajax({
-		   type:'POST',
-		   url:'{{ url('/')}}/chat_answer',
-			data:{
-			   "id" : id,
-			   "_token": "{!! csrf_token() !!}"
-			},
-			beforeSend: function(){
-               $("#chat_before").css("display", "block");
-            },
-			timeout: 10000,
-			success:function(res){
-			   $("#chat_before").css("display", "none");
-			   $('#chat_content').append(res);
-			   $('#chat_content').scrollTop($('#chat_content').get(0).scrollHeight);
-			},
-			error: function (error){
-				console.log(error);
-			}
-		});
-	}
 	@if(Session::has('flash_message_subscribe') || Session::has('error_flash_message'))
 		$(document).ready(function () {
 			$('#on_success').trigger('click');
@@ -1534,25 +966,13 @@ function handleCredentialResponse(response) {
         }
     });
   }
-	/*
-	$(document).on('mouseenter', '.property-item', function () {
-	  $(this).siblings().children('.hover-show').toggleClass('show');
-	}).on('mouseleave', '.property-item', function () {
-	   $(this).siblings().children('.hover-show').toggleClass('show');
-	});
-	*/
+	
 	$(document).on('mouseenter', '.project-item', function () {
 	  $(this).siblings().children('.hover-show').toggleClass('show');
 	}).on('mouseleave', '.project-item', function () {
 	   $(this).siblings().children('.hover-show').toggleClass('show');
 	});
-	/*
-    jQuery("body").prepend('<div class="pre_loader"></div>');
-    jQuery(document).ready(function() {
-        jQuery(".pre_loader").delay(2000).fadeOut(1000);
-		jQuery('.body-wrapper').delay(2000).show();
-    });
-	*/
+
     jQuery(document).ready(function() {	
 	$(document).on('click', '#cancle_compare', function () {
 			$('#show_compair').hide();
@@ -1561,7 +981,7 @@ function handleCredentialResponse(response) {
 </script>
 <script>
 $(function() {		
-	$("#first_name, #last_name, #name_focus,#name_focus2, #name_focus3, #bro_name, #f_name, #l_name").keypress(function(e) {
+	$("#first_name, #last_name, #agent_contact_form #Last_Name,#name_focus2, #name_focus3, #bro_name, #f_name, #l_name").keypress(function(e) {
 		var inputValue = e.charCode;
         if(!(inputValue >= 65 && inputValue <= 120) && (inputValue != 32 && inputValue != 0)){
             e.preventDefault();
@@ -1590,6 +1010,128 @@ window.addEventListener("popstate", function (event) {
   const currentState = event.state;
   // Update the UI based on the current state
   updateComparisonUI(currentState.selectedProducts);
+});
+</script>
+<!-- Zoho Code -->
+<script>
+        function getNameFromEmail(email) {
+            return email.split('@')[0].replace(/[\.\_\-]/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+        }
+
+        $('#newslaterfrmid #Email').on('input', function() {
+            let email = $(this).val();
+            $('#newslaterfrmid #Last_Name').val(getNameFromEmail(email));
+        });
+		$('#newslaterfrm2id #Email').on('input', function() {
+            let email = $(this).val();
+            $('#newslaterfrm2id #Last_Name').val(getNameFromEmail(email));
+        });
+        //
+        function validateEmail(){
+            var form = document.forms['newslaterfrmname'];
+            var emailFld = form.querySelectorAll('[ftype=email]');
+            var i;
+            for (i = 0; i < emailFld.length; i++){
+                var emailVal = emailFld[i].value;
+                if((emailVal.replace(/^\s+|\s+$/g, '')).length!=0 ){
+                    var atpos=emailVal.indexOf('@');
+                    var dotpos=emailVal.lastIndexOf('.');
+                    if (atpos<1 || dotpos<atpos+2 || dotpos+2>=emailVal.length){
+                        alert('Please enter a valid email address. ');
+                        emailFld[i].focus();
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
+		function validateEmail2(){
+            var form = document.forms['newslaterfrm2name'];
+            var emailFld = form.querySelectorAll('[ftype=email]');
+            var i;
+            for (i = 0; i < emailFld.length; i++){
+                var emailVal = emailFld[i].value;
+                if((emailVal.replace(/^\s+|\s+$/g, '')).length!=0 ){
+                    var atpos=emailVal.indexOf('@');
+                    var dotpos=emailVal.lastIndexOf('.');
+                    if (atpos<1 || dotpos<atpos+2 || dotpos+2>=emailVal.length){
+                        alert('Please enter a valid email address. ');
+                        emailFld[i].focus();
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
+        function checkMandatory() {
+          trackVisitorNewslater();
+          if(!validateEmail()){return false;}
+          document.querySelector('.newslaterfrm .formsubmit').setAttribute('disabled', true);
+		return true;
+		}
+		function checkMandatory2() {
+          trackVisitorNewslater2();
+          if(!validateEmail2()){return false;}
+          document.querySelector('.newslaterfrm2 .formsubmit').setAttribute('disabled', true);
+        return true;
+      }
+  
+   $(document).ready(function () {
+      $('#newslaterfrmid').submit(function (e) {
+          var ismandatory = checkMandatory();
+          if(ismandatory){
+               if(typeof _wfa_track != 'undefined' && _wfa_track.wfa_submit){ _wfa_track.wfa_submit(e); }
+              var formData = new FormData(this);
+              $.ajax({
+                  url :'https://crm.zoho.in/crm/WebToLeadForm',
+                  type : 'POST',
+                  data : formData,
+                  cache: false,
+                  contentType: false,
+                  processData: false,
+                  success: function(data) {
+                    return true;
+                  },
+                  error: function(data){
+                      //alert('an error occurred');
+                  } 
+              });
+          }
+      });
+	  //
+	  $('#newslaterfrm2id').submit(function (e) {
+          var ismandatory = checkMandatory2();
+          if(ismandatory){
+               if(typeof _wfa_track != 'undefined' && _wfa_track.wfa_submit){ _wfa_track.wfa_submit(e); }
+              var formData = new FormData(this);
+              $.ajax({
+                  url :'https://crm.zoho.in/crm/WebToLeadForm',
+                  type : 'POST',
+                  data : formData,
+                  cache: false,
+                  contentType: false,
+                  processData: false,
+                  success: function(data) {
+                    return true;
+                  },
+                  error: function(data){
+                      //alert('an error occurred');
+                  } 
+              });
+          }
+      });
+  });
+  </script>
+<script type='text/javascript' id='VisitorTracking'>var $zoho= $zoho || {};$zoho.salesiq = $zoho.salesiq || {widgetcode:'siqffbff2e53a66b73e9507c6c18bd8435a1f0f923d0cbf03e39843cd23cc7a5558', values:{},ready:function(){}};var d=document;s=d.createElement('script');s.type='text/javascript';s.id='zsiqscript';s.defer=true;s.src='https://salesiq.zoho.in/widget';t=d.getElementsByTagName('script')[0];t.parentNode.insertBefore(s,t);function trackVisitorNewslater(){try{if($zoho){var LDTuvidObj = document.forms['newslaterfrmname']['LDTuvid'];if(LDTuvidObj){LDTuvidObj.value = $zoho.salesiq.visitor.uniqueid();}var firstnameObj = document.forms['newslaterfrmname']['First Name'];if(firstnameObj){name = firstnameObj.value +' '+name;}$zoho.salesiq.visitor.name(name);var emailObj = document.forms['newslaterfrmname']['Email'];if(emailObj){email = emailObj.value;$zoho.salesiq.visitor.email(email);}}} catch(e){}}function trackVisitorNewslater2(){try{if($zoho){var LDTuvidObj = document.forms['newslaterfrm2name']['LDTuvid'];if(LDTuvidObj){LDTuvidObj.value = $zoho.salesiq.visitor.uniqueid();}var firstnameObj = document.forms['newslaterfrm2name']['First Name'];if(firstnameObj){name = firstnameObj.value +' '+name;}$zoho.salesiq.visitor.name(name);var emailObj = document.forms['newslaterfrm2name']['Email'];if(emailObj){email = emailObj.value;$zoho.salesiq.visitor.email(email);}}} catch(e){}}</script>
+      <!-- Do not remove this --- Analytics Tracking code starts -->
+<script id='wf_anal' src='https://crm.zohopublic.in/crm/WebFormAnalyticsServeServlet?rid=149e986edcb1079e07b599f4de70cccf8cf86fb947574710788e18405228e6b32e19433223a4fff493055b66f0612259gidb735332e7440a18f728573f3e5887d72b01919729fb1fb9288f46fd20d62696cgid3f4bfa01b6ab3676e96b8548f8296eef8f06b7c3e0e08d00bacf9170f53b911dgid4b632678553552cf292984321416a8a4f6bf301fb3da515f1f74e66ff4341893&tw=1e902c71c3ee785e247a3d91d2260ea3b72e6e8848371a08e52aa6f1d819ca19'></script>
+<!-- Do not remove this --- Analytics Tracking code ends. -->
+<!-- End Zoho Code -->
+<script>
+window.addEventListener("pageshow", function (event) {
+    if (event.persisted || performance.navigation.type === 2) {
+        location.reload();
+    }
 });
 </script>
  @stack('scripts')

@@ -12,10 +12,10 @@ outline: 0 none;
 }
 </style>
 
-    <div class="container" style="position: relative;">
+    <div class="container mp-0" style="position: relative;">
         <div class="row">
-            <div class="col pt-70">
-                <div class="container">
+            <div class="col pt-70 mpl-0 mpr-0">
+                <div class="">
                    <div id="login-form" class="login-form pb-70">
                         <h1 class="text-left fs-2" style="font-family: Inter !important;">Log in</h1>
                         @if(Session::has('flash_message'))
@@ -62,7 +62,7 @@ outline: 0 none;
                         <div class="search-button-container button-box">
                           <button class="btn bg-black text-white w-100">Sign in</button>
                             <!--google login-->
-                            <a href="{{ url('social_login/google') }}" class="link border w-100 block text-center" style="padding: 6px;margin-top: 10px;font-size: 0.9em;"><img class="img-responsive" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFwAAABcCAMAAADUMSJqAAABEVBMVEX////qQzU0qFNChfT7vAU6gfSLrvf7uQD4+v9MivXpNybqQTPpLxv/vQAwp1DqPzAopUsyfvQco0Twh4DsWk/629npPTbZ5Pz/+ezt9u/2+/f98fD86Of+9vbqRzntYljxkYv3w8DrUkb0p6LzoJvucmroKBH+7MruYy38wgD92I77vyX+8NT8xkz94KT80Ha+0fqyyfrE4stTsmrb7d92v4eTzKBsu374zMrtaWD2ubb5s0TygyP3oBfsVzDwdij0kh35rBGkwPnN2/vKtBN3o/adsThlq0feuRyztDCGrz9ZkvXruhTZwEoddvOZuPlfpb+q1bM5nZI1pWY+kMg5maMzoXZAjNkxqj08lrE+iOVEgBpyAAAEBklEQVRoge2WaVfaQBiFwxgKZpnEAFZBgRKJte5savfWql21dLX9/z+kkwTIZJbwJsTT03N6v3FIHi533rkzivJfC6qxQdTIm7pZcyutpqUFspqtinua02/Uts4MQ7MsfSbL0gyv2j5dlLzRbhKwXuBFfkCv1BZAn555mgg8kW551QdZ0VXDkpMn/o1OFnyt6s1FB/aNTupw2vNdR+7b6WzrGhTtS2umML/lJSyj2LwLZXeNdOiCn3wFhN7spIpkKq0FYDc64JWMydgCsPWMbEDomxl9ewDfSvXufCvdhLUkZRiKH1OQb1c6g34HVruVdrvSrRZIT6b3XZOwdc07c2uz44EcHV26LUG+laYwcF2ztjbYRxtuYYqHbc62MHBLczeFj7thOB6IXTMEhaIbXelp2fBrArJ3iFqCUHTjcdIrrgHzrZx6okjmVOkDmG/libXKsZs5XSC21dJDhm4V8roA7avqztMYXTe4AcyotZJK6M9WKbyR9dbA6ZEPV3dKz2d0rZ0XW9lVQ+28mND1Qm7svZI6pb9czTmUSSoh/VWB4C3IiQjUvhppx5/JHI3XSyotMpOd3NjKdhxOZhK4rSE6YOBqaU/8YPnmHkivqXcOWfiuxEV5qQjSMvXOPmv8UAZfXoKpHL2zy8IPFoSv3I/eUVm4JPIs8DXoesLh53K4urYo/OifhR//JfjiCxrFcgejSMHz30TRKOa//ekdCi+uDHB45YpbkadTxcUeFuabkQQuru8Llk1XbvyYM81LjCS5iHW8EmcXL+hv6RU11SuEnF4a+AUTTJE+ieirhfkWI4RwPwW7zIZOTyJ9KTLfoUBprB8xqSxdl2Pf707jfh+yUZrU2fksfoh/H+ZifrxCU9mSgQEYL97EHwi6y3yDKEGD4TcWvYUCkXkxL1FMzjoIfo81HpvyQGQfXcXZJHYInZ1xPhWiTxixwqg+l80Fzs2Kr57DwRHGg3nsa44d354T9XnrCNvJq3rD++aX09dAYJ2s6lAe/OAz71tsXFFGtohu22Mxuj5ybr/wdSs0ToQEwfjm0Zh3PxjZxIvz9TfbWWLjsmB8987JeBBNznpv1HfsyaJ8i8de5EdlorGMjrDjoP5wRDQ8IR/s6D/efqfp1IWF01AY+/QHsO0LM+E5P5aLc0MJ1E+iy0JDP2fmpaH4qksWNVH49tdK4qTMFov91yCFM3l9nswmdJQhmWAm6TucNJksufszCWATnUgnMgEOPnRHTtrgbTSvPyMNcLponJP5zZ/RvI0l3SY33wficVIrS9WD4EmnwdNm8XYSH9vOMCPa1/oIyfikKPuCok+nASlvJ1aGpB4dB5OKX5Acqj4Y+zVuh/KLvZcPmNJ6oFQT/V8C/QHBw3ImltfKowAAAABJRU5ErkJggg==" style="width: 16px;margin-right: 10px;">Sign in with Google</a>
+							<a href="{{ url('social_login/google') }}" class="link border w-100 block text-center" style="padding: 8px;margin-top: 10px;font-size: 0.9em;border-radius: 100px;"><svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="25" height="25" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"></path><path fill="#FF3D00" d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"></path><path fill="#4CAF50" d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"></path><path fill="#1976D2" d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"></path></svg><span style="padding-left:10px;">Sign in with Google</span></a>	
                             <!--google login end-->
                           <div class="search-fields text-center" style="font-size: 15px; padding-top:20px">                            
                                 <p>Don't have account ? <a style="color:#000" href="{{ url('register') }}">Sign up</a></p>
@@ -76,7 +76,7 @@ outline: 0 none;
         </div>
     </div>
     <div class="col">
-        <div class="container">
+        <div class="container mp-0">
             <p class="text-thik fs-14">©ACASA 2023 | Privacy | <a class="link" href="tel:+97142706989">+97142706989</a> | <a class="link" target="_blank" href="https://wa.link/wif9wh"><img src="{{url('/public/assets/svg/whatsapp.svg')}}"></a></p>
         </div>
     </div>

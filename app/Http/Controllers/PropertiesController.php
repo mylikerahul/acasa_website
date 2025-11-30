@@ -459,19 +459,30 @@ class PropertiesController extends Controller{
             ->limit($load_item)->whereNotIn('id', $loaded_items)->get();
             }
         $html = '';
-        $i= 1;
-        $ccl = '';
-        foreach($properties as $property){
-            if($col == 2){
-                $ccl =  ($i % 2)? 'pl-0 pr-12' :'pl-12 pr-0';
-               $html .='<div class="col-12 col-xl-6 col-md-6 col-xxl-6 col-sm-12 col-xs-12 pb-24 '.$ccl.' m-pl-0 m-pr-0">'; 
-            }else{
-             $html .='<div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4  pl-0 pb-36 mpr-0 item_property" item-id="'.$property->id.'">';   
-            }
-            $html .= property_item($property);
-            $html .='</div>';
-            $i++;
+        $i = 1;
+$html = '';
+
+foreach ($properties as $property) {
+    if ($col == 2) {
+        $ccl = ($i % 2) ? 'pl-0 pr-12' : 'pl-12 pr-0';
+        $html .= '<div class="col-12 col-xl-6 col-md-6 col-xxl-6 col-sm-12 col-xs-12 pb-24 ' . $ccl . ' m-pl-0 m-pr-0">';
+    } else {
+        // 3-column logic
+        $position = ($i - 1) % 3;
+        if ($position === 0) {
+            $ccl = 'pl-0 pr-12';
+        } elseif ($position === 1) {
+            $ccl = 'pl-12 pr-12';
+        } else {
+            $ccl = 'pl-12 pr-0';
         }
+        $html .= '<div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4 pb-15 ' . $ccl . ' mpr-0 item_property" item-id="' . $property->id . '">';
+    }
+
+    $html .= property_item($property);
+    $html .= '</div>';
+    $i++;
+}
         echo $html;
     }
     public function load_more_projects(Request $request){
@@ -509,9 +520,24 @@ class PropertiesController extends Controller{
 	    }
 		$projects = $query->offset($get_from)->limit($limit)->whereNotIn('id', $loaded_items)->get();
         $html = '';
-        foreach($projects as $item){
-			$html .= product_item($item);
-        }
+        $pi = 1;
+		$html = '';
+
+		foreach($projects as $item) {
+			$position = ($pi - 1) % 3;
+
+			if ($position === 0) {
+				$pclass = 'pl-0 pr-12'; // 1st in row
+			} elseif ($position === 1) {
+				$pclass = 'pl-12 pr-12'; // 2nd in row
+			} else {
+				$pclass = 'pl-12 pr-0'; // 3rd in row
+			}
+
+			$html .= product_item($item, 4, $pclass);
+			$pi++;
+		}
+
         echo $html;
 		
     }
@@ -884,6 +910,44 @@ class PropertiesController extends Controller{
 		if ($validator->fails()){
 				return redirect()->to(url()->previous() . '#enq_error')->withErrors($validator->messages())->withInput();
 		} 
+		/* Zoho Code */
+		$lead_source = 'Request for info';
+		if(!empty($inputs['type'])){
+			if($inputs['type'] == 'download_broucher'){
+				$lead_source = 'Download Brochure';
+			}
+		}
+		$msg = (!empty($inputs['message']))? $inputs['message'] : '';
+		$curl = curl_init();
+		curl_setopt_array($curl, array(
+		CURLOPT_URL => 'https://flow.zoho.in/60038965257/flow/webhook/incoming?zapikey=1001.0180d30dad4a335f69e9b1da2f2f4bdf.fd3ae0a0da21f05ae052d2f99575c94a&isdebug=false',
+		CURLOPT_RETURNTRANSFER => true,
+		CURLOPT_ENCODING => '',
+		CURLOPT_MAXREDIRS => 10,
+		CURLOPT_TIMEOUT => 0,
+		CURLOPT_FOLLOWLOCATION => true,
+		CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+		CURLOPT_CUSTOMREQUEST => 'POST',
+		CURLOPT_POSTFIELDS =>'{
+			"name":"'.$inputs['name'].'",
+			"email":"'.$inputs['email'].'",
+			"phone":"'.$inputs['phone'].'",
+			"lead_source":"'.$lead_source.'",
+			"property_id":"'.$inputs['property_id'].'",
+			"property_name":"",
+			"message":"'.$msg.'"}',
+		CURLOPT_HTTPHEADER => array(
+		'Content-Type: application/json',
+		'Cookie: _zcsr_tmp=a8bf29ac-f9cd-4c97-a0fa-237c6d1aab27; zalb_2dadff71a3=ea4a4e0e055cede2e1b340f725883b69; zipccn=a8bf29ac-f9cd-4c97-a0fa-237c6d1aab27'
+		),
+		));
+
+		$response = curl_exec($curl);
+
+		curl_close($curl);
+		/* End Zoho Code */
+		
+		
         $cron = new Cron;
 		$cron->inputs = json_encode($inputs);
     	$cron->method_for = 'agentscontact';
@@ -1319,7 +1383,7 @@ class PropertiesController extends Controller{
 			$properties = $query->where('properties.price', '!=', '')->inRandomOrder()->offset($get_from)->limit(12)->get();
 			$html = '';
 			foreach($properties as $property){
-				$html .='<div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4  pl-0 pb-36 mpr-0">';
+				$html .='<div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 col-xxl-4  pl-0 pb-15 pr-12 mpr-0">';
 				$html .= property_item($property);
 				$html .='</div>';
 			}

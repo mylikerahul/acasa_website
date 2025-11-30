@@ -41,6 +41,7 @@ min-height: 48px;max-height:51px;padding-left:24px; margin-bottom:10px;}
 	.m-show{display:block !important;}
 	.pt-87 {padding-top: 32px !important;}
 }
+#delayed-visible-section {display: none;}
 </style>
 <div class="container-xx bg-white m-hide border-bottom-1">
 	{!! Form::open(array('url' => 'property-search','class'=>'container p-0 mb-0','id'=>'search','role'=>'form')) !!}
@@ -48,6 +49,7 @@ min-height: 48px;max-height:51px;padding-left:24px; margin-bottom:10px;}
 	<div class="row">
 		<div class="col-12 col-sm-6 col-md-12 col-xl-6 col-xxl-6 pb-12 pl-0 pr-0 pb-0 relative">
 			<img class="search-img" src="{{ URL::asset('public/assets/charm_search.png') }}" />
+			<div id="delayed-visible-section">
 			<select name="keyword[]" id="keyword" multiple class="form-control" placeholder="Enter your locations">
 			<?php
 			$key_id = '';
@@ -63,6 +65,7 @@ min-height: 48px;max-height:51px;padding-left:24px; margin-bottom:10px;}
 			?>
 			</select>
 			<input type="hidden" id="key_id" value="<?php echo $key_id; ?>" />
+			</div>
 		</div>
 		<div class="col-12 col-sm-6 col-md-12 col-xl-6 col-xxl-6 pb-12 pl-0 pr-0 pb-0 relative">
 		<div class="row">
@@ -175,15 +178,15 @@ min-height: 48px;max-height:51px;padding-left:24px; margin-bottom:10px;}
 						<div class="dropdown-menu drop-container newdrop" id="s_type" style="z-index: 5;">
 							<div class="s_heading">Types of Properties</div>
 							<div class="row">
-								<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center pl-0"><label class="selected_item box link <?php if(!empty($form_pro)){ echo (in_array('Any', $form_pro))? 'checked' : ''; } ?>" for="type_any"><input type="checkbox" class="for_prop" id="type_any" <?php if(!empty($form_pro)){ echo (in_array('Any', $form_pro))? 'checked' : ''; } ?> name="for_prop[]" value="Any" data-item="Any"  /><label for="type_any">Any</label></label></div>
-								<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center pl-0"><label class="selected_item box link <?php if(!empty($form_pro)){ echo (in_array('Ready to move', $form_pro))? 'checked' : ''; } ?>" for="ready_to_move"><input type="checkbox" class="for_prop" id="ready_to_move" <?php if(!empty($form_pro)){ echo (in_array('Ready to move', $form_pro))? 'checked' : ''; } ?> name="for_prop[]" value="Ready to move" data-item="Ready to Move"  /><label for="ready_to_move">Ready to move in</label></label></div>
-								<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center p-0"><label class="selected_item box link <?php if(!empty($form_pro)){ echo (in_array('under construction', $form_pro))? 'checked' : ''; } ?>" for="under_construction"><input type="checkbox" class="for_prop" id="under_construction" name="for_prop[]" <?php if(!empty($form_pro)){ echo (in_array('under construction', $form_pro))? 'checked' : ''; } ?> value="under construction" data-item="Under Construction" /><label for="under_construction">Under construction</label></label></div>
-								<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center pl-0"><label class="selected_item box link <?php if(!empty($form_pro)){ echo (in_array('apartment', $form_pro))? 'checked' : ''; } ?>" for="apartment"><input type="checkbox" class="for_prop" id="apartment" name="for_prop[]" <?php if(!empty($form_pro)){ echo (in_array('apartment', $form_pro))? 'checked' : ''; } ?> value="apartment" data-item="Apartment" /><label for="apartment">Apartment</label></label></div>
-								<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center p-0"><label class="selected_item box link <?php if(!empty($form_pro)){ echo (in_array('villa', $form_pro))? 'checked' : ''; } ?>" for="Villa"><input type="checkbox" class="for_prop" id="Villa" name="for_prop[]" <?php if(!empty($form_pro)){ echo (in_array('villa', $form_pro))? 'checked' : ''; } ?> value="villa" data-item="Villa" /><label for="Villa">Villa</label></label></div>
-								<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center pl-0"><label class="selected_item box link <?php if(!empty($form_pro)){ echo (in_array('townhouse', $form_pro))? 'checked' : ''; } ?>" for="townhouse"><input type="checkbox" class="for_prop" id="townhouse" name="for_prop[]" <?php if(!empty($form_pro)){ echo (in_array('townhouse', $form_pro))? 'checked' : ''; } ?> value="townhouse" data-item="Town house" /><label for="townhouse">Town house</label></label></div>
-								<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center p-0"><label class="selected_item box link <?php if(!empty($form_pro)){ echo (in_array('Resale', $form_pro))? 'checked' : ''; } ?>" for="sale"><input type="checkbox" class="for_prop" id="sale" name="for_prop[]" <?php if(!empty($form_pro)){ echo (in_array('Resale', $form_pro))? 'checked' : ''; } ?> value="Resale" data-item="Sale" /><label for="sale">Sale</label></label></div>
-								<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center pl-0"><label class="selected_item box link <?php if(!empty($form_pro)){ echo (in_array('Off plan', $form_pro))? 'checked' : ''; } ?>" for="new_development"><input type="checkbox" class="for_prop" id="new_development" name="for_prop[]" <?php if(!empty($form_pro)){ echo (in_array('Off plan', $form_pro))? 'checked' : ''; } ?> value="Off plan" data-item="New Development" /><label for="new_development">New Development</label></label></div>
-								<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center p-0"><label class="selected_item box link <?php if(!empty($form_pro)){ echo (in_array('Rental', $form_pro))? 'checked' : ''; } ?>" for="rent"><input type="checkbox" class="for_prop" id="rent" name="for_prop[]" <?php if(!empty($form_pro)){ echo (in_array('Rental', $form_pro))? 'checked' : ''; } ?> value="Rental" data-item="Rent" /><label for="rent">Rent</label></label></div>
+								<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center pl-0"><label class="selected_item box link <?php if(!empty($form_pro)){ echo (in_array('Any', $form_pro))? 'checked' : ''; } ?>" for="type_any"><input type="checkbox" class="for_prop form-check-input" id="type_any" <?php if(!empty($form_pro)){ echo (in_array('Any', $form_pro))? 'checked' : ''; } ?> name="for_prop[]" value="Any" data-item="Any"  /><label for="type_any">Any</label></label></div>
+								<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center pl-0"><label class="selected_item box link <?php if(!empty($form_pro)){ echo (in_array('Ready to move', $form_pro))? 'checked' : ''; } ?>" for="ready_to_move"><input type="checkbox" class="for_prop form-check-input" id="ready_to_move" <?php if(!empty($form_pro)){ echo (in_array('Ready to move', $form_pro))? 'checked' : ''; } ?> name="for_prop[]" value="Ready to move" data-item="Ready to Move"  /><label for="ready_to_move">Ready to move in</label></label></div>
+								<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center p-0"><label class="selected_item box link <?php if(!empty($form_pro)){ echo (in_array('under construction', $form_pro))? 'checked' : ''; } ?>" for="under_construction"><input type="checkbox" class="for_prop form-check-input" id="under_construction" name="for_prop[]" <?php if(!empty($form_pro)){ echo (in_array('under construction', $form_pro))? 'checked' : ''; } ?> value="under construction" data-item="Under Construction" /><label for="under_construction">Under construction</label></label></div>
+								<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center pl-0"><label class="selected_item box link <?php if(!empty($form_pro)){ echo (in_array('apartment', $form_pro))? 'checked' : ''; } ?>" for="apartment"><input type="checkbox" class="for_prop form-check-input" id="apartment" name="for_prop[]" <?php if(!empty($form_pro)){ echo (in_array('apartment', $form_pro))? 'checked' : ''; } ?> value="apartment" data-item="Apartment" /><label for="apartment">Apartment</label></label></div>
+								<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center p-0"><label class="selected_item box link <?php if(!empty($form_pro)){ echo (in_array('villa', $form_pro))? 'checked' : ''; } ?>" for="Villa"><input type="checkbox" class="for_prop form-check-input" id="Villa" name="for_prop[]" <?php if(!empty($form_pro)){ echo (in_array('villa', $form_pro))? 'checked' : ''; } ?> value="villa" data-item="Villa" /><label for="Villa">Villa</label></label></div>
+								<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center pl-0"><label class="selected_item box link <?php if(!empty($form_pro)){ echo (in_array('townhouse', $form_pro))? 'checked' : ''; } ?>" for="townhouse"><input type="checkbox" class="for_prop form-check-input" id="townhouse" name="for_prop[]" <?php if(!empty($form_pro)){ echo (in_array('townhouse', $form_pro))? 'checked' : ''; } ?> value="townhouse" data-item="Town house" /><label for="townhouse">Town house</label></label></div>
+								<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center p-0"><label class="selected_item box link <?php if(!empty($form_pro)){ echo (in_array('Resale', $form_pro))? 'checked' : ''; } ?>" for="sale"><input type="checkbox" class="for_prop form-check-input" id="sale" name="for_prop[]" <?php if(!empty($form_pro)){ echo (in_array('Resale', $form_pro))? 'checked' : ''; } ?> value="Resale" data-item="Sale" /><label for="sale">Sale</label></label></div>
+								<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center pl-0"><label class="selected_item box link <?php if(!empty($form_pro)){ echo (in_array('Off plan', $form_pro))? 'checked' : ''; } ?>" for="new_development"><input type="checkbox" class="for_prop form-check-input" id="new_development" name="for_prop[]" <?php if(!empty($form_pro)){ echo (in_array('Off plan', $form_pro))? 'checked' : ''; } ?> value="Off plan" data-item="New Development" /><label for="new_development">New Development</label></label></div>
+								<div class="col-12 col-sm-6 col-lg-6 col-md-6 col-xl-6 col-xxl-6 text-center p-0"><label class="selected_item box link <?php if(!empty($form_pro)){ echo (in_array('Rental', $form_pro))? 'checked' : ''; } ?>" for="rent"><input type="checkbox" class="for_prop form-check-input" id="rent" name="for_prop[]" <?php if(!empty($form_pro)){ echo (in_array('Rental', $form_pro))? 'checked' : ''; } ?> value="Rental" data-item="Rent" /><label for="rent">Rent</label></label></div>
 							</div>
 							<div class="clearfix"></div>
 							<div class="col-12 text-center p-0 row">
@@ -422,6 +425,9 @@ min-height: 48px;max-height:51px;padding-left:24px; margin-bottom:10px;}
 			$('#max_choose').html('Select Price');
 			$('#choose_price').html('Select Price');
 		});
+	});
+	window.addEventListener('load', function() {
+        document.getElementById('delayed-visible-section').style.display = 'block';
 	});
 </script>
 @endpush

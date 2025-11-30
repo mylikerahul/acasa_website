@@ -93,6 +93,7 @@ html,body{height:100%;margin:0;padding:0}#map{float:left;min-height:550px;height
 #sidebar li{background-color:#f1f1f1;padding:8px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;font-size:14px;
 cursor:pointer}#sidebar li:nth-child(odd){background-color:#fcfcfc}.inside_project{border-bottom:0;z-index:1;padding:20px;position:absolute;right:0}
 .pt-40{padding-top:40px;}
+.project_heading{font-size: 35px;}
 .section1-sp{background-color: #fff;}
 .section1-sp .enquiry-box{padding-left:40px; padding-bottom:15px; padding-right:74px;float:left;}
 .project_heading{font-size: 32px;line-height: 38px;color: #161616;padding-top: 20px !important;}
@@ -248,8 +249,8 @@ if(!empty($projects->created_at)){
 		<div class="col-12 col-sm-5 col-md-5 col-xl-5 col-xxl-5">
 			<div class="enquiry-box" id="enq_error">
 			<h1 class="project_heading">{{$project_name}}</h1>
-			<strong class="bold">Request for info of your favourite property</strong>
-			<p class="proj-note">Please fill in all the fields marked with <span style="color:#D09125">*</span></p>
+			<!--<strong class="bold">Request for info of your favourite property</strong>
+			<p class="proj-note">Please fill in all the fields marked with <span style="color:#D09125">*</span></p>-->
 			@if ($errors->any())
 				<div class="alert alert-danger">
 					<ul>
@@ -1118,12 +1119,12 @@ if(!empty($projects->created_at)){
 <!-- Modal -->
 <div class="modal fade" id="download_broucher" role="dialog">
     <div class="modal-dialog" id="download_dialog">
-        <div class="modal-content">
+        <div id="downloadBro" class="modal-content zcwf_lblLeft downloadBro">
             <div class="modal-header">
               <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">&times;</button>
               <div class="modal-title">Download Broucher</div>
             </div>
-            {!! Form::open(array('role'=>'form', 'id'=>'download_broucher_frm', 'enctype' => 'multipart/form-data')) !!}
+            {!! Form::open(array('role'=>'form', 'id'=>'download_broucher_frm', 'name'=>'brochureform_name', 'enctype' => 'multipart/form-data')) !!}
 				<div class="modal-body">
 					<div id="download_info"></div>
 					<div class="clearfix"></div>
@@ -1133,19 +1134,41 @@ if(!empty($projects->created_at)){
 								<input type="hidden" id="bro_item_type" name="bro_item_type" value="project">
 								<input type="hidden" id="bro_property_id" name="bro_property_id" value="{{(!empty($projects->id))? $projects->id : ''}}">
 								<input type="hidden" id="bro_type" name="bro_type" value="download_broucher">
+								<!-- Zoho Start -->
+								<input type='text' style='display:none;' name='xnQsjsdp' value='5e7676b4380b9a71e785054785f93e9b005cc6e234c0660a90983ea7cc8b4257'></input>
+								<input type='hidden' name='zc_gad' id='zc_gad' value=''></input>
+								<input type='text' style='display:none;' name='xmIwtLD' value='990562470bda95950ac185f57bcab7d39b7fc932a2ef4b2966601ec33266d27ec3737a32907f813347d821f88cc5f662'></input>
+								<input type='text' style='display:none;' name='actionType' value='TGVhZHM='></input>
+								<input type='text' style='display:none;' name='returnURL' value='null'> </input>
+								<!-- Do not remove this code. --> 
+								<input type='text' style='display:none;' id='ldeskuid' name='ldeskuid'></input>
+								<input type='text' style='display:none;' id='LDTuvid' name='LDTuvid'></input>
+									<!-- Do not remove this code. -->
+								<div class='zcwf_row wfrm_fld_dpNn' style="display: none;">
+									<div class='zcwf_col_lab' style='font-size:12px; font-family: Arial;'>
+										<label for='Lead_Source'>Lead Source</label>
+									</div>
+									<div class='zcwf_col_fld' style="display: none;">
+										<select class='zcwf_col_fld_slt' role='combobox' aria-expanded='false' aria-haspopup='listbox' id='Lead_Source' aria-required='false' aria-label='Lead Source' name='Lead Source'>
+											<option selected value='Website&#x20;-&#x20;Download&#x20;Brochure'>Website - Download Brochure</option>
+										</select>
+										<div class='zcwf_col_help'></div>
+									</div>
+								</div>
+								<!-- Zoho End -->
 								<p class="text-start" style="font-size: 28px;line-height: 34px;">Enter your Details</p>
 								<div class="form-control border-0">
 								<label>Name *</label>
-								<input type="text" placeholder="Name *" class="form-control" name="bro_name" id="bro_name">
+								<input type='text' id='Last_Name' class="form-control" aria-required='true' aria-label='Last Name' name='Last Name' placeholder="Full Name" aria-valuemax='80' maxlength='80' required />
 								</div>
 								<div class="form-control border-0">
 								<label>Email Address *</label>
-								<input type="email" placeholder="Email *" class="form-control" name="bro_email" id="bro_email" required /> 
+								 <input type='email' ftype='email' autocomplete='false' id='Email' aria-required='false' aria-label='Email' name='Email' placeholder="Enter your email address" class="form-control" aria-valuemax='100' crmlabel='' maxlength='100' required />
 								 </div>
 								<div class="form-control border-0">
 								<label>Phone Number</label>
-								<input type="text" id="bro_phone" class="form-control" name="bro_phone" placeholder="Phone" style="margin-bottom: 10px !important;">
-								 </div>
+								<input type='text' id='Phone' aria-required='false' aria-label='Phone' name='Phone' placeholder="123 452 5344" class="form-control" aria-valuemax='30' maxlength='30' style="margin-bottom: 10px !important;" />
+								</div>
 								<div class="form-control border-0" style="display:none">
 									<textarea id="bro_message" class="form-control" name="bro_message" placeholder="Your Message *" style="height: auto;padding: 8px 13px;margin-bottom: 0px;min-height: 120px;">Download Broucher</textarea>
 								</div>
@@ -1161,7 +1184,7 @@ if(!empty($projects->created_at)){
 						<div class="clearfix"></div>
 					</div>
 					<div class="modal-footer before_submit" style="border: 0;padding-bottom: 0;">
-						<button type="button" id="download_broucher_frm_submit_btn" class="btn bg-black text-white pull-right pt-8 pb-8">Submit <i class="fa fa-long-arrow-right" id="arr_right" aria-hidden="true"></i> <i id="d_spinn" class="fa fa-spinner fa-spin" style="display:none"></i></button>
+						<button type='submit' id='formsubmit' role='button' class='formsubmit zcwf_button btn bg-black text-white pull-right pt-8 pb-8' aria-label='Submit' title='Submit'>Submit <i class="fa fa-long-arrow-right" id="arr_right" aria-hidden="true"></i> <i id="d_spinn" class="fa fa-spinner fa-spin" style="display:none"></i></button>
 						<button type="button" class="btn btn-outline" data-bs-dismiss="modal" aria-label="Close">Close</button>
 					</div>
 				</div>
@@ -1357,4 +1380,166 @@ if(!empty($projects->created_at)){
     type: 'image'
 });
 </script>
+<!-- Zoho Start -->
+<script>
+ function checkMandatoryDownloadBrochure() {
+     var mndFileds = new Array('Last Name');
+     var fldLangVal = new Array('Name');
+     for (i = 0; i < mndFileds.length; i++) {
+         var fieldObj = document.forms['brochureform_name'][mndFileds[i]];
+         if (fieldObj) {
+             if (((fieldObj.value).replace(/^\s+|\s+$/g, '')).length == 0) {
+                 if (fieldObj.type == 'file') {
+                     alert('Please select a file to upload.');
+                     fieldObj.focus();
+                     return false;
+                 }
+                 alert(fldLangVal[i] + ' cannot be empty.');
+                 fieldObj.focus();
+                 return false;
+             } else if (fieldObj.nodeName == 'SELECT') {
+                 if (fieldObj.options[fieldObj.selectedIndex].value == '-None-') {
+                     alert(fldLangVal[i] + ' cannot be none.');
+                     fieldObj.focus();
+                     return false;
+                 }
+             } try {
+                 if (fieldObj.name == 'Last Name') {
+                     name = fieldObj.value;
+                 }
+             } catch (e) {}
+         }
+     }
+     trackVisitorDownloadBroucher();
+     var urlparams = new URLSearchParams(window.location.search);
+     if (urlparams.has('service') && (urlparams.get('service') === 'smarturl')) {
+         var webform = document.getElementById('download_broucher_frm');
+         var service = urlparams.get('service');
+         var smarturlfield = document.createElement('input');
+         smarturlfield.setAttribute('type', 'hidden');
+         smarturlfield.setAttribute('value', service);
+         smarturlfield.setAttribute('name', 'service');
+         webform.appendChild(smarturlfield);
+     }
+     document.querySelector('.downloadBro .formsubmit').setAttribute('disabled', true);
+     return true;
+ }
+ $(document).ready(function() {
+     $('#download_broucher_frm').submit(function(e) {
+         var ismandatory = checkMandatoryDownloadBrochure();
+         e.preventDefault();
+         if (ismandatory) {
+             if (typeof _wfa_track != 'undefined' && _wfa_track.wfa_submit) {
+                 _wfa_track.wfa_submit(e);
+             }
+             var formData = new FormData(this);
+             $.ajax({
+                 url: 'https://crm.zoho.in/crm/WebToLeadForm',
+                 type: 'POST',
+                 data: formData,
+                 cache: false,
+                 contentType: false,
+                 processData: false,
+                 success: function(data) {
+					 // Mk Code
+					 var property_id = $('#bro_property_id').val();
+        var type        = $('#bro_type').val();
+        var name        = $('#Last_Name').val();
+        var email       = $('#Email').val();
+        var phone       = $('#Phone').val();
+        var message     = $('#bro_message').val();
+        var agent_id    = $('#bro_agent_id').val();
+        var item_type    = $('#bro_item_type').val();
+		var specialChars = "<>@!#$%^&*()_+[]{}?:;|'\"\\,./~`-=";
+		var check = function(string){
+			for(i = 0; i < specialChars.length;i++){
+				if(string.indexOf(specialChars[i]) > -1){
+					return true
+				}
+			}
+			return false;
+		}
+		
+		if (check(name) == false) {
+			$('#err_msg3').html("");
+		}else{
+			$('#err_msg3').html("Invalid Name.");
+			return false; 
+		}
+		var emailRegex = /^([a-zA-Z0-9_\.\+\-])+\@(([a-zA-z0-9\-])+\.)+([a-zA-Z0-9]{2,4})$/;
+		if (emailRegex.test(email)){
+			$("#err_msg1").html(''); 
+		}else{
+			$("#err_msg1").html('invalid email.');
+			return false;
+		}
+		var phoneRegex = /^[\(\)\.\- ]{0,}[0-9]{3}[\(\)\.\- ]{0,}[0-9]{3}[\(\)\.\- ]{0,}[0-9]{4}[\(\)\.\- ]{0,}$/;
+		var phoneRegex1 = /^(((\+44\s?\d{4}|\(?0\d{4}\)?)\s?\d{3}\s?\d{3})|((\+44\s?\d{3}|\(?0\d{3}\)?)\s?\d{3}\s?\d{4})|((\+44\s?\d{2}|\(?0\d{2}\)?)\s?\d{4}\s?\d{4}))(\s?\#(\d{4}|\d{3}))?$/;
+		var phoneRegex2 = /^(?:\+?61|0)[2-478](?:[ -]?[0-9]){8}$/;
+		var phoneRegex3 = /^(0|91)?[6-9][0-9]{9}$/;
+		var phoneRegex4 = /^\-?\d+(\.\d{1,2})?$/;
+		if(phone == '0000000' || phone == '00000000' || phone == '000000000' || phone == '0000000000'){
+			setTimeout(function(){ $("#err_msg").html('invalid Phone.');  }, 5000);
+			return false;
+		}else if(phoneRegex.test(phone) || phoneRegex1.test(phone) || phoneRegex2.test(phone) || phoneRegex3.test(phone) || phoneRegex4.test(phone)){
+			$("#err_msg2").html(''); 
+		}else{
+			setTimeout(function(){ $("#err_msg2").html('Please Enter valid Phone.'); return false; }, 5000);
+		}
+        $.ajax({
+            type:'POST',
+            url:'{{ url('/')}}/agentscontact',
+            data:{
+               "property_id" : property_id,
+               "agent_id" : agent_id,
+               "item_type" : item_type,
+               "type" : type,
+               "name" : name,
+               "email" : email,
+               "phone" : phone,
+               "message" : message,
+               "_token": "{!! csrf_token() !!}"
+            },
+            beforeSend: function(){
+               $("#d_spinn").show();
+            },
+            success:function(res){
+				$("#d_spinn").hide();
+                if(res == 1){
+                    var html ='<div class="row p-0"><div class="col-10"><h4>Our team has shared <br />the Brochure on mail </h4><p>Check your e-mail to download the Brochure</p></div></div>';
+                    $('#download_info').html(html);
+					$('#download_broucher_frm')[0].reset();
+                }else{
+                     $('#download_info').html('<div class="alert alert-info"><strong>Sorry !</strong>Something Went wrong please try again latter.</div>');
+                }
+				$("#download_broucher").modal('show');
+           },
+			error: function (error) {
+				console.log(error);
+			}
+        });
+        event.preventDefault();
+					 // End Mk Code
+                     var splashinfodom = document.getElementById('wf_splash_info');
+                     splashinfodom.innerText = data.actionvalue;
+                     var splashdom = document.getElementById('wf_splash');
+                     document.getElementById('download_broucher_frm').reset.click();
+                     splashdom.style.display = '';
+                     setTimeout(function() {
+                         splashdom.style.display = 'none';
+                     }, 5000);
+                     document.querySelector('.downloadBro .formsubmit').removeAttribute('disabled');
+                 },
+                 error: function(data) {
+                     alert('an error occurred');
+                 }
+             });
+         }
+     });
+ });
+</script>
+<script type='text/javascript' id='VisitorTracking'>var $zoho = $zoho || {}; $zoho.salesiq = $zoho.salesiq || { widgetcode: 'siqffbff2e53a66b73e9507c6c18bd8435a1f0f923d0cbf03e39843cd23cc7a5558', values: {}, ready: function () { } }; var d = document; s = d.createElement('script'); s.type = 'text/javascript'; s.id = 'zsiqscript'; s.defer = true; s.src = 'https://salesiq.zoho.in/widget'; t = d.getElementsByTagName('script')[0]; t.parentNode.insertBefore(s, t); function trackVisitorDownloadBroucher() { try { if ($zoho) { var LDTuvidObj = document.forms['brochureform_name']['LDTuvid']; if (LDTuvidObj) { LDTuvidObj.value = $zoho.salesiq.visitor.uniqueid(); } var firstnameObj = document.forms['brochureform_name']['First Name']; if (firstnameObj) { name = firstnameObj.value + ' ' + name; } $zoho.salesiq.visitor.name(name); var emailObj = document.forms['brochureform_name']['Email']; if (emailObj) { email = emailObj.value; $zoho.salesiq.visitor.email(email); } } } catch (e) { } }</script>
+<!-- Do not remove this --- Analytics Tracking code starts -->
+<script id='wf_anal' src='https://crm.zohopublic.in/crm/WebFormAnalyticsServeServlet?rid=718a6fc07e91cc757646b690477b9f86e3e7ceed7288a8d86b57c96e7252ab9ba5ce6137043e8daddbb2e6faac05284bgidaa3b32b8865285ba338417c50631e3bdd8f78d148cceefec823ae8b67a1d4110gidc890a5ee1b25c7cdcb894a813b273d621f1e7c5bcfd2112ac97b40437660085cgid7033ffc477dab66527a06cdf323317f723a1368d0b7b4139d54c1d48646daa46&tw=8cfa5c4dd2b089ad99e7abcb0d17a788a25ff8ea09bf22b35f98eea1b871a6ba'></script>
+<!-- Do not remove this --- Analytics Tracking code ends. -->
 @endpush

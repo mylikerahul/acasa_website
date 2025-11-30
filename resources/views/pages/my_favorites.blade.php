@@ -3,14 +3,17 @@
 @section('head_url', Request::url())
 @section('canonical_url', config('app.url').'favourite-property')
 @section("content")
-<style>.pt-87{padding-top: 94px;}</style>
+<style>
+.pt-87{padding-top: 94px;}
+.fs-35{font-size: 35px;}
+</style>
 <div class="bg-white w-100">
     <div class="container pl-0 pr-0">
         <div class="row">
             @include("_particles.sidebar_user")
             <div class="col-lg-9 col-md-9 min_form pt-36 pb-70 pr-0">
                 <div class="row mp-20">
-					<h1 class="p-0">Favorite Properties @if(! Auth::check())<div class="text-orange pull-right fs-12" style="line-height: 47px;">To Save your Favorite Properties <a href="{{url('/login')}}">Login</a></div>@endif</h1>
+					<h1 class="p-0 fs-35">Favorite Properties @if(! Auth::check())<div class="text-orange pull-right fs-12" style="line-height: 47px;">To Save your Favorite Properties <a href="{{url('/login')}}">Login</a></div>@endif</h1>
 					<p class="p-0">Properties you liked</p>
 				</div>
 				<div class="row pb-24 mp-20 mpb-10" id="load_more_data">
